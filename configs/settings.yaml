@@ -1,0 +1,57 @@
+# all settings for the project live here, code should not hard-code numbers
+# secrets never go here: only the NAME of the env variable that holds them
+
+database:
+  url_env: DATABASE_URL        # env variable with the postgres url
+  default_url: postgresql://checker:checker@localhost:5433/compliance  #local docker db, no real secret
+  statement_timeout_s: 5
+  max_rows: 100
+
+llm:
+  # which provider and model each role uses. switching to a paid model later is a change here
+  roles:
+    extract: {provider: ollama, model: "qwen3.5:4b"}
+    judge: {provider: gemini_free, model: gemma-4-31b-it}
+    judge_small: {provider: ollama, model: "qwen3.5:4b"}   # small side of the model ablation
+    draft: {provider: gemini_free, model: gemma-4-31b-it}
+
+  # $0 guard: only these models can be called. price is per 1M tokens and must stay 0
+  free_models:
+    "qwen3.5:4b": {price_in: 0.0, price_out: 0.0}
+    gemma-4-31b-it: {price_in: 0.0, price_out: 0.0}
+    gemma-4-26b-a4b-it: {price_in: 0.0, price_out: 0.0}   # fallback if 31b gets cut
+
+  # data guard: what each provider is allowed to see
+  allowed_data:
+    ollama: [synthetic, public, private]
+    gemini_free: [synthetic, public]
+
+  ollama:
+    base_url: http://localhost:11434
+    num_ctx: 16384          # set on every call, ollama default on 8 GB is only 4K
+    think: false
+    keep_alive: 10m
+    count_tolerance: 16     # tokens, gap allowed between our count and prompt_eval_count
+
+  gemini_free:
+    key_env: GEMINI_API_KEY
+    rpm: 30
+    tpm: 16000
+    rpd: 14400
+
+  timeout_s: 300
+  max_retries: 4
+  backoff_s: 2
+
+retrieval:
+  top_k_each: 50        # top 50 from vector and from bm25 before fusion
+  rrf_k: 60
+  rerank_in: 20
+  rerank_out: 5
+
+agent:
+  concurrency: 8
+
+tolerances:
+  apr_pp: 0.05     # percentage points, proposal for day 4 (needs approval there)
+  amount_inr: 1.0

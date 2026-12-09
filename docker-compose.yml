@@ -1,0 +1,20 @@
+services:
+  db:
+    image: pgvector/pgvector:1.0.0-pg18   # pinned: pgvector 1.0.0 on postgres 18
+    environment:
+      POSTGRES_USER: checker
+      POSTGRES_PASSWORD: checker   # local only, the db is not exposed outside this machine
+      POSTGRES_DB: compliance
+    ports:
+      - "127.0.0.1:5433:5432"   # 5433 so it does not clash with a local postgres
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./src/db/init.sql:/docker-entrypoint-initdb.d/01_init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U checker -d compliance"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  pgdata:

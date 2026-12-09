@@ -1,0 +1,20 @@
+import os
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+SETTINGS_PATH = ROOT / "configs" / "settings.yaml"
+
+
+def load_settings(path=SETTINGS_PATH):
+    with open(path) as f:
+        return yaml.safe_load(f)
+
+
+settings = load_settings()
+
+
+def database_url():
+    db = settings["database"]
+    return os.environ.get(db["url_env"], db["default_url"])  # env wins over the local default

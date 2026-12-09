@@ -1,0 +1,5 @@
+# pinned on 8 Dec 2026 (checked on PyPI that day)
+# more libraries get added on the day they are first used
+pyyaml==6.0.4
+psycopg[binary]==3.3.10
+httpx==0.29.0
