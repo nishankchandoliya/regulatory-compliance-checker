@@ -37,8 +37,8 @@ Local model:
 ```bash
 brew install ollama && brew pin ollama
 ollama serve            # in a seperate terminal
-ollama pull qwen3.5:4b
-python -m eval.bench_local_llm   # speed and memory check, writes reports/bench_local_llm.json
+ollama pull qwen3.5:4b-q4_K_M
+python -m eval.bench_local_llm   # speed and memory check, writes a json in reports/
 ```
 
 ## Pinned versions (8 Dec 2026)
@@ -49,9 +49,20 @@ python -m eval.bench_local_llm   # speed and memory check, writes reports/bench_
 | Docker engine (OrbStack) | 29.8.2 |
 | Postgres + pgvector image | pgvector/pgvector:1.0.0-pg18 |
 | Ollama | 0.40.21 |
-| Local model | qwen3.5:4b (MLX, nvfp4) |
+| Local model | qwen3.5:4b-q4_K_M (GGUF) |
 
 Python packages are pinned in `requirements.txt` and `requirements-dev.txt`
+
+## Local model speed (M3, 8 GB, 9 Dec 2026)
+
+Measured with `eval/bench_local_llm.py`, other apps closed, Ollama 0.40.21, flash attention and q8_0 KV cache on. Results are in `reports/`
+
+| Build | Writing tok/s (8K / 16K ctx) | Reading tok/s | 12K-token prompt | Memory loaded | Prompt over num_ctx |
+|---|---|---|---|---|---|
+| qwen3.5:4b-q4_K_M (GGUF, used) | 10.2-11.6 / 7.7-9.9 | 100-170 | 125 s | 2.8-3.0 GB | error 400 |
+| qwen3.5:4b (MLX nvfp4) | 11.1-11.6 / 8.6-11.6 | 150-220 | 116 s | 4.1-4.3 GB | read in full, num_ctx ignored |
+
+We use the GGUF build: a little slower, but about 1.2 GB less memory and it respects `num_ctx`
 
 ## Repo layout
 

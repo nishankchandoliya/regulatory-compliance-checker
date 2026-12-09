@@ -10,14 +10,14 @@ database:
 llm:
   # which provider and model each role uses. switching to a paid model later is a change here
   roles:
-    extract: {provider: ollama, model: "qwen3.5:4b"}
+    extract: {provider: ollama, model: "qwen3.5:4b-q4_K_M"}
     judge: {provider: gemini_free, model: gemma-4-31b-it}
-    judge_small: {provider: ollama, model: "qwen3.5:4b"}   # small side of the model ablation
+    judge_small: {provider: ollama, model: "qwen3.5:4b-q4_K_M"}   # small side of the model ablation
     draft: {provider: gemini_free, model: gemma-4-31b-it}
 
   # $0 guard: only these models can be called. price is per 1M tokens and must stay 0
   free_models:
-    "qwen3.5:4b": {price_in: 0.0, price_out: 0.0}
+    "qwen3.5:4b-q4_K_M": {price_in: 0.0, price_out: 0.0}
     gemma-4-31b-it: {price_in: 0.0, price_out: 0.0}
     gemma-4-26b-a4b-it: {price_in: 0.0, price_out: 0.0}   # fallback if 31b gets cut
 
