@@ -1,0 +1,135 @@
+# every RBI text we use. download.py reads this list
+# urls found on rbi.org.in on 12 Dec 2026 (master direction page + "previous versions" page)
+# version tag = <short name>_<updated as on date>. old circulars use their issue date
+# updated_as_on and effective_date were read from the html text, not from file names.
+# 28 Nov 2025 versions: effective on issue. later versions: amendments take effect on the updated date.
+# DL: in force on issue (paras 6 and 17 later). KFS circular: applies to loans sanctioned from 1 Oct 2024
+#
+# page_url: the html page, this is the main text we parse (a script can download it)
+# pdfs: rbidocs.rbi.org.in answers scripts with a bot check page, so these are saved by hand
+#   into data/raw/rbi/_inbox/ with their original file name. only the ones in `need` are required
+
+snapshot_date: "2026-12-12"   # corpus frozen on this day, later RBI updates become new versions
+
+# pdfs we need now (version_tag.part). the apr illustration is inside the html of RBC para 29(3),
+# so the annexes are only the kfs format and similar forms. older annexes only if a later day needs them
+need_pdfs:
+  - RBC_2026-07-01.annex1
+  - RBC_2026-07-01.annex2
+  - CF_2026-07-15.annex1
+  - CF_2026-07-15.annex2
+  - CF_2026-07-15.annex3
+  - KFS_2024-04-15.annex_a
+  - KFS_2024-04-15.annex_b
+  - KFS_2024-04-15.annex_c
+
+docs:
+  # --- NBFC Credit Facilities Directions, 2025 (id 12957) ---
+  - short: CF
+    direction: "Reserve Bank of India (Non-Banking Financial Companies: Credit Facilities) Directions, 2025"
+    version_tag: CF_2025-11-28
+    updated_as_on: ""
+    effective_date: "2025-11-28"
+    page_url: https://rbi.org.in/Scripts/NotificationPreVersion.aspx?id=12957&Histid=64
+    pdfs:
+      main: https://rbidocs.rbi.org.in/rdocs/notification/PDFs/NOTIFICATION_12957_28_11_2025.PDF
+      annex1: https://rbidocs.rbi.org.in/rdocs/content/pdfs/347MDM30012026_AN1.pdf
+      annex2: https://rbidocs.rbi.org.in/rdocs/content/pdfs/347MDM30012026_AN2.pdf
+      annex3: https://rbidocs.rbi.org.in/rdocs/content/pdfs/347MDM30012026_AN3.pdf
+  - short: CF
+    direction: "Reserve Bank of India (Non-Banking Financial Companies: Credit Facilities) Directions, 2025"
+    version_tag: CF_2026-02-13
+    updated_as_on: "2026-02-13"
+    effective_date: "2026-02-13"
+    page_url: https://rbi.org.in/Scripts/NotificationPreVersion.aspx?id=12957&Histid=204
+    pdfs:
+      main: https://rbidocs.rbi.org.in/rdocs/notification/PDFs/NOTIFICATION_12957_01_04_2026.PDF
+      annex1: https://rbidocs.rbi.org.in/rdocs/content/pdfs/347MD30012026_AN1.pdf
+      annex2: https://rbidocs.rbi.org.in/rdocs/content/pdfs/347MD30012026_AN2.pdf
+      annex3: https://rbidocs.rbi.org.in/rdocs/content/pdfs/347MD30012026_AN3.pdf
+  - short: CF
+    direction: "Reserve Bank of India (Non-Banking Financial Companies: Credit Facilities) Directions, 2025"
+    version_tag: CF_2026-04-01
+    updated_as_on: "2026-04-01"
+    effective_date: "2026-04-01"
+    page_url: https://rbi.org.in/Scripts/NotificationPreVersion.aspx?id=12957&Histid=213
+    pdfs:
+      main: https://rbidocs.rbi.org.in/rdocs/notification/PDFs/NOTIFICATION_12957_13_02_2026.PDF
+      annex1: https://rbidocs.rbi.org.in/rdocs/content/pdfs/347MD30012026_AN1.pdf
+      annex2: https://rbidocs.rbi.org.in/rdocs/content/pdfs/347MD30012026_AN2.pdf
+      annex3: https://rbidocs.rbi.org.in/rdocs/content/pdfs/347MD30012026_AN3.pdf
+  - short: CF
+    direction: "Reserve Bank of India (Non-Banking Financial Companies: Credit Facilities) Directions, 2025"
+    version_tag: CF_2026-07-01
+    updated_as_on: "2026-07-01"
+    effective_date: "2026-07-01"
+    page_url: https://rbi.org.in/Scripts/NotificationPreVersion.aspx?id=12957&Histid=216
+    pdfs:
+      main: https://rbidocs.rbi.org.in/rdocs/notification/PDFs/NOTIFICATION_12957_01_07_2026.PDF
+      annex1: https://rbidocs.rbi.org.in/rdocs/content/pdfs/347MD01072026_AN1.pdf
+      annex2: https://rbidocs.rbi.org.in/rdocs/content/pdfs/347MD01072026_AN2.pdf
+      annex3: https://rbidocs.rbi.org.in/rdocs/content/pdfs/347MD01072026_AN3.pdf
+  - short: CF
+    direction: "Reserve Bank of India (Non-Banking Financial Companies: Credit Facilities) Directions, 2025"
+    version_tag: CF_2026-07-15
+    updated_as_on: "2026-07-15"
+    effective_date: "2026-07-15"
+    page_url: https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12957
+    pdfs:
+      main: https://rbidocs.rbi.org.in/rdocs/notification/PDFs/347MD5CC21D3597C04354B67A42A1A4CB439C.PDF
+      annex1: https://rbidocs.rbi.org.in/rdocs/content/pdfs/347MD15072026_AN1.pdf
+      annex2: https://rbidocs.rbi.org.in/rdocs/content/pdfs/347MD15072026_AN2.pdf
+      annex3: https://rbidocs.rbi.org.in/rdocs/content/pdfs/347MD15072026_AN3.pdf
+
+  # --- NBFC Responsible Business Conduct Directions, 2025 (id 12942) ---
+  - short: RBC
+    direction: "Reserve Bank of India (Non-Banking Financial Companies: Responsible Business Conduct) Directions, 2025"
+    version_tag: RBC_2025-11-28
+    updated_as_on: ""
+    effective_date: "2025-11-28"
+    page_url: https://rbi.org.in/Scripts/NotificationPreVersion.aspx?id=12942&Histid=77
+    pdfs:
+      main: https://rbidocs.rbi.org.in/rdocs/notification/PDFs/NOTIFICATION_12942_28_11_2025.PDF
+      annex1: https://rbidocs.rbi.org.in/rdocs/content/pdfs/362MD28112025A1.pdf
+      annex2: https://rbidocs.rbi.org.in/rdocs/content/pdfs/362MD28112025A2.pdf
+  - short: RBC
+    direction: "Reserve Bank of India (Non-Banking Financial Companies: Responsible Business Conduct) Directions, 2025"
+    version_tag: RBC_2026-04-01
+    updated_as_on: "2026-04-01"
+    effective_date: "2026-04-01"
+    page_url: https://rbi.org.in/Scripts/NotificationPreVersion.aspx?id=12942&Histid=167
+    pdfs:
+      main: https://rbidocs.rbi.org.in/rdocs/notification/PDFs/NOTIFICATION_12942_01_04_2026.PDF
+      annex1: https://rbidocs.rbi.org.in/rdocs/content/pdfs/362MD01042026_AN1.pdf
+      annex2: https://rbidocs.rbi.org.in/rdocs/content/pdfs/362MD01042026_AN2.pdf
+  - short: RBC
+    direction: "Reserve Bank of India (Non-Banking Financial Companies: Responsible Business Conduct) Directions, 2025"
+    version_tag: RBC_2026-07-01
+    updated_as_on: "2026-07-01"
+    effective_date: "2026-07-01"
+    page_url: https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12942
+    pdfs:
+      main: https://rbidocs.rbi.org.in/rdocs/notification/PDFs/362MD26CA543937BA439A97E1BCFC08CF5808.PDF
+      annex1: https://rbidocs.rbi.org.in/rdocs/content/pdfs/362MD29092026_AN1.pdf
+      annex2: https://rbidocs.rbi.org.in/rdocs/content/pdfs/362MD29092026_AN2.pdf
+
+  # --- old texts, replaced by the 28 Nov 2025 consolidation ---
+  - short: DL
+    direction: "Reserve Bank of India (Digital Lending) Directions, 2025"
+    version_tag: DL_2025-05-08
+    updated_as_on: ""
+    effective_date: "2025-05-08"
+    page_url: https://rbi.org.in/Scripts/NotificationUser.aspx?Id=12848&Mode=0
+    pdfs:
+      main: https://rbidocs.rbi.org.in/rdocs/notification/PDFs/36NT8C402BE7C2A349E0BFFF3C526668CD7A.PDF
+  - short: KFS
+    direction: "Key Facts Statement (KFS) for Loans & Advances (RBI/2024-25/18)"
+    version_tag: KFS_2024-04-15
+    updated_as_on: ""
+    effective_date: "2024-10-01"
+    page_url: https://rbi.org.in/Scripts/NotificationUser.aspx?Id=12663&Mode=0
+    pdfs:
+      main: https://rbidocs.rbi.org.in/rdocs/notification/PDFs/CIRCULARKFS1504242AE2500BAF494C2A82442B0B642705C1.PDF
+      annex_a: https://rbidocs.rbi.org.in/rdocs/content/pdfs/CIRCULARKFS1504242_A.pdf
+      annex_b: https://rbidocs.rbi.org.in/rdocs/content/pdfs/CIRCULARKFS1504242_B.pdf
+      annex_c: https://rbidocs.rbi.org.in/rdocs/content/pdfs/CIRCULARKFS1504242_C.pdf
