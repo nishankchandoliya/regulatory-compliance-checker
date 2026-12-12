@@ -2,8 +2,6 @@
 
 Indian lenders (banks and NBFCs) must give borrowers a Key Fact Statement and follow RBI rules on digital lending, fees and disclosures. Checking every loan document against these rules by hand is slow and easy to get wrong. This project reads a loan document, finds the RBI rules that apply and checks each one, with a citation to the exact RBI paragraph
 
-Work in progress. Day 1 sets up the repo, the database and the local model
-
 ## Scope
 
 - Retail loan documents (KFS, sanction letter, loan agreement) checked against selected RBI Master Directions for NBFCs and banks
@@ -41,6 +39,19 @@ ollama pull qwen3.5:4b-q4_K_M
 python -m eval.bench_local_llm   # speed and memory check, writes a json in reports/
 ```
 
+## RBI corpus
+
+```bash
+make ingest        # download or reuse the RBI texts, check hashes, write data/processed/chunks.jsonl
+make ingest-fixed  # same texts in plain 512-token windows (only for the chunking comparison)
+```
+
+The list of texts is in `configs/rbi_sources.yaml`: every version of the NBFC Credit Facilities Directions (5) and the NBFC Responsible Business Conduct Directions (3) since 28 Nov 2025, plus the old Digital Lending Directions (8 May 2025) and the KFS circular (15 Apr 2024). Corpus snapshot: 12 Dec 2026
+
+- The main text comes from the rbi.org.in html pages. The script keeps only the block with the direction text and hashes it, so a silent change by RBI shows up as a new version and nothing is overwritten. `data/manifest.csv` records file, url, dates, version, status and SHA-256
+- The annex PDFs (KFS format and similar) are on rbidocs.rbi.org.in, which shows a bot check to scripts. Save them by hand into `data/raw/rbi/_inbox/` with their original names. `make ingest` prints the links of any that are missing
+- One chunk per numbered paragraph, or per sub-clause like 29(3). Ids such as `RBC-29-3` stay the same across versions. Each chunk has the direction, chapter, section, version, status, effective date, source url and any amendment footnotes
+
 ## Pinned versions (8 Dec 2026)
 
 | Tool | Version |
@@ -68,7 +79,7 @@ We use the GGUF build: a little slower, but about 1.2 GB less memory and it resp
 
 ```
 configs/     settings.yaml, all settings in one place
-data/        downloaded and generated data (not committed)
+data/        manifest.csv is committed, downloaded and generated data is not
 src/         ingest, db, retrieval, agent, tools, guardrails, api, ui
 synth/       synthetic loan document templates
 eval/        evaluation and benchmark scripts

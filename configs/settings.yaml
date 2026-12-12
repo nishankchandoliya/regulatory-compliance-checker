@@ -43,6 +43,13 @@ llm:
   max_retries: 4
   backoff_s: 2
 
+ingest:
+  chunker: paragraph     # paragraph | fixed. fixed is only for the chunking comparison
+  max_words: 450         # a paragraph chunk longer than this is cut at its (i) / (a) items
+  fixed_tokens: 512
+  fixed_overlap: 64
+  words_per_token: 0.75  # rough count until the embedding tokenizer is added
+
 retrieval:
   top_k_each: 50        # top 50 from vector and from bm25 before fusion
   rrf_k: 60
@@ -53,5 +60,5 @@ agent:
   concurrency: 8
 
 tolerances:
-  apr_pp: 0.05     # percentage points, proposal for day 4 (needs approval there)
+  apr_pp: 0.05     # percentage points, proposal (not approved yet)
   amount_inr: 1.0

@@ -1,4 +1,6 @@
 PY = .venv/bin/python
+# models (docling now, embeddings later) are cached inside the project, not in ~/.cache
+export HF_HOME := $(CURDIR)/data/cache/huggingface
 
 # creates the venv and installs pinned packages
 setup:
@@ -20,4 +22,13 @@ db-up:
 db-down:
 	docker compose down
 
-.PHONY: setup lint test db-up db-down
+# rbi texts: download (or reuse), check hashes, parse and cut into chunks
+ingest:
+	$(PY) -m src.ingest.download
+	$(PY) -m src.ingest.chunk
+
+# same corpus with plain 512-token windows, only for the chunking ablation
+ingest-fixed:
+	$(PY) -m src.ingest.chunk --chunker fixed
+
+.PHONY: setup lint test db-up db-down ingest ingest-fixed

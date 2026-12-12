@@ -1,5 +1,5 @@
 # measures the local model on this mac: prompt reading speed, writing speed and peak memory
-# at 8K and 16K context. also checks how ollama reports prompt_eval_count (the day 6 context guard needs it)
+# at 8K and 16K context. also checks how ollama reports prompt_eval_count (the llm context guard needs it)
 # run: python -m eval.bench_local_llm [model]   (ollama must be running, close heavy apps first)
 import json
 import platform
