@@ -31,4 +31,8 @@ ingest:
 ingest-fixed:
 	$(PY) -m src.ingest.chunk --chunker fixed
 
-.PHONY: setup lint test db-up db-down ingest ingest-fixed
+# drops and rebuilds the loan tables with synthetic data (same seed = same rows), prints counts
+seed-db:
+	$(PY) -m src.db.seed_loans
+
+.PHONY: setup lint test db-up db-down ingest ingest-fixed seed-db

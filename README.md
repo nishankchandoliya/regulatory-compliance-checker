@@ -52,6 +52,22 @@ The list of texts is in `configs/rbi_sources.yaml`: every version of the NBFC Cr
 - The annex PDFs (KFS format and similar) are on rbidocs.rbi.org.in, which shows a bot check to scripts. Save them by hand into `data/raw/rbi/_inbox/` with their original names. `make ingest` prints the links of any that are missing
 - One chunk per numbered paragraph, or per sub-clause like 29(3). Ids such as `RBC-29-3` stay the same across versions. Each chunk has the direction, chapter, section, version, status, effective date, source url and any amendment footnotes
 
+## Loan database
+
+```bash
+make seed-db     # drop, recreate and load the synthetic loan tables, then print row counts
+```
+
+`src/db/schema.sql` holds the tables: `lenders`, `products`, `loans`, `repayment_schedule`, `documents`, plus `loan_charges` (each charge on its own row, so a charge missing from a KFS can be found) and `borrowers`. `chunks` holds the RBI paragraphs from `make ingest`
+
+`src/db/seed_loans.py` makes 20 lenders, 50 products and 3,000 personal loans sanctioned between Jan 2024 and Nov 2026, all from one random seed in `configs/settings.yaml`. All names are made up and websites use the reserved `.example` domain. Digital products always have a cooling-off period of at least one day (Credit Facilities Directions para 11(1))
+
+Each loan has its fee, itemised charges and a monthly reducing balance schedule in paise. `apr_disclosed` is computed the way RBI asks in Responsible Business Conduct Directions para 29(3): IRR on the net disbursed amount, times 12. `tests/test_apr.py` checks this against RBI's own example in that paragraph (20,000 loan, 400 charges, 24 EMIs: APR 17.07%, and all 24 schedule rows)
+
+`src/db/mismatch.py` copies a loan and changes one fact (APR, fee, a hidden or extra charge, one schedule row, cooling-off days, grievance contact). The copy is what a test document shows and the change record is its exact label
+
+The SQL tool connects as `checker_ro`: SELECT only on the loan tables (not `borrowers`), read-only transactions and a 5 second statement timeout
+
 ## Pinned versions (8 Dec 2026)
 
 | Tool | Version |

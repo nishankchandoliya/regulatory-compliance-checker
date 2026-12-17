@@ -18,3 +18,8 @@ settings = load_settings()
 def database_url():
     db = settings["database"]
     return os.environ.get(db["url_env"], db["default_url"])  # env wins over the local default
+
+
+def database_ro_url():
+    db = settings["database"]
+    return os.environ.get(db["ro_url_env"], db["default_ro_url"])
