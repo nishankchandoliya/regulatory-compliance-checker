@@ -1,0 +1,240 @@
+# rule catalog. rules are data, the agent reads them from here (not from prompts)
+#
+# every rule points to one paragraph of the current corpus (para_id + version_tag) and carries
+# an anchor: a short exact quote from that paragraph. tests/test_rules.py checks the paragraph
+# exists and the quote is really in it, so a rule can not silently point at the wrong text
+#
+# check_type:
+#   text         the document must say something (read the document only)
+#   number       a number in the document must meet a limit (document only)
+#   cross_check  a value in the document must match the loan database
+# applies_to:
+#   doc_types        which documents the rule is checked on
+#   digital_only     true = only loans from a digital product
+#   sanctioned_from  the paragraph itself says it covers loans sanctioned on or after this date.
+#                    null = no date in the paragraph, date logic per version comes later (rule versions)
+#tolerance: only for number and cross_check rules, with the reason writen down
+# tools: loan_facts = fixed sql lookup of the loan, apr = src/tools/apr.py
+
+catalog_version: 1
+corpus_snapshot: "2026-12-12"
+
+rules:
+
+  - id: R01
+    name: kfs_validity_period
+    source: {direction: RBC, para_id: RBC-29-2, version_tag: RBC_2026-07-01}
+    anchor: "shall have a validity period of at least three working days for loans having tenor of seven days or more"
+    applies_to: {doc_types: [kfs], digital_only: false, sanctioned_from: "2024-10-01"}
+    check_type: number
+    description: >-
+      The KFS states how long the offer stays valid. At least 3 working days when the loan
+      tenor is 7 days or more, at least 1 working day when the tenor is under 7 days
+    tools: [loan_facts]
+    tolerance: null
+    severity: medium
+
+  - id: R02
+    name: kfs_apr_shown
+    source: {direction: RBC, para_id: RBC-29-3, version_tag: RBC_2026-07-01}
+    anchor: "The KFS shall also include a computation sheet of Annual Percentage Rate (APR)"
+    applies_to: {doc_types: [kfs], digital_only: false, sanctioned_from: "2024-10-01"}
+    check_type: text
+    description: >-
+      The KFS shows the APR as a percentage, together with the computation sheet
+      (loan amount, fees, net disbursed amount, total interest, APR)
+    tools: []
+    tolerance: null
+    severity: high
+
+  - id: R03
+    name: apr_matches_computed
+    source: {direction: RBC, para_id: RBC-29-3, version_tag: RBC_2026-07-01}
+    anchor: "APR will include all charges which are levied by the NBFC"
+    applies_to: {doc_types: [kfs], digital_only: false, sanctioned_from: "2024-10-01"}
+    check_type: cross_check
+    description: >-
+      The APR printed in the KFS matches the APR we compute from the stored principal, all
+      upfront fees and charges and the stored repayment schedule (IRR on net disbursed
+      amount x 12, the method of RBI's own illustration)
+    tools: [loan_facts, apr]
+    tolerance:
+      kind: apr_pp
+      value: 0.05
+      add_rounding_band: true
+      reason: >-
+        RBI prints APR with 2 decimals and rounds instalments to whole rupees (969.73 shown as 970,
+        which moves its own example from 17.07 to 17.10). 0.05 pp covers printing. on small short
+        loans rounding instalments to rupees moves the APR more (up to 0.22 pp on our synthetic
+        loans), so the band = APR with rupee instalments minus exact APR is added per loan
+    severity: high
+
+  - id: R04
+    name: kfs_schedule_shown
+    source: {direction: RBC, para_id: RBC-29-3, version_tag: RBC_2026-07-01}
+    anchor: "and the amortisation schedule of the loan over the loan tenor"
+    applies_to: {doc_types: [kfs], digital_only: false, sanctioned_from: "2024-10-01"}
+    check_type: text
+    description: >-
+      The KFS includes the repayment (amortisation) schedule for the whole tenor:
+      one row per instalment with due date and amount
+    tools: []
+    tolerance: null
+    severity: high
+
+  - id: R05
+    name: schedule_matches_db
+    source: {direction: RBC, para_id: RBC-29-3, version_tag: RBC_2026-07-01}
+    anchor: "and the amortisation schedule of the loan over the loan tenor"
+    applies_to: {doc_types: [kfs], digital_only: false, sanctioned_from: "2024-10-01"}
+    check_type: cross_check
+    description: >-
+      The schedule in the KFS matches the stored schedule: same number of instalments and
+      every instalment amount equal within the tolerance
+    tools: [loan_facts]
+    tolerance:
+      kind: inr
+      value: 1.0
+      reason: "instalments are often printed rounded to whole rupees (RBI's example: 969.73 shown as 970)"
+    severity: high
+
+  - id: R06
+    name: fees_match_db
+    source: {direction: RBC, para_id: RBC-annex1-2, version_tag: RBC_2026-07-01}
+    anchor: "Fee/ Charges (An NBFC may disclose the amount net of any taxes such as GST)"
+    applies_to: {doc_types: [kfs], digital_only: false, sanctioned_from: "2024-10-01"}
+    check_type: cross_check
+    description: >-
+      The processing fee and every other fee or charge listed in the KFS (part 1, row 8)
+      matches the stored amount, and the KFS lists no charge the loan record does not have
+    tools: [loan_facts]
+    tolerance:
+      kind: inr
+      value: 1.0
+      reason: "fees may be printed rounded to whole rupees. the KFS may show fees net of GST, the extractor must say which"
+    severity: high
+
+  - id: R07
+    name: third_party_charges_separate
+    source: {direction: RBC, para_id: RBC-29-4, version_tag: RBC_2026-07-01}
+    anchor: "shall also form part of the APR and shall be disclosed separately"
+    applies_to: {doc_types: [kfs], digital_only: false, sanctioned_from: "2024-10-01"}
+    check_type: cross_check
+    description: >-
+      Charges collected for third parties (insurance, legal, stamp duty and similar) are shown
+      separately from the NBFC's own fees (KFS part 1, row 8B)
+    tools: [loan_facts]
+    tolerance: null
+    severity: medium
+
+  - id: R08
+    name: no_charge_outside_kfs
+    source: {direction: RBC, para_id: RBC-29-5, version_tag: RBC_2026-07-01}
+    anchor: "Any fees, charges, etc. which are not mentioned in the KFS cannot be charged by the NBFC to the borrower"
+    applies_to: {doc_types: [kfs], digital_only: false, sanctioned_from: "2024-10-01"}
+    check_type: cross_check
+    description: >-
+      Every charge stored for the loan appears in the KFS. A stored charge missing from
+      the KFS is a violation (the borrower is charged something the KFS never mentioned)
+    tools: [loan_facts]
+    tolerance: null
+    severity: high
+
+  - id: R09
+    name: penal_charges_disclosed
+    source: {direction: RBC, para_id: RBC-30-6, version_tag: RBC_2026-07-01}
+    anchor: "The quantum and reason for penal charges shall be clearly disclosed by the NBFC to the customers upfront"
+    applies_to: {doc_types: [kfs, loan_agreement], digital_only: false, sanctioned_from: "2024-04-01"}
+    check_type: text
+    description: >-
+      The document states the amount (or rate) of penal charges and what they are charged for.
+      Only pointing to a schedule on the website is not enough
+    tools: []
+    tolerance: null
+    severity: high
+
+  - id: R10
+    name: no_penal_interest
+    source: {direction: RBC, para_id: RBC-30-1, version_tag: RBC_2026-07-01}
+    anchor: "shall not be levied in the form of ‘penal interest’ that is added to the rate of interest"
+    applies_to: {doc_types: [kfs, loan_agreement], digital_only: false, sanctioned_from: "2024-04-01"}
+    check_type: text
+    description: >-
+      Penalty for default or other breach is a fixed penal charge, not extra interest added to
+      the loan rate (for example "2% p.a. additional interest on overdue amount" is a violation),
+      and no interest is charged on penal charges
+    tools: []
+    tolerance: null
+    severity: high
+
+  - id: R11
+    name: cooling_off_stated
+    source: {direction: CF, para_id: CF-11-1, version_tag: CF_2026-07-15}
+    anchor: "subject to the period so determined not being less than one day"
+    applies_to: {doc_types: [kfs], digital_only: true, sanctioned_from: null}
+    check_type: number
+    description: >-
+      For a digital loan the KFS states the cooling-off (look-up) period during which the borrower
+      can exit by paying principal and proportionate APR without penalty, and the period is at
+      least 1 day
+    tools: []
+    tolerance: null
+    severity: high
+
+  - id: R12
+    name: cooling_off_matches_db
+    source: {direction: CF, para_id: CF-11-1, version_tag: CF_2026-07-15}
+    anchor: "The cooling off period shall be determined by the NBFC in terms of their credit policy"
+    applies_to: {doc_types: [kfs], digital_only: true, sanctioned_from: null}
+    check_type: cross_check
+    description: >-
+      The cooling-off period in the KFS is the one set for the product in the lender's
+      policy (products.cooling_off_days)
+    tools: [loan_facts]
+    tolerance:
+      kind: days
+      value: 0
+      reason: "a whole number of days, any difference means the borrower is told the wrong period"
+    severity: medium
+
+  - id: R13
+    name: grievance_officer_in_kfs
+    source: {direction: CF, para_id: CF-12-2, version_tag: CF_2026-07-15}
+    anchor: "Contact details of the nodal grievance redressal officers shall be prominently displayed"
+    applies_to: {doc_types: [kfs], digital_only: true, sanctioned_from: null}
+    check_type: text
+    description: >-
+      For a digital loan the KFS gives the nodal grievance redressal officer's contact details
+      (at least a phone number and an email id)
+    tools: []
+    tolerance: null
+    severity: high
+
+  - id: R14
+    name: grievance_contact_matches_db
+    source: {direction: RBC, para_id: RBC-annex1-3, version_tag: RBC_2026-07-01}
+    anchor: "Phone number and email id of the nodal grievance redressal officer"
+    applies_to: {doc_types: [kfs], digital_only: false, sanctioned_from: "2024-10-01"}
+    check_type: cross_check
+    description: >-
+      The grievance officer's phone number and email id in the KFS (part 2, row 3) are the
+      lender's stored ones
+    tools: [loan_facts]
+    tolerance:
+      kind: exact
+      value: 0
+      reason: "compared after cleanup only (phone: digits, email: lower case). a wrong digit means a dead contact"
+    severity: medium
+
+  - id: R15
+    name: lender_named_on_kfs
+    source: {direction: CF, para_id: CF-9-3, version_tag: CF_2026-07-15}
+    anchor: "digitally signed documents (on the letter head of the NBFC) viz., KFS"
+    applies_to: {doc_types: [kfs], digital_only: true, sanctioned_from: null}
+    check_type: cross_check
+    description: >-
+      A digital loan's KFS is issued in the name of the NBFC that lends (the stored lender),
+      not only under the app or LSP brand
+    tools: [loan_facts]
+    tolerance: null
+    severity: high

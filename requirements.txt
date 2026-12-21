@@ -9,3 +9,5 @@ beautifulsoup4==4.15.0   # rbi html pages, also comes with docling but we import
 lxml==6.2.1
 # synthetic loans (added 12 Dec 2026). docling already pulls it, pinned here because we import it
 faker==40.69.0
+# rule catalog (added 21 Dec 2026). docling already pulls it, pinned because we import it
+pydantic==2.14.4

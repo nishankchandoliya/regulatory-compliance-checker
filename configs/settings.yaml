@@ -61,9 +61,6 @@ retrieval:
 agent:
   concurrency: 8
 
-tolerances:
-  apr_pp: 0.05     # percentage points, proposal (not approved yet)
-  amount_inr: 1.0
 
 synth_db:
   seed: 42

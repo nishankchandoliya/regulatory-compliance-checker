@@ -68,6 +68,19 @@ Each loan has its fee, itemised charges and a monthly reducing balance schedule 
 
 The SQL tool connects as `checker_ro`: SELECT only on the loan tables (not `borrowers`), read-only transactions and a 5 second statement timeout
 
+## Rule catalog
+
+```bash
+python -m src.agent.rules            # list the rules
+python -m src.agent.rules --report   # rebuild reports/rule_sources.md
+```
+
+`configs/rules.yaml` holds the rules as data (15 now). Each rule has an id, the source paragraph and version it comes from (for example `RBC-29-3` in `RBC_2026-07-01`), a short exact quote from that paragraph (the anchor), where it applies (document type, digital loans only, sanctioned from which date), the check type (`text`, `number` or `cross_check` against the loan database), the tools it needs, a tolerance with its reason and a severity
+
+`src/agent/rules.py` loads the file with pydantic, so a wrong key or value fails at load time. `tests/test_rules.py` checks that every source paragraph exists in the current version and that every anchor quote is really in it. `reports/rule_sources.md` shows each rule next to its paragraph text
+
+APR tolerance: 0.05 percentage points plus a per-loan rounding band. RBI itself rounds instalments to whole rupees, and on small short loans that alone moves the APR by up to 0.22 points (measured on our synthetic loans), so a flat 0.05 would flag correct documents
+
 ## Pinned versions (8 Dec 2026)
 
 | Tool | Version |
@@ -78,7 +91,7 @@ The SQL tool connects as `checker_ro`: SELECT only on the loan tables (not `borr
 | Ollama | 0.40.21 |
 | Local model | qwen3.5:4b-q4_K_M (GGUF) |
 
-Python packages are pinned in `requirements.txt` and `requirements-dev.txt`
+Python packages are pinned in `requirements.txt` and `requirements-dev.txt`. `requirements-lock.txt` pins every package underneath them too (torch, docling's model code and so on) and `make setup` installs with it, because a fresh install on 21 Dec 2026 pulled torch 2.16 and PDF parsing failed
 
 ## Local model speed (M3, 8 GB, 9 Dec 2026)
 
@@ -94,7 +107,7 @@ We use the GGUF build: a little slower, but about 1.2 GB less memory and it resp
 ## Repo layout
 
 ```
-configs/     settings.yaml, all settings in one place
+configs/     settings.yaml (all settings), rules.yaml (rule catalog), rbi_sources.yaml
 data/        manifest.csv is committed, downloaded and generated data is not
 src/         ingest, db, retrieval, agent, tools, guardrails, api, ui
 synth/       synthetic loan document templates
