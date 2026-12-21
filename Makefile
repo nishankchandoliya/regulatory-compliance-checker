@@ -6,7 +6,7 @@ export HF_HOME := $(CURDIR)/data/cache/huggingface
 setup:
 	python3 -m venv .venv
 	$(PY) -m pip install --upgrade pip
-	$(PY) -m pip install -r requirements-dev.txt
+	$(PY) -m pip install -r requirements-dev.txt -c requirements-lock.txt
 	.venv/bin/pre-commit install
 
 lint:
