@@ -11,3 +11,6 @@ lxml==6.2.1
 faker==40.69.0
 # rule catalog (added 21 Dec 2026). docling already pulls it, pinned because we import it
 pydantic==2.14.4
+# retrieval (added 21 Dec 2026). uses the torch and transformers docling already brought
+sentence-transformers==6.3.0
+rank_bm25==0.2.2

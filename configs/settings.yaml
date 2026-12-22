@@ -53,10 +53,23 @@ ingest:
   words_per_token: 0.75  # rough count until the embedding tokenizer is added
 
 retrieval:
+  # models are pinned to a commit on the hugging face hub, so a new upload can not change our vectors
+  embed_model: BAAI/bge-base-en-v1.5
+  embed_revision: a5beb1e3e68b9ab74eb54cfd186867f64f240e1a
+  embed_dim: 768
+  query_prefix: "Represent this sentence for searching relevant passages: "  # from the bge model card, queries only
+  embed_batch: 16
+  rerank_model: BAAI/bge-reranker-base
+  rerank_revision: 2cfc18c9415c912f9d8155881c133215df768a70
+  max_tokens: 512       # both models cut text after this
+  hnsw_m: 16
+  hnsw_ef_construction: 64
+  hnsw_ef_search: 100
   top_k_each: 50        # top 50 from vector and from bm25 before fusion
   rrf_k: 60
   rerank_in: 20
   rerank_out: 5
+  rewrite_with_rule: true   # when a rule is given, search with its description instead of a short query
 
 agent:
   concurrency: 8

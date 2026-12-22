@@ -22,10 +22,15 @@ db-up:
 db-down:
 	docker compose down
 
-# rbi texts: download (or reuse), check hashes, parse and cut into chunks
+# rbi texts: download (or reuse), check hashes, parse and cut into chunks, embed them
 ingest:
 	$(PY) -m src.ingest.download
 	$(PY) -m src.ingest.chunk
+	$(PY) -m src.ingest.embed
+
+# vectors for every chunk (cached by text hash), written into the chunks table with an hnsw index
+embed:
+	$(PY) -m src.ingest.embed
 
 # same corpus with plain 512-token windows, only for the chunking ablation
 ingest-fixed:
@@ -34,5 +39,6 @@ ingest-fixed:
 # drops and rebuilds the loan tables with synthetic data (same seed = same rows), prints counts
 seed-db:
 	$(PY) -m src.db.seed_loans
+	$(PY) -m src.ingest.embed
 
-.PHONY: setup lint test db-up db-down ingest ingest-fixed seed-db
+.PHONY: setup lint test db-up db-down ingest ingest-fixed embed seed-db
