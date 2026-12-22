@@ -42,7 +42,7 @@ python -m eval.bench_local_llm   # speed and memory check, writes a json in repo
 ## RBI corpus
 
 ```bash
-make ingest        # download or reuse the RBI texts, check hashes, write data/processed/chunks.jsonl
+make ingest        # download or reuse the RBI texts, check hashes, write data/processed/chunks.jsonl, embed them
 make ingest-fixed  # same texts in plain 512-token windows (only for the chunking comparison)
 ```
 
@@ -55,7 +55,7 @@ The list of texts is in `configs/rbi_sources.yaml`: every version of the NBFC Cr
 ## Loan database
 
 ```bash
-make seed-db     # drop, recreate and load the synthetic loan tables, then print row counts
+make seed-db     # drop, recreate and load the synthetic loan tables, then print row counts and reload the vectors
 ```
 
 `src/db/schema.sql` holds the tables: `lenders`, `products`, `loans`, `repayment_schedule`, `documents`, plus `loan_charges` (each charge on its own row, so a charge missing from a KFS can be found) and `borrowers`. `chunks` holds the RBI paragraphs from `make ingest`
@@ -80,6 +80,30 @@ python -m src.agent.rules --report   # rebuild reports/rule_sources.md
 `src/agent/rules.py` loads the file with pydantic, so a wrong key or value fails at load time. `tests/test_rules.py` checks that every source paragraph exists in the current version and that every anchor quote is really in it. `reports/rule_sources.md` shows each rule next to its paragraph text
 
 APR tolerance: 0.05 percentage points plus a per-loan rounding band. RBI itself rounds instalments to whole rupees, and on small short loans that alone moves the APR by up to 0.22 points (measured on our synthetic loans), so a flat 0.05 would flag correct documents
+
+## Search over the RBI paragraphs
+
+```bash
+make embed                                                   # vectors into the chunks table (cached)
+python -m src.retrieval.hybrid "cooling-off period for digital loans"          # all four modes
+python -m src.retrieval.hybrid "penal charges" --mode bm25
+```
+
+`retrieve(query, mode)` in `src/retrieval/hybrid.py` has four modes, so they can be compared on the same questions:
+
+| Mode | What it does |
+|---|---|
+| `vector` | cosine search in pgvector with `BAAI/bge-base-en-v1.5` (768 dims, HNSW index) |
+| `bm25` | keyword search with `rank_bm25`. The tokenizer keeps paragraph numbers like `29(3)` and hyphen words like `cooling-off` |
+| `hybrid` | top 50 of each, merged with reciprocal rank fusion (k = 60) |
+| `hybrid_rerank` | hybrid top 20, then the `BAAI/bge-reranker-base` cross-encoder keeps the best 5 |
+
+- Only current, not deleted paragraphs are searched. The filter runs before ranking, and the HNSW search uses pgvector's iterative scan so a filter never leaves fewer results than asked for
+- Both models run on CPU and are pinned to a Hugging Face commit in `configs/settings.yaml`. They are downloaded once into `data/cache/huggingface` (about 1.6 GB)
+- Vectors are cached in `data/cache/embeddings/`, keyed by SHA-256 of model, revision and text. Old versions repeat most paragraphs word for word, so 1,865 chunks need only 604 model passes (28 s on an M3). A re-run with a full cache takes about 2 s
+- When a rule is passed (`retrieve(..., rule=r)`) the search uses the rule name and description insted of the short query. Switch it off with `rewrite_with_rule` in settings
+- Every call returns the time per step. Measured on an M3 with 8 GB, warm models, 15 queries: vector about 50 ms, bm25 about 1 ms, hybrid about 50 ms, hybrid_rerank about 2 s (the reranker is almost all of it)
+- 27 of the 1,865 chunks are longer than 512 tokens and get cut by the models. They are annex tables, worked examples (like the APR example in RBC 29(3)) and definition lists. Only the start of each is in its vector; BM25 still sees all of it
 
 ## Pinned versions (8 Dec 2026)
 
