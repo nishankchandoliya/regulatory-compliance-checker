@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-22",
+  "model": "gemma-4-31b-it",
+  "schema": [
+    {
+      "para_id": "RBC-29-2",
+      "ok": true,
+      "tokens_in": 146,
+      "tokens_out": 44,
+      "model_s": 24.3,
+      "answer": {
+        "decision": "yes",
+        "days": 3,
+        "quote": "validity period of at least three working days for loans having tenor of seven days or more"
+      },
+      "raw": " {\n  \"decision\": \"yes\",\n  \"days\": 3,\n  \"quote\": \"validity period of at least three working days for loans having tenor of seven days or more\"\n}"
+    },
+    {
+      "para_id": "RBC-29-3",
+      "ok": true,
+      "tokens_in": 768,
+      "tokens_out": 55,
+      "model_s": 30.6,
+      "answer": {
+        "decision": "no",
+        "days": null,
+        "quote": "The text provides an illustrative example of a 30-day commencement of repayments, but does not set a mandatory minimum period in days for all loans."
+      },
+      "raw": " {\n  \"decision\": \"no\",\n  \"days\": null,\n  \"quote\": \"The text provides an illustrative example of a 30-day commencement of repayments, but does not set a mandatory minimum period in days for all loans.\"\n}"
+    },
+    {
+      "para_id": "RBC-annex1-2",
+      "ok": true,
+      "tokens_in": 598,
+      "tokens_out": 23,
+      "model_s": 39.0,
+      "answer": {
+        "decision": "no",
+        "days": null,
+        "quote": "Not mentioned in the provided text."
+      },
+      "raw": "{\"decision\": \"no\", \"days\": null, \"quote\": \"Not mentioned in the provided text.\"}"
+    }
+  ],
+  "prompt": [
+    {
+      "para_id": "RBC-29-2",
+      "ok": true,
+      "tokens_in": 256,
+      "tokens_out": 47,
+      "model_s": 40.0,
+      "answer": {
+        "decision": "yes",
+        "days": 1,
+        "quote": "a validity period of one working day for loans having tenor of less than seven days"
+      },
+      "raw": "```json\n{\n  \"decision\": \"yes\",\n  \"days\": 1,\n  \"quote\": \"a validity period of one working day for loans having tenor of less than seven days\"\n}\n```"
+    },
+    {
+      "para_id": "RBC-29-3",
+      "ok": true,
+      "tokens_in": 1137,
+      "tokens_out": 53,
+      "model_s": 50.7,
+      "answer": {
+        "decision": "no",
+        "days": null,
+        "quote": "The text provides an illustrative example of a loan, but it does not establish a mandatory minimum period in days for loans."
+      },
+      "raw": "```json\n{\n  \"decision\": \"no\",\n  \"days\": null,\n  \"quote\": \"The text provides an illustrative example of a loan, but it does not establish a mandatory minimum period in days for loans.\"\n}\n```"
+    },
+    {
+      "para_id": "RBC-annex1-2",
+      "ok": true,
+      "tokens_in": 960,
+      "tokens_out": 40,
+      "model_s": 19.0,
+      "answer": {
+        "decision": "not_stated",
+        "days": null,
+        "quote": "Loan term (year/months/days)"
+      },
+      "raw": "```json\n{\n  \"decision\": \"not_stated\",\n  \"days\": null,\n  \"quote\": \"Loan term (year/months/days)\"\n}\n```"
+    }
+  ]
+}

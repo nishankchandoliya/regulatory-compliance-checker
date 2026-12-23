@@ -1,0 +1,82 @@
+# 20 questions the way a borrower would say them. the question was written first and the paragraph
+# looked up after (the other 80 start from a paragraph). a few were then made clearer, so that
+# each one has one clear answer
+# paras: every paragraph that answers it. none = the directions do not say
+
+- id: S01
+  question: I took a loan on an app yesterday and changed my mind. Can I give the money back without a fine?
+  paras: [CF-11-1]
+  answer: Yes, during the cooling-off period, which is at least one day. You pay back the principal and the APR for the days you had the money, with no penalty.
+- id: S02
+  question: The loan app wants to see my contacts and photos. Is it allowed to ask for that?
+  paras: [CF-13-1]
+  answer: No. Loan apps must stay away from phone data like contacts, files and media. They may use the camera, microphone or location once for sign-up or KYC, if you agree.
+- id: S03
+  question: My interest rate went up. Can I keep the same EMI and pay for more months instead?
+  paras: [RBC-31-3]
+  answer: Yes. After a rate reset you can choose a higher EMI, more months with the same EMI, or a mix of both. You can also prepay part or all of the loan.
+- id: S04
+  question: I paid off my loan two months ago and they still have not returned my house papers. Do I get any money for the delay?
+  paras: [RBC-39]
+  answer: Yes. Papers are due within 30 days of full repayment. If the delay is the lender's fault it pays you 5,000 rupees for each day of delay.
+- id: S05
+  question: The recovery agent for my personal loan calls me at 10 at night. Is that ok?
+  paras: [RBC-100, RBC-20]
+  answer: No. For loans other than microfinance, recovery calls before 8 am or after 7 pm are not allowed, and bothering borrowers at odd hours counts as harassment.
+- id: S06
+  question: I took a floating rate personal loan in March 2026. Will they charge me extra if I close it early?
+  paras: [RBC-34-1]
+  answer: No. On floating rate loans to individuals for non-business use, taken on or after 1 January 2026, there is no pre-payment charge.
+- id: S07
+  question: I missed one EMI. Can the lender raise my interest rate as a punishment?
+  paras: [RBC-30-1]
+  answer: No. The penalty must be a separate penal charge, not extra interest added to the loan rate, and no interest may be charged on that penalty.
+- id: S08
+  question: I pledged my wife's gold and the company lost one bangle. Who pays for it?
+  paras: [RBC-68]
+  answer: The lender. It must suitably compensate the borrower for pledged gold that is lost.
+- id: S09
+  question: How much loan can I get if I give gold worth 1 lakh rupees?
+  paras: [CF-43]
+  answer: Up to 85,000 rupees for personal use, because the loan can be at most 85 per cent of the gold's value when the total loan is 2.5 lakh rupees or less.
+- id: S10
+  question: I am late on my gold loan. Can they sell my gold without telling me?
+  paras: [RBC-60]
+  answer: No. The lender must first give you proper notice to repay. If it can not find you it must put out a public notice and wait one month before the auction.
+- id: S11
+  question: I complained to the loan app more than a month ago and got no reply. Where can I go next?
+  paras: [CF-12-4]
+  answer: You can complain to the RBI Ombudsman, on the CMS portal (cms.rbi.org.in) or by post to RBI Chandigarh, if there is no reply within 30 days.
+- id: S12
+  question: They cut an insurance charge from my loan that was not in the fact sheet they gave me. Can they do that?
+  paras: [RBC-29-5]
+  answer: No. A charge that is not in the Key Facts Statement can not be taken at any stage unless you clearly agree to it.
+- id: S13
+  question: The app says it will send my loan money to its own account first and then to me. Is that right?
+  paras: [CF-10-1]
+  answer: No. The money must go straight to the borrower's bank account and never through a third party such as the app company. The few exceptions, like a loan for a specific purchase, do not cover this.
+- id: S14
+  question: My father died and he had given our land papers for a loan. How does the family get the papers back?
+  paras: [RBC-38]
+  answer: The lender must have a set procedure for giving the original papers back to the legal heirs, and must show it on its website.
+- id: S15
+  question: Can the man from the microfinance company come to my house to collect the money?
+  paras: [RBC-90]
+  answer: Normally no, you pay at a place both sides agreed on. Staff may come to your home or work only if you did not turn up there two or more times in a row.
+- id: S16
+  question: I gave my loan application two weeks ago and heard nothing. Should they have given me some receipt or date?
+  paras: [RBC-12]
+  answer: Yes, the lender must acknowledge every loan application. The receipt should preferably also say by when the application will be decided.
+- id: S17
+  question: My loan company is closing its branch in our town. How early do they have to tell us?
+  paras: [RBC-102]
+  answer: At least three months before closing, by public notice in one leading national newspaper and one leading local language newspaper.
+- id: S18
+  question: Can the bank freeze my savings account because I missed my credit card bill?
+  paras: none
+- id: S19
+  question: How much will my CIBIL score fall if I miss two EMIs?
+  paras: none
+- id: S20
+  question: Do I have to pay income tax on the loan money I got?
+  paras: none

@@ -39,7 +39,7 @@ FIELDS = ["id", "group", "kind", "decision", "question", "paras", "answer", "lab
           "old_answer", "also_check", "word_overlap", "source_text", "notes"]
 
 # paragraphs that exist in an older text too. old id -> current id
-# the first 6 were changed by rbi (seen in a text diff), the others only moved to a new direction
+# the first 6 and CF-10-1 were changed by rbi (seen in a text diff), the others only moved to a new direction
 VERSION_PAIRS = [
     ("RBC_2025-11-28:RBC-105", "RBC-105"), ("CF_2025-11-28:CF-3-3", "CF-3-3"),
     ("CF_2025-11-28:CF-25-1", "CF-25-1"), ("CF_2025-11-28:CF-70", "CF-70"),
