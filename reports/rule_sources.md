@@ -4,21 +4,21 @@ Every rule in `configs/rules.yaml` next to the paragraph it comes from. The anch
 
 | Rule | Name | Type | Source | Verified |
 |---|---|---|---|---|
-| R01 | kfs_validity_period | number | RBC-29-2 | not yet |
-| R02 | kfs_apr_shown | text | RBC-29-3 | not yet |
-| R03 | apr_matches_computed | cross_check | RBC-29-3 | not yet |
-| R04 | kfs_schedule_shown | text | RBC-29-3 | not yet |
-| R05 | schedule_matches_db | cross_check | RBC-29-3 | not yet |
-| R06 | fees_match_db | cross_check | RBC-annex1-2 | not yet |
-| R07 | third_party_charges_separate | cross_check | RBC-29-4 | not yet |
-| R08 | no_charge_outside_kfs | cross_check | RBC-29-5 | not yet |
-| R09 | penal_charges_disclosed | text | RBC-30-6 | not yet |
-| R10 | no_penal_interest | text | RBC-30-1 | not yet |
-| R11 | cooling_off_stated | number | CF-11-1 | not yet |
-| R12 | cooling_off_matches_db | cross_check | CF-11-1 | not yet |
-| R13 | grievance_officer_in_kfs | text | CF-12-2 | not yet |
-| R14 | grievance_contact_matches_db | cross_check | RBC-annex1-3 | not yet |
-| R15 | lender_named_on_kfs | cross_check | CF-9-3 | not yet |
+| R01 | kfs_validity_period | number | RBC-29-2 | 2026-12-22 |
+| R02 | kfs_apr_shown | text | RBC-29-3 | 2026-12-22 |
+| R03 | apr_matches_computed | cross_check | RBC-29-3 | 2026-12-22 |
+| R04 | kfs_schedule_shown | text | RBC-29-3 | 2026-12-22 |
+| R05 | schedule_matches_db | cross_check | RBC-29-3 | 2026-12-22 |
+| R06 | fees_match_db | cross_check | RBC-annex1-2 | 2026-12-22 |
+| R07 | third_party_charges_separate | cross_check | RBC-29-4 | 2026-12-22 |
+| R08 | no_charge_outside_kfs | cross_check | RBC-29-5 | 2026-12-22 |
+| R09 | penal_charges_disclosed | text | RBC-30-6 | 2026-12-22 |
+| R10 | no_penal_interest | text | RBC-30-1 | 2026-12-22 |
+| R11 | cooling_off_stated | number | CF-11-1 | 2026-12-22 |
+| R12 | cooling_off_matches_db | cross_check | CF-11-1 | 2026-12-22 |
+| R13 | grievance_officer_in_kfs | text | CF-12-2 | 2026-12-22 |
+| R14 | grievance_contact_matches_db | cross_check | RBC-annex1-3 | 2026-12-22 |
+| R15 | lender_named_on_kfs | cross_check | CF-9-3 | 2026-12-22 |
 
 ## R01 kfs_validity_period
 
@@ -28,7 +28,7 @@ Every rule in `configs/rules.yaml` next to the paragraph it comes from. The anch
 - Rule: The KFS states how long the offer stays valid. At least 3 working days when the loan tenor is 7 days or more, at least 1 working day when the tenor is under 7 days
 - Anchor: "shall have a validity period of at least three working days for loans having tenor of seven days or more"
 - Anchor found in versions: RBC_2025-11-28, RBC_2026-04-01, RBC_2026-07-01
-- Verified: not yet
+- Verified: 2026-12-22
 
 Paragraph text:
 
@@ -43,7 +43,7 @@ Paragraph text:
 - Rule: The KFS shows the APR as a percentage, together with the computation sheet (loan amount, fees, net disbursed amount, total interest, APR)
 - Anchor: "The KFS shall also include a computation sheet of Annual Percentage Rate (APR)"
 - Anchor found in versions: RBC_2025-11-28, RBC_2026-04-01, RBC_2026-07-01
-- Verified: not yet
+- Verified: 2026-12-22
 
 Paragraph text:
 
@@ -71,7 +71,7 @@ Paragraph text:
 - Tolerance: 0.05 (apr_pp, plus rounding band). RBI prints APR with 2 decimals and rounds instalments to whole rupees (969.73 shown as 970, which moves its own example from 17.07 to 17.10). 0.05 pp covers printing. on small short loans rounding instalments to rupees moves the APR more (up to 0.22 pp on our synthetic loans), so the band = APR with rupee instalments minus exact APR is added per loan
 - Anchor: "APR will include all charges which are levied by the NBFC"
 - Anchor found in versions: RBC_2025-11-28, RBC_2026-04-01, RBC_2026-07-01
-- Verified: not yet
+- Verified: 2026-12-22
 
 Paragraph text:
 
@@ -98,7 +98,7 @@ Paragraph text:
 - Rule: The KFS includes the repayment (amortisation) schedule for the whole tenor: one row per instalment with due date and amount
 - Anchor: "and the amortisation schedule of the loan over the loan tenor"
 - Anchor found in versions: RBC_2025-11-28, RBC_2026-04-01, RBC_2026-07-01
-- Verified: not yet
+- Verified: 2026-12-22
 
 Paragraph text:
 
@@ -126,7 +126,7 @@ Paragraph text:
 - Tolerance: 1.0 (inr). instalments are often printed rounded to whole rupees (RBI's example: 969.73 shown as 970)
 - Anchor: "and the amortisation schedule of the loan over the loan tenor"
 - Anchor found in versions: RBC_2025-11-28, RBC_2026-04-01, RBC_2026-07-01
-- Verified: not yet
+- Verified: 2026-12-22
 
 Paragraph text:
 
@@ -154,7 +154,7 @@ Paragraph text:
 - Tolerance: 1.0 (inr). fees may be printed rounded to whole rupees. the KFS may show fees net of GST, the extractor must say which
 - Anchor: "Fee/ Charges (An NBFC may disclose the amount net of any taxes such as GST)"
 - Anchor found in versions: RBC_2026-07-01
-- Verified: not yet
+- Verified: 2026-12-22
 
 Paragraph text:
 
@@ -186,7 +186,7 @@ Paragraph text:
 - Rule: Charges collected for third parties (insurance, legal, stamp duty and similar) are shown separately from the NBFC's own fees (KFS part 1, row 8B)
 - Anchor: "shall also form part of the APR and shall be disclosed separately"
 - Anchor found in versions: RBC_2025-11-28, RBC_2026-04-01, RBC_2026-07-01
-- Verified: not yet
+- Verified: 2026-12-22
 
 Paragraph text:
 
@@ -200,7 +200,7 @@ Paragraph text:
 - Rule: Every charge stored for the loan appears in the KFS. A stored charge missing from the KFS is a violation (the borrower is charged something the KFS never mentioned)
 - Anchor: "Any fees, charges, etc. which are not mentioned in the KFS cannot be charged by the NBFC to the borrower"
 - Anchor found in versions: RBC_2025-11-28, RBC_2026-04-01, RBC_2026-07-01
-- Verified: not yet
+- Verified: 2026-12-22
 
 Paragraph text:
 
@@ -214,7 +214,7 @@ Paragraph text:
 - Rule: The document states the amount (or rate) of penal charges and what they are charged for. Only pointing to a schedule on the website is not enough
 - Anchor: "The quantum and reason for penal charges shall be clearly disclosed by the NBFC to the customers upfront"
 - Anchor found in versions: RBC_2025-11-28, RBC_2026-04-01, RBC_2026-07-01
-- Verified: not yet
+- Verified: 2026-12-22
 
 Paragraph text:
 
@@ -228,7 +228,7 @@ Paragraph text:
 - Rule: Penalty for default or other breach is a fixed penal charge, not extra interest added to the loan rate (for example "2% p.a. additional interest on overdue amount" is a violation), and no interest is charged on penal charges
 - Anchor: "shall not be levied in the form of ‘penal interest’ that is added to the rate of interest"
 - Anchor found in versions: RBC_2025-11-28, RBC_2026-04-01, RBC_2026-07-01
-- Verified: not yet
+- Verified: 2026-12-22
 
 Paragraph text:
 
@@ -246,7 +246,7 @@ Paragraph text:
 - Rule: For a digital loan the KFS states the cooling-off (look-up) period during which the borrower can exit by paying principal and proportionate APR without penalty, and the period is at least 1 day
 - Anchor: "subject to the period so determined not being less than one day"
 - Anchor found in versions: CF_2025-11-28, CF_2026-02-13, CF_2026-04-01, CF_2026-07-01, CF_2026-07-15
-- Verified: not yet
+- Verified: 2026-12-22
 
 Paragraph text:
 
@@ -261,7 +261,7 @@ Paragraph text:
 - Tolerance: 0.0 (days). a whole number of days, any difference means the borrower is told the wrong period
 - Anchor: "The cooling off period shall be determined by the NBFC in terms of their credit policy"
 - Anchor found in versions: CF_2025-11-28, CF_2026-02-13, CF_2026-04-01, CF_2026-07-01, CF_2026-07-15
-- Verified: not yet
+- Verified: 2026-12-22
 
 Paragraph text:
 
@@ -275,7 +275,7 @@ Paragraph text:
 - Rule: For a digital loan the KFS gives the nodal grievance redressal officer's contact details (at least a phone number and an email id)
 - Anchor: "Contact details of the nodal grievance redressal officers shall be prominently displayed"
 - Anchor found in versions: CF_2025-11-28, CF_2026-02-13, CF_2026-04-01, CF_2026-07-01, CF_2026-07-15
-- Verified: not yet
+- Verified: 2026-12-22
 
 Paragraph text:
 
@@ -290,7 +290,7 @@ Paragraph text:
 - Tolerance: 0.0 (exact). compared after cleanup only (phone: digits, email: lower case). a wrong digit means a dead contact
 - Anchor: "Phone number and email id of the nodal grievance redressal officer"
 - Anchor found in versions: RBC_2026-07-01
-- Verified: not yet
+- Verified: 2026-12-22
 
 Paragraph text:
 
@@ -313,7 +313,7 @@ Paragraph text:
 - Rule: A digital loan's KFS is issued in the name of the NBFC that lends (the stored lender), not only under the app or LSP brand
 - Anchor: "digitally signed documents (on the letter head of the NBFC) viz., KFS"
 - Anchor found in versions: CF_2025-11-28, CF_2026-02-13, CF_2026-04-01, CF_2026-07-01, CF_2026-07-15
-- Verified: not yet
+- Verified: 2026-12-22
 
 Paragraph text:
 

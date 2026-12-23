@@ -14,6 +14,7 @@
 #   sanctioned_from  the paragraph itself says it covers loans sanctioned on or after this date.
 #                    null = no date in the paragraph, date logic per version comes later (rule versions)
 #tolerance: only for number and cross_check rules, with the reason writen down
+# verified: the day the rule was read against its paragraph and agreed. empty = not checked yet
 # tools: loan_facts = fixed sql lookup of the loan, apr = src/tools/apr.py
 
 catalog_version: 1
@@ -33,6 +34,7 @@ rules:
     tools: [loan_facts]
     tolerance: null
     severity: medium
+    verified: "2026-12-22"
 
   - id: R02
     name: kfs_apr_shown
@@ -46,6 +48,7 @@ rules:
     tools: []
     tolerance: null
     severity: high
+    verified: "2026-12-22"
 
   - id: R03
     name: apr_matches_computed
@@ -68,6 +71,7 @@ rules:
         loans rounding instalments to rupees moves the APR more (up to 0.22 pp on our synthetic
         loans), so the band = APR with rupee instalments minus exact APR is added per loan
     severity: high
+    verified: "2026-12-22"
 
   - id: R04
     name: kfs_schedule_shown
@@ -81,6 +85,7 @@ rules:
     tools: []
     tolerance: null
     severity: high
+    verified: "2026-12-22"
 
   - id: R05
     name: schedule_matches_db
@@ -97,6 +102,7 @@ rules:
       value: 1.0
       reason: "instalments are often printed rounded to whole rupees (RBI's example: 969.73 shown as 970)"
     severity: high
+    verified: "2026-12-22"
 
   - id: R06
     name: fees_match_db
@@ -113,6 +119,7 @@ rules:
       value: 1.0
       reason: "fees may be printed rounded to whole rupees. the KFS may show fees net of GST, the extractor must say which"
     severity: high
+    verified: "2026-12-22"
 
   - id: R07
     name: third_party_charges_separate
@@ -126,6 +133,7 @@ rules:
     tools: [loan_facts]
     tolerance: null
     severity: medium
+    verified: "2026-12-22"
 
   - id: R08
     name: no_charge_outside_kfs
@@ -139,6 +147,7 @@ rules:
     tools: [loan_facts]
     tolerance: null
     severity: high
+    verified: "2026-12-22"
 
   - id: R09
     name: penal_charges_disclosed
@@ -152,6 +161,7 @@ rules:
     tools: []
     tolerance: null
     severity: high
+    verified: "2026-12-22"
 
   - id: R10
     name: no_penal_interest
@@ -166,6 +176,7 @@ rules:
     tools: []
     tolerance: null
     severity: high
+    verified: "2026-12-22"
 
   - id: R11
     name: cooling_off_stated
@@ -180,6 +191,7 @@ rules:
     tools: []
     tolerance: null
     severity: high
+    verified: "2026-12-22"
 
   - id: R12
     name: cooling_off_matches_db
@@ -196,6 +208,7 @@ rules:
       value: 0
       reason: "a whole number of days, any difference means the borrower is told the wrong period"
     severity: medium
+    verified: "2026-12-22"
 
   - id: R13
     name: grievance_officer_in_kfs
@@ -209,6 +222,7 @@ rules:
     tools: []
     tolerance: null
     severity: high
+    verified: "2026-12-22"
 
   - id: R14
     name: grievance_contact_matches_db
@@ -225,6 +239,7 @@ rules:
       value: 0
       reason: "compared after cleanup only (phone: digits, email: lower case). a wrong digit means a dead contact"
     severity: medium
+    verified: "2026-12-22"
 
   - id: R15
     name: lender_named_on_kfs
@@ -238,3 +253,4 @@ rules:
     tools: [loan_facts]
     tolerance: null
     severity: high
+    verified: "2026-12-22"

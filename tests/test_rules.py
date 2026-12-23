@@ -16,6 +16,11 @@ def test_catalog_loads():
     assert [r.id for r in rules] == [f"R{i:02d}" for i in range(1, 16)]
 
 
+def test_every_rule_is_verified():
+    #a new rule has to be read against its paragraph before it can be used
+    assert [r.id for r in R.load_rules() if r.verified is None] == []
+
+
 def test_every_tolerance_has_a_reason():
     for r in R.load_rules():
         if r.tolerance:
