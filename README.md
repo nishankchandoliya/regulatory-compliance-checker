@@ -129,12 +129,12 @@ The free API needs a Gemini key in `.env`, from a Google project without billing
 ## Golden questions and retrieval evaluation
 
 ```bash
-python -m eval.make_golden prepare   # 100 questions into data/golden/review.csv, to go through one by one
-python -m eval.make_golden build     # after the review: writes eval/golden_set.jsonl
+python -m eval.make_golden prepare   # 100 questions into data/golden/review.csv
+python -m eval.make_golden build     # rows with accept or edit go to eval/golden_set.jsonl
 make eval-retrieval                                 # four search modes, writes reports/results.md
 ```
 
-The set is planned as 100 questions in two groups that are scored apart:
+The set has 100 questions in two groups that are scored apart:
 
 - `from_text` (80): each starts from one paragraph. These often reuse words of the paragraph and that makes keyword search look better than it is
 - `everyday` (20, in `eval/everyday_questions.yaml`): the question came first, in the words a borrower would use. The paragraph was looked up after
@@ -144,6 +144,17 @@ The set is planned as 100 questions in two groups that are scored apart:
 `eval/golden_set.sha256` holds the hash of the finished file. The evaluation stops if the file was changed after that
 
 Scores are recall@1, @5 and @10, MRR and nDCG@10, each with a 95% bootstrap interval over questions. The rule for the default mode was fixed before the first run: `hybrid_rerank` stays only if it beats `hybrid` on recall@5 or MRR with an interval above 0 (paired, same questions) and is not worse on the other one
+
+Result on the 85 questions the corpus can answer (23 Dec 2026, all numbers in `reports/results.md`):
+
+| Mode | recall@5 | MRR | median ms |
+|---|---|---|---|
+| vector | 0.79 | 0.63 | 48 |
+| bm25 | 0.65 | 0.56 | 1 |
+| hybrid | 0.80 | 0.66 | 50 |
+| hybrid_rerank | 0.82 | 0.76 | 1879 |
+
+The reranker puts the right paragraph higher (MRR +0.10, interval +0.02 to +0.18) but does not find clearly more of them in the first 5 (+0.02, interval -0.06 to +0.10). So `hybrid_rerank` stays the default. On the 17 everyday questions keyword search alone is weak (recall@5 0.24), that group is small and its intervals are wide
 
 ## Pinned versions (8 Dec 2026)
 
