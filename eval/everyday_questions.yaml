@@ -29,7 +29,7 @@
   answer: No. On floating rate loans to individuals for non-business use, taken on or after 1 January 2026, there is no pre-payment charge.
 - id: S07
   question: I missed one EMI. Can the lender raise my interest rate as a punishment?
-  paras: [RBC-30-1]
+  paras: [RBC-30-1, RBC-30-2]
   answer: No. The penalty must be a separate penal charge, not extra interest added to the loan rate, and no interest may be charged on that penalty.
 - id: S08
   question: I pledged my wife's gold and the company lost one bangle. Who pays for it?

@@ -1,8 +1,8 @@
 """Builds the golden question set for retrieval and Q&A
 
 python -m eval.make_golden prepare   # 100 questions with their paragraphs into data/golden/review.csv
-   ... go through every row, fill the decision column: accept, edit or reject ...
-python -m eval.make_golden build     # reviewed rows -> eval/golden_set.jsonl, frozen with a hash
+   ... compare every row with the rbi text, the decision column takes accept, edit or reject ...
+python -m eval.make_golden build     # accepted rows -> eval/golden_set.jsonl, frozen with a hash
 
 two groups, scored apart:
   from_text  80: start from a paragraph. 48 plain + 20 with an older version + 12 the corpus can not answer
