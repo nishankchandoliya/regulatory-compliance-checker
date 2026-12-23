@@ -41,4 +41,8 @@ seed-db:
 	$(PY) -m src.db.seed_loans
 	$(PY) -m src.ingest.embed
 
-.PHONY: setup lint test db-up db-down ingest ingest-fixed embed seed-db
+# compares the four search modes on the golden questions, writes reports/retrieval_eval.json and results.md
+eval-retrieval:
+	$(PY) -m eval.eval_retrieval
+
+.PHONY: setup lint test db-up db-down ingest ingest-fixed embed seed-db eval-retrieval

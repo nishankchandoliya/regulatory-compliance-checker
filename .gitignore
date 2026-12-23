@@ -12,6 +12,7 @@ __pycache__/
 data/raw/
 data/processed/
 data/synth/
+data/golden/
 data/cache/
 models/
 *.safetensors

@@ -105,6 +105,46 @@ python -m src.retrieval.hybrid "penal charges" --mode bm25
 - Every call returns the time per step. Measured on an M3 with 8 GB, warm models, 15 queries: vector about 50 ms, bm25 about 1 ms, hybrid about 50 ms, hybrid_rerank about 2 s (the reranker is almost all of it)
 - 27 of the 1,865 chunks are longer than 512 tokens and get cut by the models. They are annex tables, worked examples (like the APR example in RBC 29(3)) and definition lists. Only the start of each is in its vector; BM25 still sees all of it
 
+## Language model client
+
+`src/agent/llm.py` is the only file that talks to a model. Other code calls `call(role, prompt, data=...)` and `configs/settings.yaml` says which provider and model each role uses, so changing the model is a config change
+
+```bash
+python -m src.agent.llm "say hello" --role extract   # one call to the local model
+python -m src.agent.llm --usage                      # calls, tokens and cost per run
+python -m eval.check_llm ollama                      # compare our token count with ollama's on RBI text
+```
+
+What every call goes through:
+
+- Free models only: a model that is not on the list in settings, or has a price above 0, is refused
+- Data tag: the caller says if the prompt is `synthetic`, `public` or `private`. Private text never goes to the free API
+- Cache: the same request is answered from `data/cache/llm/`, so a stopped run continues where it was and a repeat costs nothing
+- Rate limits: it waits to stay 10% under the requests per minute, input tokens per minute and requests per day. On a 429 or a server error it waits and tries again
+- Context check for Ollama: our own token count (Qwen tokenizer and chat template) must fit in `num_ctx` before sending and must match `prompt_eval_count` after. On 11 RBI paragraphs the two counts were equal (`reports/llm_check_ollama.json`). Ollama never uses a context below 2048, even when a smaller `num_ctx` is sent
+- JSON answers are checked with pydantic. A wrong one gets one second try
+
+The free API needs a Gemini key in `.env`, from a Google project without billing
+
+## Golden questions and retrieval evaluation
+
+```bash
+python -m eval.make_golden prepare   # 100 questions into data/golden/review.csv, to go through one by one
+python -m eval.make_golden build     # after the review: writes eval/golden_set.jsonl
+make eval-retrieval                                 # four search modes, writes reports/results.md
+```
+
+The set is planned as 100 questions in two groups that are scored apart:
+
+- `from_text` (80): each starts from one paragraph. These often reuse words of the paragraph and that makes keyword search look better than it is
+- `everyday` (20, in `eval/everyday_questions.yaml`): the question came first, in the words a borrower would use. The paragraph was looked up after
+
+20 of the questions are on paragraphs that also exist in an older text (either the rule only moved or the answer changed) and 15 can not be answered from the corpus
+
+`eval/golden_set.sha256` holds the hash of the finished file. The evaluation stops if the file was changed after that
+
+Scores are recall@1, @5 and @10, MRR and nDCG@10, each with a 95% bootstrap interval over questions. The rule for the default mode was fixed before the first run: `hybrid_rerank` stays only if it beats `hybrid` on recall@5 or MRR with an interval above 0 (paired, same questions) and is not worse on the other one
+
 ## Pinned versions (8 Dec 2026)
 
 | Tool | Version |
