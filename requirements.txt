@@ -14,3 +14,5 @@ pydantic==2.14.4
 # retrieval (added 21 Dec 2026). uses the torch and transformers docling already brought
 sentence-transformers==6.3.0
 rank_bm25==0.2.2
+# reads .env (added 22 Dec 2026). docling already pulls it, pinned because we import it
+python-dotenv==1.2.4

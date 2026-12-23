@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-22",
+  "model": "qwen3.5:4b-q4_K_M",
+  "rows": [
+    {
+      "para_id": "RBC-29-2",
+      "ours": 167,
+      "ollama": 167,
+      "gap": 0,
+      "out": 47,
+      "model_s": 17.4
+    },
+    {
+      "para_id": "RBC-29-3",
+      "ours": 812,
+      "ollama": 812,
+      "gap": 0,
+      "out": 57,
+      "model_s": 17.9
+    },
+    {
+      "para_id": "RBC-annex1-2",
+      "ours": 636,
+      "ollama": 636,
+      "gap": 0,
+      "out": 34,
+      "model_s": 11.5
+    },
+    {
+      "para_id": "RBC-29-4",
+      "ours": 126,
+      "ollama": 126,
+      "gap": 0,
+      "out": 106,
+      "model_s": 15.8
+    },
+    {
+      "para_id": "RBC-29-5",
+      "ours": 91,
+      "ollama": 91,
+      "gap": 0,
+      "out": 71,
+      "model_s": 14.3
+    },
+    {
+      "para_id": "RBC-30-6",
+      "ours": 132,
+      "ollama": 132,
+      "gap": 0,
+      "out": 54,
+      "model_s": 11.9
+    },
+    {
+      "para_id": "RBC-30-1",
+      "ours": 420,
+      "ollama": 420,
+      "gap": 0,
+      "out": 35,
+      "model_s": 9.7
+    },
+    {
+      "para_id": "CF-11-1",
+      "ours": 159,
+      "ollama": 159,
+      "gap": 0,
+      "out": 36,
+      "model_s": 6.9
+    },
+    {
+      "para_id": "CF-12-2",
+      "ours": 95,
+      "ollama": 95,
+      "gap": 0,
+      "out": 75,
+      "model_s": 13.7
+    },
+    {
+      "para_id": "RBC-annex1-3",
+      "ours": 305,
+      "ollama": 305,
+      "gap": 0,
+      "out": 34,
+      "model_s": 10.0
+    },
+    {
+      "para_id": "CF-9-3",
+      "ours": 167,
+      "ollama": 167,
+      "gap": 0,
+      "out": 60,
+      "model_s": 9.2
+    }
+  ],
+  "max_gap": 0,
+  "ollama_version": "0.40.21"
+}

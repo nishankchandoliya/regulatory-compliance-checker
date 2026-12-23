@@ -2,9 +2,11 @@ import os
 from pathlib import Path
 
 import yaml
+from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parent.parent
 SETTINGS_PATH = ROOT / "configs" / "settings.yaml"
+load_dotenv(ROOT / ".env")   # variables already set in the shell win over the file
 
 
 def load_settings(path=SETTINGS_PATH):

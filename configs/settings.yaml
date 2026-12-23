@@ -33,16 +33,25 @@ llm:
     num_ctx: 16384          # set on every call, ollama default on 8 GB is only 4K
     think: false
     keep_alive: 10m
+    tokenizer: Qwen/Qwen3.5-4B     # only the tokenizer files (about 23 MB), to count tokens ourselves
+    tokenizer_revision: 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a
+    check_before: true      # refuse a prompt that does not fit num_ctx before sending it
     count_tolerance: 16     # tokens, gap allowed between our count and prompt_eval_count
 
   gemini_free:
+    base_url: https://generativelanguage.googleapis.com/v1beta
     key_env: GEMINI_API_KEY
+    thinking: minimal       # minimal = off for gemma 4, high = on
+    structured: schema      # schema = server follows our json schema, prompt = schema is only written in the prompt
+    headroom: 0.9           # stay 10% under every limit below
     rpm: 30
     tpm: 16000
     rpd: 14400
 
+  seed: 42
+  max_tokens: 1024          # longest answer, a call can ask for more
   timeout_s: 300
-  max_retries: 4
+  max_retries: 7            # the free api often says 503 (too busy) for a minute or two
   backoff_s: 2
 
 ingest:
@@ -81,3 +90,7 @@ synth_db:
   n_lenders: 20
   sanction_from: "2024-01-01"   # spread over 2024 to 2026 so the law-in-force tests have old and new loans
   sanction_to: "2026-11-30"
+
+golden:
+  seed: 42
+  n_plain: 48     # questions on normal paragraphs, the other 52 come from fixed lists (eval/make_golden.py)
