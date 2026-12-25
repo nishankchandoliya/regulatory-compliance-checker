@@ -2,7 +2,7 @@ from decimal import ROUND_HALF_UP, Decimal
 
 import pytest
 
-from src.tools.apr import amortise, apr, emi, loan_apr, money
+from src.tools.apr import amortise, apr, emi, loan_apr, money, rounding_band
 
 # rbi's hypothetical loan from RBC Directions para 29(3), illustration (i) and (ii)
 # (same numbers in the 28 Nov 2025, 1 Apr 2026 and 1 Jul 2026 versions)
@@ -86,3 +86,52 @@ def test_bad_input():
         apr(0, [100])
     with pytest.raises(ValueError):
         apr(1000, [])
+
+
+@pytest.mark.parametrize("months", [1, 7, 37])
+@pytest.mark.parametrize("rate", [0, 9.75, 36])
+def test_odd_tenures_without_fees(months, rate):
+    pays = [r[3] for r in amortise(80000, rate, months)]
+    assert len(pays) == months
+    assert loan_apr(80000, [], pays) == pytest.approx(rate, abs=0.01)     #no fees, so the APR is the rate
+
+
+def test_one_instalment_by_hand():
+    # get 9,800, pay back 10,200 after one month: 400 / 9800 = 4.0816% a month
+    assert loan_apr(10000, [200], [10200]) == pytest.approx(400 / 9800 * 12 * 100)
+    # two instalments: with v = 1/(1+r) we solve 600 v^2 + 600 v = 1000
+    v = (-600 + (600 ** 2 + 4 * 600 * 1000) ** 0.5) / 1200
+    assert apr(1000, [600, 600]) == pytest.approx((1 / v - 1) * 1200)
+
+
+def test_zero_rate_loan_still_has_apr_from_its_fee():
+    pays = [r[3] for r in amortise(12000, 0, 12)]
+    got = loan_apr(12000, [600], pays)
+    assert got > 0
+    # the rate must bring the instalments back to the 11,400 the borrower got
+    assert sum(float(p) / (1 + got / 1200) ** t for t, p in enumerate(pays, start=1)) == pytest.approx(11400)
+
+
+
+def test_very_large_fees():
+    pays = [r[3] for r in amortise(10000, 24, 12)]
+    # fees of 9,990 on a loan of 10,000: 10 rupees in hand, 945.60 a month to pay
+    assert loan_apr(10000, [9990], pays) == pytest.approx(945.60 / 10 * 1200, rel=0.02)
+    for fee in (10000, 12000):         # nothing left to disburse
+        with pytest.raises(ValueError):
+            loan_apr(10000, [fee], pays)
+
+
+def test_paying_back_less_than_received():
+    assert apr(1000, [990]) == pytest.approx(-12)
+    assert apr(100000, [100] * 360) < 0
+    for pays in ([0] * 5, [0.0001] * 3):   #no rate fits these, before they gave -1188%
+        with pytest.raises(ValueError):
+            apr(1000, pays)
+
+
+def test_rounding_band():
+    pays = [r[3] for r in amortise(RBI_LOAN, RBI_RATE, RBI_MONTHS)]
+    # rbi's own example moves from 17.07 to 17.10
+    assert rounding_band(RBI_LOAN, RBI_CHARGES, pays) == pytest.approx(0.03, abs=0.005)
+    assert rounding_band(12000, [100], [1010] * 12) == 0

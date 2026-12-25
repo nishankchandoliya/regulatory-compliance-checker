@@ -73,7 +73,9 @@ def periodic_irr(net_disbursed, instalments):
     total = sum(flows)
     if total < net:
         # borrower pays back less than they recieved, so the rate is negative. search below 0
-        lo, hi = -0.99, 0.0
+        lo, hi = -0.5, 0.0
+        if _pv(lo, flows) < net:   # not even -50% a period explains it, so an input is wrong
+            raise ValueError("instalments are far too small for this loan")
     else:
         lo, hi = 0.0, 1.0
         while _pv(hi, flows) > net:  #very high fee loans, widen the range
@@ -99,3 +101,11 @@ def loan_apr(principal, upfront_charges, instalments, periods_per_year=12):
     # upfront charges are taken out of what the borrower actually gets
     net = Decimal(str(principal)) - sum(Decimal(str(c)) for c in upfront_charges)
     return apr(net, instalments, periods_per_year)
+
+
+def rounding_band(principal, upfront_charges, instalments):
+    """how far the APR moves (in percentage points) when every instalment is rounded to whole
+    rupees, the way RBI prints them. rule R03 adds this to its fixed tolerance"""
+    whole = [Decimal(str(x)).quantize(Decimal(1), rounding=ROUND_HALF_UP) for x in instalments]
+    exact = loan_apr(principal, upfront_charges, instalments)
+    return abs(loan_apr(principal, upfront_charges, whole) - exact)
