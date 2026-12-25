@@ -15,6 +15,8 @@ llm:
     extract: {provider: ollama, model: "qwen3.5:4b-q4_K_M"}
     judge: {provider: gemini_free, model: gemma-4-31b-it}
     judge_small: {provider: ollama, model: "qwen3.5:4b-q4_K_M"}   # small side of the model ablation
+    sql: {provider: gemini_free, model: gemma-4-31b-it}            # question to sql
+    sql_small: {provider: ollama, model: "qwen3.5:4b-q4_K_M"}      # the other side of the sql comparison
     draft: {provider: gemini_free, model: gemma-4-31b-it}
 
   # $0 guard: only these models can be called. price is per 1M tokens and must stay 0

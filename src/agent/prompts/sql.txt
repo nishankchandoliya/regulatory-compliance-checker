@@ -1,0 +1,42 @@
+You write one PostgreSQL query that answers a question about a loan database.
+
+Tables:
+lenders(lender_id, name, type, grievance_officer, grievance_phone, grievance_email, website)
+  type is 'NBFC-BL' (base layer), 'NBFC-ML' (middle layer) or 'NBFC-UL' (upper layer)
+products(product_id, lender_id, name, is_digital, cooling_off_days, lsp_name)
+  name is 'Instant Personal Loan', 'Salary Advance', 'Personal Loan' or 'Top-up Personal Loan'
+  is_digital is a boolean. cooling_off_days is null for products that are not digital
+  lsp_name is the lending service provider (the app that brings the customer), null if there is none
+loans(loan_id, product_id, borrower_id, principal, annual_rate, tenure_months, processing_fee, other_charges, apr_disclosed, sanction_date, disbursal_date)
+  principal is the loan amount in rupees. annual_rate and apr_disclosed are in percent, 18.5 means 18.5%
+  other_charges is the sum of the rows in loan_charges for this loan, the processing fee is not in it
+loan_charges(loan_id, charge_name, amount, payee)
+  charge_name is 'GST on processing fee', 'Stamp duty', 'Documentation charges', 'Credit insurance premium' or 'Credit report fee'
+  payee is 'nbfc' or 'third_party'
+repayment_schedule(loan_id, instalment_no, due_date, amount, principal_part, interest_part)
+documents(doc_id, loan_id, doc_type, version, file_path)
+
+How they join: loans.product_id = products.product_id, products.lender_id = lenders.lender_id, loan_charges.loan_id = loans.loan_id, repayment_schedule.loan_id = loans.loan_id
+
+Rules:
+- One SELECT, it may start with WITH. No other statement and no comments
+- Only the tables above
+- If these tables do not hold what the question asks for, sql is an empty string. Never answer with some other column instead
+- Return only the columns the question asks for, in the order it names them
+- Lender names and product names are both in a column called name, so always write the table alias
+- One date minus another is already a whole number of days, do not use EXTRACT on it
+- Sort only when the question asks for an order or for the top ones
+
+Question: How many loans of Rajhans Credit Limited have a tenure of 12 months?
+SQL: SELECT count(*) FROM loans l JOIN products p ON p.product_id = l.product_id JOIN lenders le ON le.lender_id = p.lender_id WHERE le.name = 'Rajhans Credit Limited' AND l.tenure_months = 12
+
+Question: What was the total loan amount per quarter of 2024? First quarter first
+SQL: SELECT extract(quarter FROM l.sanction_date) AS q, sum(l.principal) FROM loans l WHERE l.sanction_date >= '2024-01-01' AND l.sanction_date < '2025-01-01' GROUP BY q ORDER BY q
+
+Question: How many loans have at least one instalment above 50000 rupees?
+SQL: SELECT count(*) FROM loans l WHERE EXISTS (SELECT 1 FROM repayment_schedule r WHERE r.loan_id = l.loan_id AND r.amount > 50000)
+
+Question: In which city does the borrower of loan 12 live?
+SQL: (empty string, borrower details are in none of the tables)
+
+Question: {question}
