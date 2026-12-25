@@ -18,3 +18,5 @@ rank_bm25==0.2.2
 python-dotenv==1.2.4
 # plain text of a pdf, to double check quotes (added 23 Dec 2026). docling already pulls it, pinned because we import it
 pypdfium2==5.15.2
+# reads a sql query as a tree, for the read-only sql tool (added 25 Dec 2026)
+sqlglot==30.41.0
