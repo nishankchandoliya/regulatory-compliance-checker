@@ -2,8 +2,10 @@
 
 Two things RBI's text leaves open, so they are fixed here in one place:
 - cooling-off (CF 11(1)): counting starts on the day after disbursal
-- working day (RBC 29(2)): not defined in the directions. We take Monday to Friday without the
-  three national holidays. State and bank holidays differ by place, pass them in if you know them
+- working day (RBC 29(2)): not defined in the directions. We take the days banks are open, most loan
+  agreements we read define it that way too. So Sundays, the 2nd and 4th Saturday and the three national
+  holidays are off. State holidays differ by place, pass them in if you know them. Without them we count
+  a day too many at times, so a KFS is flagged only when it is too short even then
 """
 import calendar
 from datetime import timedelta
@@ -20,7 +22,9 @@ def cooling_off_end(disbursal, days):
 
 
 def is_working_day(d, holidays=()):
-    return d.weekday() < 5 and (d.month, d.day) not in NATIONAL_HOLIDAYS and d not in holidays
+    if d.weekday() == 6 or (d.weekday() == 5 and (d.day - 1) // 7 in (1, 3)):   #sunday, 2nd or 4th saturday
+        return False
+    return (d.month, d.day) not in NATIONAL_HOLIDAYS and d not in holidays
 
 def working_days_between(given, until, holidays=()):
     # the day the KFS is given does not count, the last day does

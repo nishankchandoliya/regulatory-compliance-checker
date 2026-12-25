@@ -27,6 +27,9 @@ def test_cooling_off_end():
 def test_working_days():
     assert not is_working_day(date(2026, 12, 12)) and not is_working_day(date(2026, 12, 13))
     assert not is_working_day(date(2026, 10, 2))          #a friday, Gandhi Jayanti
+    # saturdays of january 2027: only the 2nd and the 4th are off
+    assert [is_working_day(date(2027, 1, x)) for x in (2, 9, 16, 23, 30)] == [True, False, True, False, True]
+    assert working_days_between(date(2026, 12, 4), date(2026, 12, 8)) == 3     # sat, mon, tue
     assert working_days_between(FRI, FRI) == 0
     assert working_days_between(FRI, date(2026, 12, 13)) == 0
     assert working_days_between(FRI, date(2026, 12, 16)) == 3
