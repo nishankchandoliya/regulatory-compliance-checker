@@ -45,4 +45,15 @@ seed-db:
 eval-retrieval:
 	$(PY) -m eval.eval_retrieval
 
-.PHONY: setup lint test db-up db-down ingest ingest-fixed embed seed-db eval-retrieval
+# public loan forms from lender websites (data/real_docs.csv), checked against their hashes
+real-docs:
+	$(PY) -m src.ingest.real_docs
+
+# reads the fields out of these documents with the local model, ollama must be running
+# parses first and on its own: docling and the model together do not fit into 8 GB
+extract-real: real-docs
+	-ollama stop qwen3.5:4b-q4_K_M
+	$(PY) -m src.agent.extract --real --count
+	$(PY) -m src.agent.extract --real
+
+.PHONY: setup lint test db-up db-down ingest ingest-fixed embed seed-db eval-retrieval real-docs extract-real
