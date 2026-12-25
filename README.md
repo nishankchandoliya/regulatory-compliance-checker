@@ -156,6 +156,40 @@ Result on the 85 questions the corpus can answer (23 Dec 2026, all numbers in `r
 
 The reranker puts the right paragraph higher (MRR +0.10, interval +0.02 to +0.18) but does not find clearly more of them in the first 5 (+0.02, interval -0.06 to +0.10). So `hybrid_rerank` stays the default. On the 17 everyday questions keyword search alone is weak (recall@5 0.24), that group is small and its intervals are wide
 
+## Real loan documents and the field extractor
+
+`data/real_docs.csv` lists 30 public loan forms (key facts statements, sanction letters and loan agreements) from the websites of 16 lenders, with link, download date and SHA-256. The PDFs belong to the lenders, so they are not in this repo
+
+```bash
+make real-docs       # downloads them into data/raw/real/ and checks every hash
+make extract-real    # reads the fields out of all 30, ollama must be running (takes hours on 8 GB)
+python -m src.agent.extract some.pdf    # one document
+python -m eval.eval_extract             # compare with an answer key for 10 of them
+```
+
+How `src/agent/extract.py` works:
+
+1. docling turns the PDF into headings, text and tables. The result is cached by file hash
+2. A document is cut into parts of at most 6,000 tokens, at headings where possible. The longest document has 32,728 tokens and does not fit into one prompt
+3. The local model gets two questions per part: the single fields (lender, amount, rate, APR, tenure, cooling-off, penal charges, grievance contact and so on), then the list of fees. The second one is skipped when the part has no amount in it
+4. Every answer comes with a quote. a field is kept only if the quote is really in the document, the value is inside the quote and it looks like that kind of field. The rest goes to `dropped` with the reason
+5. The first good value wins, different values from other parts are kept under `also`
+
+The repayment table is read by code, not by the model. RBI's sample loan of Rs 20,000, which many forms print as an exemple, is skipped there and its numbers are not accepted as loan amount, rate, APR, tenure or instalment
+
+Result with `qwen3.5:4b-q4_K_M` on 8 GB: all 30 documents (88 parts) gave valid JSON, no prompt was too long. Compared with the answer key for 10 documents (`reports/extract_check.json`):
+
+| | |
+|---|---|
+| printed values read right | 34 of 39 |
+| values invented where the form has none | 2 |
+| empty fields left empty | 119 of 121 |
+| fees found | 41 of 47 |
+
+The 5 missed values are all in one document: the model gave the right value but quoted only the label next to it, so the check dropped them. The key was not used to tune the prompt. The sample loan rule was added after the run, because two documents outside the key showed the sample numbers as real ones. It did not change the scores above
+
+Good to know: all 30 documents are blank forms. They show fixed terms like penal charges and contacts but no loan amount or APR, so for those fields they only test that nothing is invented
+
 ## Pinned versions (8 Dec 2026)
 
 | Tool | Version |
