@@ -177,7 +177,7 @@ def call_ollama(req):
                         "temperature": req["temperature"], "seed": req["seed"]}}
     if req["schema"]:
         body["format"] = req["schema"]
-    r = httpx.post(f"{o['base_url']}/api/chat", json=body, timeout=cfg["timeout_s"])
+    r = httpx.post(f"{o['base_url']}/api/chat", json=body, timeout=o["timeout_s"])
     r.raise_for_status()
     d = r.json()
 
@@ -250,6 +250,9 @@ def send(req, sleep=None):
         try:
             out = backend(req)
         except (httpx.HTTPStatusError, httpx.TransportError) as e:
+            if isinstance(e, httpx.ReadTimeout) and req["provider"] == "ollama":
+                # same seed, same answer: a second try would hang the same way
+                raise LLMError(f"{req['model']} gave no answer in time") from e
             resp = getattr(e, "response", None)
             code = resp.status_code if resp is not None else None
             why = f"{code}: {resp.text[:300]}" if resp is not None else repr(e)

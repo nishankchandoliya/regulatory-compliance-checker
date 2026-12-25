@@ -286,3 +286,12 @@ def test_count_check_catches_a_cut_prompt(monkeypatch):
            "temperature": 0.0, "seed": 1}
     with pytest.raises(llm.GuardError, match="prompt was cut"):
         llm.call_ollama(req)
+
+
+def test_local_timeout_is_not_repeated(fake, monkeypatch):
+    sent, answers = fake
+    monkeypatch.setitem(llm.BACKENDS, "ollama", llm.BACKENDS["fake"])
+    answers.append(httpx.ReadTimeout("slow"))
+    with pytest.raises(llm.LLMError, match="no answer in time"):
+        llm.call("extract", "q", data="public")
+    assert len(sent) == 1

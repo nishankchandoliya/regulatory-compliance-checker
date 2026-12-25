@@ -30,9 +30,10 @@ llm:
 
   ollama:
     base_url: http://localhost:11434
-    num_ctx: 16384          # set on every call, ollama default on 8 GB is only 4K
+    num_ctx: 11264          # set on every call. largest extraction prompt (6,498 tokens) + 2.5K answer + some room
     think: false
     keep_alive: 10m
+    timeout_s: 600          # 7 tokens a second in low power mode, about 27 without. a long answer takes minutes
     tokenizer: Qwen/Qwen3.5-4B     # only the tokenizer files (about 23 MB), to count tokens ourselves
     tokenizer_revision: 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a
     check_before: true      # refuse a prompt that does not fit num_ctx before sending it
@@ -53,6 +54,11 @@ llm:
   timeout_s: 300
   max_retries: 7            # the free api often says 503 (too busy) for a minute or two
   backoff_s: 2
+
+extract:
+  part_tokens: 6000      # a document is read in parts of this size
+  max_tokens: 2500       # room for the json answer
+  ocr: false             # the pdfs have a text layer, ocr only makes them 2 to 3 times slower
 
 ingest:
   chunker: paragraph     # paragraph | fixed. fixed is only for the chunking comparison
