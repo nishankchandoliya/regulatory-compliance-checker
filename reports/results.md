@@ -47,3 +47,17 @@ Golden set 75b43b2237de, 2026-12-23, current versions only, no rule rewrite. Eac
 - hybrid_rerank minus hybrid, mrr: +0.098 (+0.019 to +0.179), paired
 - Default mode from these numbers: `hybrid_rerank`
 <!-- retrieval end -->
+
+<!-- sql start -->
+## Text-to-SQL
+
+50 questions on the synthetic loan database (2026-12-25, question file 3f804a109a96). Execution accuracy with its 95% bootstrap interval over questions. A query that is refused or fails gets one second try with the error message
+
+| Model | right | accuracy | simple | join | group | date | nested | second try | no result | median s |
+|---|---|---|---|---|---|---|---|---|---|---|
+| gemma-4-31b-it | 48/50 | 0.96 (0.90 to 1.00) | 12/12 | 11/11 | 11/11 | 8/8 | 6/8 | 0 | 0 | 30.9 |
+| qwen3.5:4b-q4_K_M | 39/50 | 0.78 (0.66 to 0.88) | 11/12 | 11/11 | 8/11 | 6/8 | 3/8 | 1 | 2 | 3.6 |
+
+- gemma-4-31b-it minus qwen3.5:4b-q4_K_M: +0.18 (+0.08 to +0.30), paired
+- Model for the tool from these numbers: `gemma-4-31b-it`
+<!-- sql end -->

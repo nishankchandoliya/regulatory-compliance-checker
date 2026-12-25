@@ -190,6 +190,34 @@ The 5 missed values are all in one document: the model gave the right value but 
 
 Good to know: all 30 documents are blank forms. They show fixed terms like penal charges and contacts but no loan amount or APR, so for those fields they only test that nothing is invented
 
+## Tools: APR, dates and SQL
+
+```bash
+python -m src.tools.text_to_sql "how many loans were sanctioned in 2025?"
+make eval-sql     # 50 questions with both models, ollama must be running
+```
+
+The first three are plain Python with fixed rules. Only the last one asks a model
+
+- `src/tools/apr.py`: APR from the net disbursed amount and the instalments, checked against RBI's own example. It refuses input that no rate can explain, for example fees as big as the loan. `rounding_band()` gives the per-loan part of the APR tolerance
+- `src/tools/dates.py`: end of the cooling-off period, KFS validity in working days, disbursal before sanction and gaps in the repayment dates. RBI's text does not define a working day. We count the days banks are open: Monday to Saturday without the 2nd and 4th Saturday and the three national holidays. State holidays can be passed in
+- `src/tools/sql_tool.py`: runs one SELECT on six loan tables. sqlglot reads the query as a tree. Only listed tables, functions and casts pass and the query is written again from that tree before it runs. At most 100 rows and 5 seconds. The database user can not write either, so there are two walls
+- `src/tools/text_to_sql.py`: turns a question into SQL with a model and sends it through the same guard. If the query fails the model sees the error and gets one more try. When the tables do not hold the answer it should say so
+
+`eval/sql_set.jsonl` has 50 questions with a reference query. The score is execution accuracy: both queries run and the rows must be the same. Row order counts only when the question asks for one
+
+Result (25 Dec 2026, `reports/results.md` has the intervals and `reports/sql_eval.json` every query):
+
+| Model | right | simple | join | group | date | nested | median time |
+|---|---|---|---|---|---|---|---|
+| gemma-4-31b-it (free API) | 48 of 50 | 12/12 | 11/11 | 11/11 | 8/8 | 6/8 | 31 s |
+| qwen3.5:4b-q4_K_M (local) | 39 of 50 | 11/12 | 11/11 | 8/11 | 6/8 | 3/8 | 4 s |
+
+- The tool uses Gemma: it is better by 0.18 (interval 0.08 to 0.30, same questions). The rule was set before the first run: the local model unless the big one is clearly better
+- Both models fail on the same kind of question, "how many loans have exactly one charge". They return one row per loan instead of counting the loans. Such an answer has no error, so nobody is warned
+- one of the local model's wrong answers has both right numbers, but in one row where the reference has two. It still counts as wrong
+- The free API was busy that day. 5 questions got no answer in the first run and were asked again. A missing answer never counts as wrong: the script gives no score untill all are there
+
 ## Pinned versions (8 Dec 2026)
 
 | Tool | Version |

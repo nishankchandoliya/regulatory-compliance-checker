@@ -56,4 +56,8 @@ extract-real: real-docs
 	$(PY) -m src.agent.extract --real --count
 	$(PY) -m src.agent.extract --real
 
-.PHONY: setup lint test db-up db-down ingest ingest-fixed embed seed-db eval-retrieval real-docs extract-real
+# question to sql on 50 questions with both models, writes reports/sql_eval.json and results.md
+eval-sql:
+	$(PY) -m eval.eval_sql
+
+.PHONY: setup lint test db-up db-down ingest ingest-fixed embed seed-db eval-retrieval eval-sql real-docs extract-real

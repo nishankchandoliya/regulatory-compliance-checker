@@ -124,13 +124,13 @@ def table(summary, best, cmp, info):
     return "\n".join(lines)
 
 
-def put_in_results(text, path=RESULTS):
+def put_in_results(text, path=RESULTS, start=START, end=END):
     # only our own block is replaced, other results in the file stay
     empty = "# Results\n\nEvery number here comes from a saved run in `reports/`\n"
     old = path.read_text() if path.exists() else empty
-    if START in old:
-        head, rest = old.split(START)
-        new = head + text + rest.split(END)[1]
+    if start in old:
+        head, rest = old.split(start)
+        new = head + text + rest.split(end)[1]
     else:
         new = old.rstrip() + "\n\n" + text + "\n"
     path.write_text(new)
