@@ -44,11 +44,13 @@ class AppliesTo(Strict):
     doc_types: list[Literal[DOC_TYPES]]
     digital_only: bool
     sanctioned_from: date | None
+    sanctioned_to: date | None = None
 
 
 class Tolerance(Strict):
-    kind: Literal["apr_pp", "inr", "days", "exact"]
+    kind: Literal["apr_pp", "inr", "days", "exact", "per_field"]
     value: float
+    fields: dict[Literal[tuple(FIELDS)], float] = {}     # only for per_field
     add_rounding_band: bool = False
     reason: str
 
@@ -118,6 +120,8 @@ def applies(rule, doc_type, is_digital, sanction_date):
         return False
     if a.sanctioned_from and sanction_date < a.sanctioned_from:
         return False
+    if a.sanctioned_to and sanction_date > a.sanctioned_to:
+        return False
     return True
 
 
@@ -174,6 +178,8 @@ def write_report(rules, paragraphs, path=REPORT_PATH, max_chars=1500):
         where = ", ".join(a.doc_types) + (", digital loans only" if a.digital_only else "")
         if a.sanctioned_from:
             where += f", sanctioned on or after {a.sanctioned_from}"
+        if a.sanctioned_to:
+            where += f", sanctioned on or before {a.sanctioned_to}"
         lines += ["", f"## {r.id} {r.name}", "",
                   f"- Source: {r.source.para_id} ({c['para_no'] or c['part']}), {r.source.version_tag}, "
                   f"[RBI page]({c['source_url']})",
@@ -183,7 +189,8 @@ def write_report(rules, paragraphs, path=REPORT_PATH, max_chars=1500):
         if r.tolerance:
             t = r.tolerance
             band = ", plus rounding band" if t.add_rounding_band else ""
-            lines.append(f"- Tolerance: {t.value} ({t.kind}{band}). {t.reason}")
+            value = ", ".join(f"{k} {v:g}" for k, v in t.fields.items()) or t.value
+            lines.append(f"- Tolerance: {value} ({t.kind}{band}). {t.reason}")
         lines += [f"- Anchor: \"{r.anchor}\"",
                   f"- Anchor found in versions: {', '.join(found)}",
                   f"- Verified: {r.verified or 'not yet'}", "", "Paragraph text:", ""]

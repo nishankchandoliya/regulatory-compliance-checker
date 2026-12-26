@@ -89,6 +89,7 @@ def value_of(ext, field):
 
 
 def compare_fields(rule, ext, facts):
+    limits = rule.tolerance.fields if rule.tolerance else {}
     out = []
     for f in rule.doc_fields:
         doc = value_of(ext, f)
@@ -104,6 +105,8 @@ def compare_fields(rule, ext, facts):
                 line += ", can not be compared"
             elif isinstance(a, Decimal):
                 line += f", difference {abs(a - b)}"
+                if f in limits:
+                    line += f", allowed {limits[f]:g}"
             else:
                 line += ", same: " + ("yes" if a == b else "no")
         out.append(line)
@@ -182,7 +185,9 @@ def compare_schedule(rule, ext, facts):
     if facts is None:
         return out
     stored = {r["instalment_no"]: r["amount"] for r in facts["schedule"]}
-    out.append(f"loan term in the loan record: {len(stored)} instalments")
+    missing = set(stored) - {r["instalment_no"] for r in rows}
+    out.append(f"loan term in the loan record: {len(stored)} instalments, {len(missing)} of them are missing "
+               "in the table")
     if not rule.tolerance:
         return out
     wrong = []

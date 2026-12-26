@@ -9,6 +9,9 @@ SETTINGS_PATH = ROOT / "configs" / "settings.yaml"
 load_dotenv(ROOT / ".env")   # variables already set in the shell win over the file
 # same folder the Makefile uses. without it a plain python command downloads the models again into ~/.cache
 os.environ.setdefault("HF_HOME", str(ROOT / "data" / "cache" / "huggingface"))
+# langgraph brings langsmith along, which would send every step to its cloud if this was on
+for name in ("LANGSMITH_TRACING", "LANGSMITH_TRACING_V2", "LANGCHAIN_TRACING_V2"):
+    os.environ[name] = "false"
 
 
 def load_settings(path=SETTINGS_PATH):

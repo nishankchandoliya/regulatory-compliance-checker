@@ -3,7 +3,6 @@ import functools
 import json
 import re
 import threading
-import time
 from datetime import date
 from typing import Literal
 
@@ -11,10 +10,10 @@ import psycopg
 from pydantic import Field
 
 from src.agent import extract as ex
-from src.agent import llm
+from src.agent import llm, tracing
 from src.agent.compare import facts_for, read_date, value_of
-from src.agent.report import build_report
-from src.agent.rules import DOC_TYPES, load_paragraphs, load_rules, rules_for
+from src.agent.report import CATALOG, build_report
+from src.agent.rules import DOC_TYPES, load_paragraphs, rules_for
 from src.agent.schemas import Quote, Strict
 from src.config import ROOT, database_url, settings
 from src.db.loan_facts import load_loan
@@ -32,16 +31,17 @@ class Verdict(Strict):
     para_id: str = Field(max_length=40)
 
 def timed(name):
-    """adds one line to state["spans"]: which step, when it started and how long it took"""
+    """every node is one step of the trace, a rule check also has the id of its rule in the name"""
     def wrap(fn):
         @functools.wraps(fn)
         def inner(state):
-            t0 = time.time()
-            out = fn(state)
             label = f"{name}:{state['rule'].id}" if "rule" in state else name
-            span = {"name": label, "start": t0, "seconds": round(time.time() - t0, 3),
-                    "thread": threading.get_ident()}
-            return {**out, "spans": [span]}
+            with tracing.step(label) as seen:
+                out = fn(state)
+                if "findings" in out:
+                    f = out["findings"][0]
+                    seen["output"] = {k: f[k] for k in ("decision", "reason", "quote", "error")}
+                return out
         return inner
     return wrap
 
@@ -92,41 +92,45 @@ def select_rules(state):
             digital = bool(ext["fields"]["lsp_name"] or ext["fields"]["cooling_off"])
         dates = [read_date(value_of(ext, f)) for f in ("sanction_date", "document_date")]
         day = dates[0] or dates[1] or date.today()
-    picked = rules_for(load_rules(), state["doc_type"], digital, day)
+    picked = rules_for(CATALOG.rules, state["doc_type"], digital, day)
     return {"rules": picked, "loan_is_digital": digital, "sanction_date": day}
 
 # from here: one time per rule, these run next to each other
 
 def lines_about(rule, doc, ext):
     """the part of the document this rule needs: quotes of its fields, then every line with one of its
-    words. a long paragraph is cut around the word"""
+    words. When there are too many, lines with the first words of look_for win: "default" is all over a loan
+    agreement, "penal" is not"""
     # a short word has to stand alone, else "apr" is found in "april"
-    words = [rf"\b{re.escape(w)}" + (r"\b" if len(w) <= 3 else "") for w in rule.look_for]
-    word = re.compile("|".join(words), re.I)
-    found = []
+    words = [re.compile(rf"\b{re.escape(w)}" + (r"\b" if len(w) <= 3 else ""), re.I) for w in rule.look_for]
+    found = []       # (rank, line), the lower the rank the more we want it
     for f in rule.doc_fields:
         if ext["fields"].get(f):
-            found.append(ext["fields"][f]["quote"])
+            found.append((-1, ext["fields"][f]["quote"]))
     for i, b in enumerate(doc["blocks"]):
         if ex.is_sample(doc["blocks"], i):
             continue
         for line in b["text"].split("\n"):
-            hits = list(word.finditer(line))
-            if not hits:
+            hit = next(((n, m) for n, w in enumerate(words) if (m := w.search(line))), None)
+            if not hit:
                 continue
-            if len(line) > 700:
-                a, z = max(0, hits[0].start() - 300), hits[0].start() + 400
-                line = "... " + line[a:z] + " ..."
-            found.append(line)
-    out, size = [], 0
-    for line in found:
-        if any(line in x for x in out):     # the quote of a field is mostly one of the lines too
-            continue
-        if size + len(line) > cfg["max_line_chars"]:
-            out.append("(more lines with these words are left out here)")
-            break
-        out.append(line)
-        size += len(line)
+            rank, m = hit
+            if len(line) > 700:      # a long paragraph is cut around the word
+                line = "... " + line[max(0, m.start() - 300):m.start() + 400] + " ..."
+            found.append((rank, line))
+
+    lines = []
+    for rank, line in found:
+        if not any(line in x for _, x in lines):     # the quote of a field is mostly one of the lines too
+            lines.append((rank, line))
+    keep, size = set(), 0
+    for i in sorted(range(len(lines)), key=lambda i: lines[i][0]):
+        if size + len(lines[i][1]) <= cfg["max_line_chars"]:
+            keep.add(i)
+            size += len(lines[i][1])
+    out = [line for i, (_, line) in enumerate(lines) if i in keep]      # back in the order of the document
+    if len(keep) < len(lines):
+        out.append("(more lines with these words are left out here)")
     return out
 
 def judge_prompt(rule, para, state):
@@ -155,7 +159,8 @@ Compared by our code:
 def problem_with(v, rule, source):
     if v.para_id != rule.source.para_id:
         return f"para_id must be {rule.source.para_id}"
-    if v.quote.strip() and ex.norm(v.quote) not in source:
+    # a quote may be several lines, then each of them has to be in the document
+    if any(ex.norm(q) not in source for q in v.quote.split("\n") if q.strip()):
         return "the quote is not in the document. Copy it letter by letter from one line"
     if v.decision == "compliant" and not v.quote.strip():
         return "a compliant decision needs a quote from the document"
@@ -180,9 +185,13 @@ def check_rule(state):
     if rule.check_type == "cross_check" and state["facts"] is None:
         out.update(decision="not_enough_information", reason="there is no loan record to compare with")
         return {"findings": [out]}
+    doc = state["doc"]
+    if rule.check_type == "cross_check" and rule.tolerance and not lines_about(rule, doc, state["ext"]):
+        #nothing to compare. that the value is missing is reported by the rule that asks for it (R12 -> R11)
+        out.update(decision="not_enough_information", reason="the document does not show this value")
+        return {"findings": [out]}
 
     prompt, out["compared"] = judge_prompt(rule, para, state)
-    doc = state["doc"]
     source = ex.norm(" ".join(b["text"] for b in doc["blocks"])) + "\n" + ex.norm(doc["raw"])
     ask, bad = prompt, None
     try:

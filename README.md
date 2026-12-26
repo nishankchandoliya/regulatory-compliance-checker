@@ -75,7 +75,7 @@ python -m src.agent.rules            # list the rules
 python -m src.agent.rules --report   # rebuild reports/rule_sources.md
 ```
 
-`configs/rules.yaml` holds the rules as data (15 now). Each rule has an id, the source paragraph and version it comes from (for example `RBC-29-3` in `RBC_2026-07-01`), a short exact quote from that paragraph (the anchor), where it applies (document type, digital loans only, sanctioned from which date), the check type (`text`, `number` or `cross_check` against the loan database), the tools it needs, the words that find its lines in a document, a tolerance with its reason and a severity
+`configs/rules.yaml` holds the rules as data (25). Each rule has an id, the source paragraph and version it comes from (for example `RBC-29-3` in `RBC_2026-07-01`), a short exact quote from that paragraph (the anchor), where it applies (document type, digital loans only, sanctioned from or up to which date), the check type (`text`, `number` or `cross_check` against the loan database), the tools it needs, the words that find its lines in a document, a tolerance with its reason and a severity
 
 `src/agent/rules.py` loads the file with pydantic, so a wrong key or value fails at load time. `tests/test_rules.py` checks that every source paragraph exists in the current version and that every anchor quote is really in it. `reports/rule_sources.md` shows each rule next to its paragraph text
 
@@ -236,12 +236,35 @@ python -m src.agent.check --doc some.pdf --loan-id 12 --judge judge_small   # pr
 What a branch does (`src/agent/nodes.py`): it takes the lines of the document that belong to the topic (`look_for` in the catalog), the RBI paragraph and the values that `src/agent/compare.py` has worked out, for example "difference 0.84 percentage points, allowed difference 0.05". The model does no maths. It answers with a quote, a reason and one of three decisions: `violation`, `compliant` or `not_enough_information`
 
 - The quote must be in the document and the paragraph id must be the right one. A wrong answer gets one second try. After that the rule has no decision and the report says why this happend
+- When the document does not show a value at all there is nothing to compare. The code then answers `not_enough_information` without a model, the rule that asks for the value reports that it is missing. So a KFS without the cooling-off period is one violation (R11) and not two
 - a failed model call is an error in the report and never a decision. Then `complete` is false. Run the same command again, the answers we already have come from the cache
 - `--data` is `private` unless you say otherwise, so a real document can not go to the free API by accident
 
 The report is JSON (`data/processed/checks/`): for every rule the decision, reason, quote, compared values and the RBI paragraph with its version and link. For the whole report it also has the corpus date, catalog version, models and a hash of settings, rules and prompts
 
 `tests/fixtures/` has three small key facts statements made from loans of the seeded database: one clean, one with a wrong APR and one without the cooling-off period
+
+### Tracing
+
+`make check` prints an id for every check, the report has it too. Under this id you find each step with its time and each model call with tokens, waiting time and cost ($0 with the free models):
+
+```bash
+python -m src.agent.check --doc tests/fixtures/kfs_clean.html --loan-id 236 --data synthetic --trace
+```
+
+- `data/cache/traces/<id>.jsonl` always has the numbers, never text of the document
+- With the `LANGFUSE_` keys in `.env` the trace is also sent to [Langfuse](https://langfuse.com), there with prompts and answers. Private documents are never sent, `src/agent/tracing.py` checks this for every trace
+- One check of a key facts statement is about 50 Langfuse units: 26 steps and 22 to 24 model calls (a second try is one more). The free plan has 50,000 a month, so evaluation runs send only every tenth check (`tracing` in `configs/settings.yaml`)
+- If Langfuse can not be reached the check goes on and only the local file is written
+
+## Labels for the real documents
+
+The 30 real documents are labelled by hand, `eval/labelling_guide.md` has the rules for it
+
+```bash
+python -m eval.make_label_sheet    # empty sheet in data/golden/labels_1.csv, one row per document and rule
+python -m eval.check_labels        # finds empty rows, wrong words and evidence that is not in the document
+```
 
 ## Pinned versions (8 Dec 2026)
 

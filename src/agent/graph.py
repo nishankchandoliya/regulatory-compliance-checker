@@ -8,12 +8,13 @@ Parsing, extraction and the sql lookups run once. Then every rule that applies g
 at most agent.concurrency of them run at the same time
 """
 from operator import add
+from pathlib import Path
 from typing import Annotated, Any, TypedDict
 
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import Send
 
-from src.agent import llm, nodes
+from src.agent import llm, nodes, tracing
 from src.config import settings
 
 
@@ -34,7 +35,6 @@ class State(TypedDict, total=False):
     loan_is_digital: bool
     sanction_date: Any
     findings: Annotated[list, add]    # parallel branches all write here, add joins their lists
-    spans: Annotated[list, add]
     report: dict
 
 SHARED = ("doc", "doc_type", "ext", "facts", "data", "judge", "use_cache")
@@ -61,12 +61,16 @@ def build():
     return g.compile()
 
 def check(path, loan_id=None, data="private", doc_type=None, digital=None, judge="judge", use_cache=True):
-    """returns (report, spans). data is private unless the caller says otherwise, so a real document can
-    not go to the free api by accident"""
+    """returns (report, steps), steps is the list from tracing.py. data is private unless the caller says
+    otherwise, so a real document can not go to the free api by accident"""
     llm.check_data(llm.cfg["roles"][judge]["provider"], data)     # fail now, not after minutes of reading
     start = {"path": str(path), "loan_id": loan_id, "data": data, "digital": digital, "judge": judge,
-             "use_cache": use_cache, "findings": [], "spans": []}
+             "use_cache": use_cache, "findings": []}
     if doc_type:
         start["doc_type"] = doc_type
-    end = build().invoke(start, {"max_concurrency": settings["agent"]["concurrency"]})
-    return end["report"], end["spans"]
+    name = Path(path).name
+    with tracing.trace("check", data, {"file": name, "loan_id": loan_id, "judge": judge}) as (t, seen):
+        end = build().invoke(start, {"max_concurrency": settings["agent"]["concurrency"]})
+        seen["output"] = end["report"]["summary"]
+    # the id is in the report, so the trace of a report can be found again
+    return {"trace_id": t.id, **end["report"]}, t.steps

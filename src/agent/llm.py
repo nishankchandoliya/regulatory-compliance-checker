@@ -24,6 +24,7 @@ from zoneinfo import ZoneInfo
 import httpx
 from pydantic import ValidationError
 
+from src.agent import tracing
 from src.config import ROOT, settings
 
 cfg = settings["llm"]
@@ -299,6 +300,15 @@ def write_log(row):
 
 
 def run_request(req, role, data, use_cache):
+    given = {"system": req["system"], "prompt": req["prompt"]}
+    with tracing.step(role, "generation", given) as seen:
+        out = answer(req, role, data, use_cache)
+        numbers = ("tokens_in", "tokens_out", "cost_usd", "cached", "wait_s", "model_s")
+        seen.update({k: out[k] for k in numbers}, model=req["model"], output=out["text"])
+        return out
+
+
+def answer(req, role, data, use_cache):
     path = cache_path(req)
     cached = use_cache and path.exists()
     if cached:

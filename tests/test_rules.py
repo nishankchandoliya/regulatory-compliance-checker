@@ -12,8 +12,8 @@ RAW = yaml.safe_load(open(R.RULES_PATH))
 
 def test_catalog_loads():
     rules = R.load_rules()
-    assert len(rules) == 15
-    assert [r.id for r in rules] == [f"R{i:02d}" for i in range(1, 16)]
+    assert len(rules) == 25
+    assert [r.id for r in rules] == [f"R{i:02d}" for i in range(1, 26)]
 
 
 def test_every_rule_is_verified():
@@ -63,8 +63,17 @@ def test_applies():
     assert not R.applies(apr, "loan_agreement", False, after)
     assert not R.applies(cooling, "kfs", False, after)               # branch loan
     assert R.applies(cooling, "kfs", True, after)
-    assert len(R.rules_for(R.load_rules(), "kfs", True, after)) == 15
-    assert len(R.rules_for(R.load_rules(), "kfs", False, after)) == 11
+    assert len(R.rules_for(R.load_rules(), "kfs", True, after)) == 19
+    assert len(R.rules_for(R.load_rules(), "kfs", False, after)) == 15
+
+
+def test_prepayment_rules_split_by_sanction_date():
+    # paragraph 33 is for loans up to 31 Dec 2025, paragraph 34 for all later ones
+    def ids(day):
+        return {r.id for r in R.rules_for(R.load_rules(), "loan_agreement", False, day)}
+    old, new = ids(date(2025, 12, 31)), ids(date(2026, 1, 1))
+    assert "R20" in old and not {"R18", "R19"} & old
+    assert {"R18", "R19"} <= new and "R20" not in new
 
 
 

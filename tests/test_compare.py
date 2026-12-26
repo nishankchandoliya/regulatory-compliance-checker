@@ -126,3 +126,13 @@ def test_without_a_loan(ext):
     for r in RULES.values():
         C.facts_for(r, ext, None)       # must not fail
     assert lines("apr_matches_computed", ext, None) == ""
+
+
+def test_loan_terms_have_their_own_limits():
+    rule = RULES["loan_terms_match_db"]
+    f = {"principal": D("90000.00"), "annual_rate": D("16.50"), "tenure_months": 12}
+    ext = {"fields": {"loan_amount": {"value": "Rs 90,000"}, "tenure": {"value": "18 months"},
+                      "interest_rate": {"value": "16.5% p.a."}}}
+    text = "\n".join(C.facts_for(rule, ext, f))
+    assert "difference 0.00, allowed 1" in text and "difference 6, allowed 0" in text
+    assert "allowed 0.01" in text

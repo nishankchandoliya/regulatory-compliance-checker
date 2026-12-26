@@ -90,8 +90,16 @@ retrieval:
 
 agent:
   concurrency: 8            # rule checks at the same time. the rate limiter still decides how fast calls go out
-  max_line_chars: 2400      # document text in one judge prompt, about 600 tokens
+  max_line_chars: 3600      # document text in one judge prompt, about 900 tokens. only long agreements need it
   judge_max_tokens: 500
+
+tracing:
+  langfuse: true            # needs the LANGFUSE_ keys in .env, without them traces are only local files
+  send_data: [synthetic, public]     # private documents are never sent, only their numbers go to a local file
+  # share of the checks that goes to langfuse, the local file has all of them. the free plan has 50,000 units
+  # a month and one KFS check is about 50 units (measured 26 Dec 2026: 26 steps + 24 model calls)
+  sample_rate: 1.0          # single checks
+  run_sample_rate: 0.1      # evaluation runs (RUN_NAME is set): 300 documents are then about 1,500 units
 
 
 synth_db:

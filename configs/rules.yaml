@@ -13,14 +13,16 @@
 #   digital_only     true = only loans from a digital product
 #   sanctioned_from  the paragraph itself says it covers loans sanctioned on or after this date.
 #                    null = no date in the paragraph, date logic per version comes later (rule versions)
+#   sanctioned_to    the last sanction date a paragraph covers, only for rules about older loans
 #tolerance: only for number and cross_check rules, with the reason writen down
 # verified: the day the rule was read against its paragraph and agreed. empty = not checked yet
 # tools: loan_facts = fixed sql lookup of the loan, the others do the maths before the model sees anything
 #   (apr, dates, fees, schedule: src/agent/compare.py)
 # doc_fields: extracted fields this rule needs (names from src/agent/schemas.py)
-#look_for: words that pick the lines of the document that go into the prompt of this rule
+#look_for: words that pick the lines of the document that go into the prompt of this rule. most telling word
+#   first: a long document has more lines than fit and then the first words win
 
-catalog_version: 2
+catalog_version: 3
 corpus_snapshot: "2026-12-12"
 
 rules:
@@ -52,7 +54,7 @@ rules:
       (loan amount, fees, net disbursed amount, total interest, APR)
     tools: []
     doc_fields: [apr]
-    look_for: [annual percentage rate, apr, net disbursed, total interest, computation]
+    look_for: [annual percentage rate, apr, net disbursed, total interest, computation, charges payable, loan amount]
     tolerance: null
     severity: high
     verified: "2026-12-22"
@@ -191,15 +193,15 @@ rules:
     applies_to: {doc_types: [kfs, loan_agreement], digital_only: false, sanctioned_from: "2024-04-01"}
     check_type: text
     description: >-
-      Penalty for default or other breach is a fixed penal charge, not extra interest added to
-      the loan rate (for example "2% p.a. additional interest on overdue amount" is a violation),
-      and no interest is charged on penal charges
+      Penalty for default or other breach is a penal charge (a fixed sum or a percentage of the
+      overdue amount), not extra interest added to the loan rate (for example "2% p.a. additional
+      interest on overdue amount" is a violation), and no interest is charged on penal charges
     tools: []
     doc_fields: [penal_charges]
-    look_for: [penal, penalty, late payment, delayed payment, overdue, default, additional interest]
+    look_for: [additional interest, penal, penalty, late payment, delayed payment, overdue, default]
     tolerance: null
     severity: high
-    verified: "2026-12-22"
+    verified: "2026-12-26"
 
   - id: R11
     name: cooling_off_stated
@@ -287,3 +289,175 @@ rules:
     tolerance: null
     severity: high
     verified: "2026-12-22"
+
+  - id: R16
+    name: kfs_proposal_number
+    source: {direction: RBC, para_id: RBC-29-2, version_tag: RBC_2026-07-01}
+    anchor: "The KFS shall be provided with a unique proposal number"
+    applies_to: {doc_types: [kfs], digital_only: false, sanctioned_from: "2024-10-01"}
+    check_type: text
+    description: >-
+      The KFS carries its own loan proposal or account number (KFS part 1, row 1)
+    tools: []
+    doc_fields: []
+    look_for: [proposal, account no, account number, application no, application number, reference no]
+    tolerance: null
+    severity: low
+    verified: "2026-12-26"
+
+  - id: R17
+    name: kfs_acknowledgement
+    source: {direction: RBC, para_id: RBC-29-1, version_tag: RBC_2026-07-01}
+    anchor: "an acknowledgement shall be obtained that they have understood the same"
+    applies_to: {doc_types: [kfs], digital_only: false, sanctioned_from: "2024-10-01"}
+    check_type: text
+    description: >-
+      The KFS has a place where the borrower confirms that the contents were understood: a sentence
+      saying so, to be signed or accepted. The signature itself is not needed for this check
+    tools: []
+    doc_fields: []
+    look_for: [understood, acknowledge, explained to, signature, accepted, i agree, we agree]
+    tolerance: null
+    severity: medium
+    verified: "2026-12-26"
+
+  - id: R18
+    name: prepayment_charges_stated
+    source: {direction: RBC, para_id: RBC-34-8, version_tag: RBC_2026-07-01}
+    anchor: "The applicability or otherwise of pre-payment charges shall be clearly disclosed"
+    applies_to: {doc_types: [kfs, sanction_letter, loan_agreement], digital_only: false, sanctioned_from: "2026-01-01"}
+    check_type: text
+    description: >-
+      The document says whether pre-payment (foreclosure) charges apply or not. "Nil" is an answer,
+      no word about them is a violation
+    tools: []
+    doc_fields: []
+    look_for: [foreclos, pre-pay, prepay, pre-clos, preclos, part payment, part-payment, early repayment]
+    tolerance: null
+    severity: high
+    verified: "2026-12-26"
+
+
+  - id: R19
+    name: no_prepayment_charge_floating
+    source: {direction: RBC, para_id: RBC-34-1, version_tag: RBC_2026-07-01}
+    anchor: "For all floating rate loans granted for purposes other than business to individuals"
+    applies_to: {doc_types: [kfs, sanction_letter, loan_agreement], digital_only: false, sanctioned_from: "2026-01-01"}
+    check_type: text
+    description: >-
+      If the loan has a floating rate and is a personal (not business) loan to an individual, the
+      document asks for no pre-payment or foreclosure charge. A fixed rate loan meets this rule in
+      any case, the quote is then the words that say the rate is fixed
+    tools: []
+    doc_fields: [interest_rate]
+    look_for: [foreclos, pre-pay, prepay, pre-clos, preclos, part payment, part-payment, floating, fixed rate]
+    tolerance: null
+    severity: high
+    verified: "2026-12-26"
+
+  - id: R20
+    name: no_prepayment_charge_floating_old
+    source: {direction: RBC, para_id: RBC-33, version_tag: RBC_2026-07-01}
+    anchor: "In case of existing loans sanctioned or renewed on or before December 31, 2025"
+    applies_to:
+      doc_types: [kfs, sanction_letter, loan_agreement]
+      digital_only: false
+      sanctioned_from: null
+      sanctioned_to: "2025-12-31"
+    check_type: text
+    description: >-
+      Same as R19 for older loans: a floating rate term loan to an individual that is not for
+      business has no pre-payment or foreclosure charge. A fixed rate loan meets this rule in any
+      case, the quote is then the words that say the rate is fixed
+    tools: []
+    doc_fields: [interest_rate]
+    look_for: [foreclos, pre-pay, prepay, pre-clos, preclos, part payment, part-payment, floating, fixed rate]
+    tolerance: null
+    severity: high
+    verified: "2026-12-26"
+
+  - id: R21
+    name: loan_terms_match_db
+    source: {direction: RBC, para_id: RBC-annex1-2, version_tag: RBC_2026-07-01}
+    anchor: "Sanctioned Loan amount (in Rupees)"
+    applies_to: {doc_types: [kfs], digital_only: false, sanctioned_from: "2024-10-01"}
+    check_type: cross_check
+    description: >-
+      The sanctioned amount, the loan term and the interest rate in the KFS (part 1, rows 2, 4 and 6)
+      are the stored ones
+    tools: [loan_facts]
+    doc_fields: [loan_amount, tenure, interest_rate]
+    look_for: [sanctioned loan amount, loan amount, loan term, tenure, tenor, interest rate, rate of interest]
+    tolerance: &terms
+      kind: per_field
+      value: 0
+      fields: {loan_amount: 1, interest_rate: 0.01, tenure: 0}
+      reason: >-
+        amounts may be printed in whole rupees (Rs 1), rates with 2 decimals (0.01 points). the term
+        is a whole number of months, so it has to be the same
+    severity: high
+    verified: "2026-12-26"
+
+  - id: R22
+    name: sanction_amount_and_rate
+    source: {direction: RBC, para_id: RBC-13, version_tag: RBC_2026-07-01}
+    anchor: "the amount of loan sanctioned along with the terms and conditions including annualised rate of interest"
+    applies_to: {doc_types: [sanction_letter], digital_only: false, sanctioned_from: null}
+    check_type: text
+    description: >-
+      The sanction letter states the sanctioned amount and the rate of interest for a year. A rate
+      that is only given per month or per day is a violation
+    tools: []
+    doc_fields: [loan_amount, interest_rate]
+    look_for: [sanctioned, loan amount, rate of interest, interest rate, per annum, p.a.]
+    tolerance: null
+    severity: high
+    verified: "2026-12-26"
+
+
+  - id: R23
+    name: sanction_terms_match_db
+    source: {direction: RBC, para_id: RBC-13, version_tag: RBC_2026-07-01}
+    anchor: "the amount of loan sanctioned along with the terms and conditions including annualised rate of interest"
+    applies_to: {doc_types: [sanction_letter], digital_only: false, sanctioned_from: null}
+    check_type: cross_check
+    description: >-
+      The amount and the yearly interest rate in the sanction letter are the stored ones
+    tools: [loan_facts]
+    doc_fields: [loan_amount, interest_rate]
+    look_for: [sanctioned, loan amount, rate of interest, interest rate, per annum, p.a.]
+    tolerance: *terms
+    severity: high
+    verified: "2026-12-26"
+
+  - id: R24
+    name: kfs_in_agreement
+    source: {direction: RBC, para_id: RBC-29-6, version_tag: RBC_2026-07-01}
+    anchor: "The KFS shall also be included as a summary box to be exhibited as part of the loan agreement"
+    applies_to: {doc_types: [loan_agreement], digital_only: false, sanctioned_from: "2024-10-01"}
+    check_type: text
+    description: >-
+      The loan agreement contains the key facts statement, as a summary box or as an annex that is
+      part of the agreement. Only mentioning a separate KFS is not enough
+    tools: []
+    doc_fields: []
+    look_for: [summary box, disbursal schedule, contingent charge, key fact, kfs]
+    tolerance: null
+    severity: medium
+    verified: "2026-12-26"
+
+  - id: R25
+    name: changes_only_prospective
+    source: {direction: RBC, para_id: RBC-15, version_tag: RBC_2026-07-01}
+    anchor: "changes in interest rates and charges are effected only prospectively"
+    applies_to: {doc_types: [loan_agreement], digital_only: false, sanctioned_from: null}
+    check_type: text
+    description: >-
+      The loan agreement has a condition that changes of interest rate and charges only apply to the
+      future (prospectively). A clause that allows a change for the past is a violation
+    tools: []
+    doc_fields: []
+    look_for: [prospective, retrospective, change in interest, change in the interest, revise the, revision of, revised rate, change the rate, vary the]
+    tolerance: null
+    severity: medium
+    verified: "2026-12-26"

@@ -66,16 +66,16 @@ def by_id(rep):
 
 
 def test_every_rule_gets_one_branch(judge):
-    rep, spans = graph.check(DOC, 1, data="synthetic")
+    rep, steps = graph.check(DOC, 1, data="synthetic")
     json.dumps(rep)     #plain types only
-    assert len(judge.seen) == 15 and rep["complete"]
-    assert rep["summary"]["compliant"] == 15
+    assert len(judge.seen) == 20 and rep["complete"]
+    assert rep["summary"]["compliant"] == 20
     r = by_id(rep)["R11"]
     assert r["citation"]["para_id"] == "CF-11-1" and r["citation"]["version"] == "CF_2026-07-15"
     assert rep["versions"]["rule_catalog"] == R.load_catalog().catalog_version
     assert rep["versions"]["corpus_snapshot"] == "2026-12-12"
-    once = [s["name"] for s in spans if ":" not in s["name"]]
-    assert sorted(once) == ["aggregate", "extract", "load_loan_facts", "parse", "select_rules"]
+    once = [s["name"] for s in steps if ":" not in s["name"]]
+    assert sorted(once) == ["aggregate", "check", "extract", "load_loan_facts", "parse", "select_rules"]
 
 def test_rules_overlap_but_never_more_than_the_limit(judge, monkeypatch):
     graph.check(DOC, 1, data="synthetic")
@@ -94,7 +94,9 @@ def test_branch_loan_skips_the_digital_rules(judge, monkeypatch):
     monkeypatch.setattr(nodes, "load_loan", lambda conn, i: loan(digital=False))
     rep, _ = graph.check(DOC, 1, data="synthetic")
     skipped = [k for k, r in by_id(rep).items() if r["decision"] == "not_applicable"]
-    assert skipped == ["R11", "R12", "R13", "R15"] and len(judge.seen) == 11
+    # rule R20 is for older loans, R22 to R25 are for the other two documents
+    assert skipped == ["R11", "R12", "R13", "R15", "R20", "R22", "R23", "R24", "R25"]
+    assert len(judge.seen) == 16
 
 
 def test_made_up_quote_gets_one_more_try(judge):
@@ -110,8 +112,17 @@ def test_no_decision_without_evidence(judge, wrong):
     rep, _ = graph.check(DOC, 1, data="synthetic")
     r = by_id(rep)["R02"]
     assert r["decision"] is None and "refused twice" in r["error"]
-    assert not rep["complete"] and rep["summary"]["errors"] == 1 and rep["summary"]["compliant"] == 14
+    assert not rep["complete"] and rep["summary"]["errors"] == 1 and rep["summary"]["compliant"] == 19
 
+
+def test_quote_of_several_lines(judge):
+    lines = QUOTE + "\n| 4 | Loan term"
+    judge.answer = lambda rid, n: {"quote": lines} if rid == "R02" else {}
+    rep, _ = graph.check(DOC, 1, data="synthetic")
+    assert by_id(rep)["R02"]["decision"] == "compliant"
+    judge.answer = lambda rid, n: {"quote": lines + "\nmade up"} if rid == "R02" else {}
+    rep, _ = graph.check(DOC, 1, data="synthetic")
+    assert by_id(rep)["R02"]["decision"] is None
 
 def test_missing_text_needs_no_quote(judge):
     judge.answer = lambda rid, n: {"quote": "", "decision": "violation"} if rid == "R11" else {}
@@ -124,7 +135,7 @@ def test_failed_call_is_not_a_decision(judge):
     judge.answer = lambda rid, n: {"raise": llm.LLMError("503")} if rid == "R07" else {}
     rep, _ = graph.check(DOC, 1, data="synthetic")
     assert by_id(rep)["R07"]["decision"] is None and not rep["complete"]
-    assert rep["summary"]["compliant"] == 14          # the other branches are not lost
+    assert rep["summary"]["compliant"] == 19          # the other branches are not lost
 
 
 
@@ -134,6 +145,16 @@ def test_no_loan_record(judge):
     assert rep["document"]["digital"]                  # it has a cooling-off period
     assert r["R03"]["decision"] == "not_enough_information"
     assert "R03" not in [s[0] for s in judge.seen]     #nothing to ask the model
+
+def test_missing_value_is_decided_without_a_model(judge, monkeypatch):
+    ext = {"fields": dict.fromkeys(nodes.ex.FIELDS), "fees": [], "schedule": [], "errors": [], "dropped": []}
+    monkeypatch.setattr(nodes.ex, "extract", lambda path, data, use_cache: ext)
+    judge.answer = lambda rid, n: {"quote": "", "decision": "violation"}
+    rep, _ = graph.check(DOC.with_name("kfs_no_cooling.html"), 1, data="synthetic")
+    r, asked = by_id(rep), [s[0] for s in judge.seen]
+    assert r["R12"]["decision"] == "not_enough_information" and "R12" not in asked
+    assert r["R11"]["decision"] == "violation" and "R11" in asked       # one mistake, one violation
+
 
 def test_private_document_never_reaches_the_free_api(judge):
     with pytest.raises(llm.GuardError):
@@ -155,3 +176,16 @@ def test_lines_about():
     got = nodes.lines_about(rule, doc, {"fields": {"apr": None}})
     assert got[0] == "| APR | 17% |" and len(got) == 2
     assert "the APR is fixed" in got[1] and len(got[1]) < 720
+
+
+def test_telling_words_win_when_there_are_too_many_lines():
+    lines = [f"Event of default number {i}: " + "x" * 200 for i in range(40)]
+    lines[30] = "The lender takes additional interest of 2% on the amount in default"
+    lines[35] = "default " + "y " * 500 + "penal charges of Rs 500 " + "z " * 500
+    rule = next(r for r in R.load_rules() if r.id == "R10")
+    got = nodes.lines_about(rule, {"blocks": [{"kind": "text", "text": "\n".join(lines)}]}, {"fields": {}})
+    assert lines[30] in got and "left out" in got[-1]
+    assert any("penal charges of Rs 500" in x and len(x) < 720 for x in got)      #cut around "penal"
+    assert sum(len(x) for x in got[:-1]) <= nodes.cfg["max_line_chars"]
+    short = [x for x in got[:-1] if x in lines]
+    assert short == [x for x in lines if x in short]       # still in the order of the document
