@@ -156,3 +156,21 @@ def test_values_of_the_sample_loan_are_dropped():
 def test_fee_amount_after_a_dot():
     fees = [{"name": "Login Fee", "quote": "One time Rs.2000 plus GST", "amount": "Rs.2000"}]
     assert fee_found(fees, "login", "2000") and not fee_found(fees, "login", "200")
+
+def test_fee_table_is_read_by_code():
+    rows = ["| Fee | Payable to the RE (A) | Payable to a third party through the RE (B) |",
+            "| Processing fee | Rs 740.00 |  |", "| (ii) | Stamp duty |  | Rs 100.00 |",  # 4 cells
+            "| GST |  | 133.20 |", "| Insurance | NA | NA |"]
+    table = ex.read_fee_table([block("table", ""), block("table", "\n".join(rows))])
+    got = [(f["name"], f["amount"], f["payee"]) for f in table]
+    assert got == [("Processing fee", "Rs 740.00", "lender"), ("GST", "133.20", "third_party")]
+    # the model found one of them with the wrong payee and one the table does not have
+    model = [{"name": "GST", "amount": "133.20", "payee": "lender"}, {"name": "Login fee", "amount": "50"}]
+    assert ex.add_table_fees(model, table) == table + model[1:]
+
+
+def test_short_fee_quote_with_words_that_are_not_there():
+    source = ex.norm("| Stamp duty |  | Rs 100.00 |")
+    quote = "Stamp duty Rs 100.00 Payable to a third party"
+    assert ex.exact_part(quote, "Rs 100.00", source, "stamp duty") == "Stamp duty Rs 100.00"
+    assert ex.exact_part(quote, "Rs 100.00", source) == quote      # without the name it is too short

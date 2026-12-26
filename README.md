@@ -75,7 +75,7 @@ python -m src.agent.rules            # list the rules
 python -m src.agent.rules --report   # rebuild reports/rule_sources.md
 ```
 
-`configs/rules.yaml` holds the rules as data (15 now). Each rule has an id, the source paragraph and version it comes from (for example `RBC-29-3` in `RBC_2026-07-01`), a short exact quote from that paragraph (the anchor), where it applies (document type, digital loans only, sanctioned from which date), the check type (`text`, `number` or `cross_check` against the loan database), the tools it needs, a tolerance with its reason and a severity
+`configs/rules.yaml` holds the rules as data (15 now). Each rule has an id, the source paragraph and version it comes from (for example `RBC-29-3` in `RBC_2026-07-01`), a short exact quote from that paragraph (the anchor), where it applies (document type, digital loans only, sanctioned from which date), the check type (`text`, `number` or `cross_check` against the loan database), the tools it needs, the words that find its lines in a document, a tolerance with its reason and a severity
 
 `src/agent/rules.py` loads the file with pydantic, so a wrong key or value fails at load time. `tests/test_rules.py` checks that every source paragraph exists in the current version and that every anchor quote is really in it. `reports/rule_sources.md` shows each rule next to its paragraph text
 
@@ -175,7 +175,7 @@ How `src/agent/extract.py` works:
 4. Every answer comes with a quote. a field is kept only if the quote is really in the document, the value is inside the quote and it looks like that kind of field. The rest goes to `dropped` with the reason
 5. The first good value wins, different values from other parts are kept under `also`
 
-The repayment table is read by code, not by the model. RBI's sample loan of Rs 20,000, which many forms print as an exemple, is skipped there and its numbers are not accepted as loan amount, rate, APR, tenure or instalment
+The repayment table is read by code, not by the model. So is a fee table that has one column for the lender and one for third parties: on filled test documents the model left out rows of it. RBI's sample loan of Rs 20,000, which many forms print as an exemple, is skipped there and its numbers are not accepted as loan amount, rate, APR, tenure or instalment
 
 Result with `qwen3.5:4b-q4_K_M` on 8 GB: all 30 documents (88 parts) gave valid JSON, no prompt was too long. Compared with the answer key for 10 documents (`reports/extract_check.json`):
 
@@ -217,6 +217,31 @@ Result (25 Dec 2026, `reports/results.md` has the intervals and `reports/sql_eva
 - Both models fail on the same kind of question, "how many loans have exactly one charge". They return one row per loan instead of counting the loans. Such an answer has no error, so nobody is warned
 - one of the local model's wrong answers has both right numbers, but in one row where the reference has two. It still counts as wrong
 - The free API was busy that day. 5 questions got no answer in the first run and were asked again. A missing answer never counts as wrong: the script gives no score untill all are there
+
+## Checking a document
+
+```bash
+make check                                  # the clean test document against its loan
+make check DOC=tests/fixtures/kfs_wrong_apr.html LOAN=259
+python -m src.agent.check --doc some.pdf --loan-id 12 --judge judge_small   # private document, local model only
+```
+
+`src/agent/graph.py` is a LangGraph graph:
+
+1. parse and extract the document, load everything about the loan with fixed queries. Each of these runs once
+2. pick the rules that fit the document type, digital or branch loan and sanction date
+3. one branch per rule, at most 8 at the same time. The paragraph is fetched by its id from the catalog, there is no search
+4. put all findings into one report
+
+What a branch does (`src/agent/nodes.py`): it takes the lines of the document that belong to the topic (`look_for` in the catalog), the RBI paragraph and the values that `src/agent/compare.py` has worked out, for example "difference 0.84 percentage points, allowed difference 0.05". The model does no maths. It answers with a quote, a reason and one of three decisions: `violation`, `compliant` or `not_enough_information`
+
+- The quote must be in the document and the paragraph id must be the right one. A wrong answer gets one second try. After that the rule has no decision and the report says why this happend
+- a failed model call is an error in the report and never a decision. Then `complete` is false. Run the same command again, the answers we already have come from the cache
+- `--data` is `private` unless you say otherwise, so a real document can not go to the free API by accident
+
+The report is JSON (`data/processed/checks/`): for every rule the decision, reason, quote, compared values and the RBI paragraph with its version and link. For the whole report it also has the corpus date, catalog version, models and a hash of settings, rules and prompts
+
+`tests/fixtures/` has three small key facts statements made from loans of the seeded database: one clean, one with a wrong APR and one without the cooling-off period
 
 ## Pinned versions (8 Dec 2026)
 

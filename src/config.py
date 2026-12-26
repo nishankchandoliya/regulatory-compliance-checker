@@ -7,6 +7,8 @@ from dotenv import load_dotenv
 ROOT = Path(__file__).resolve().parent.parent
 SETTINGS_PATH = ROOT / "configs" / "settings.yaml"
 load_dotenv(ROOT / ".env")   # variables already set in the shell win over the file
+# same folder the Makefile uses. without it a plain python command downloads the models again into ~/.cache
+os.environ.setdefault("HF_HOME", str(ROOT / "data" / "cache" / "huggingface"))
 
 
 def load_settings(path=SETTINGS_PATH):

@@ -12,13 +12,14 @@ from typing import Literal
 import yaml
 from pydantic import BaseModel, ConfigDict, field_validator, model_validator
 
+from src.agent.schemas import FIELDS
 from src.config import ROOT
 
 RULES_PATH = ROOT / "configs" / "rules.yaml"
 CHUNKS_PATH = ROOT / "data" / "processed" / "chunks.jsonl"
 
 DOC_TYPES = ("kfs", "sanction_letter", "loan_agreement")  # same list as documents.doc_type in schema.sql
-TOOLS = ("loan_facts", "apr")   # grows when date and sql tools exist
+TOOLS = ("loan_facts", "apr", "dates", "fees", "schedule")
 
 
 class Strict(BaseModel):
@@ -61,6 +62,8 @@ class Rule(Strict):
     check_type: Literal["text", "number", "cross_check"]
     description: str
     tools: list[Literal[TOOLS]]
+    doc_fields: list[Literal[tuple(FIELDS)]]
+    look_for: list[str]
     tolerance: Tolerance | None
     severity: Literal["high", "medium", "low"]
     verified: date | None = None   # date both of us read the paragraph and agreed with the rule
@@ -97,9 +100,12 @@ class Catalog(Strict):
         return self
 
 
-def load_rules(path=RULES_PATH):
+def load_catalog(path=RULES_PATH):
     with open(path) as f:
-        return Catalog.model_validate(yaml.safe_load(f)).rules
+        return Catalog.model_validate(yaml.safe_load(f))
+
+def load_rules(path=RULES_PATH):
+    return load_catalog(path).rules
 
 
 

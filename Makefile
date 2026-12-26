@@ -60,4 +60,12 @@ extract-real: real-docs
 eval-sql:
 	$(PY) -m eval.eval_sql
 
-.PHONY: setup lint test db-up db-down ingest ingest-fixed embed seed-db eval-retrieval eval-sql real-docs extract-real
+# checks one document: make check DOC=tests/fixtures/kfs_clean.html LOAN=236
+# DATA=synthetic lets the free api see it, without it only the local model would be allowed
+DOC ?= tests/fixtures/kfs_clean.html
+LOAN ?= 236
+DATA ?= synthetic
+check:
+	$(PY) -m src.agent.check --doc $(DOC) --loan-id $(LOAN) --data $(DATA)
+
+.PHONY: check setup lint test db-up db-down ingest ingest-fixed embed seed-db eval-retrieval eval-sql real-docs extract-real

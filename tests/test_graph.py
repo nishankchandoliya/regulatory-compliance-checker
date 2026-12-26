@@ -1,0 +1,157 @@
+"""The graph with a fake judge and a fake extractor, so no model and no database is needed"""
+import json
+import threading
+import time
+from datetime import date
+from decimal import Decimal as D
+from pathlib import Path
+
+import pytest
+
+from src.agent import graph, llm, nodes, report
+from src.agent import rules as R
+
+DOC = Path(__file__).parent / "fixtures" / "kfs_clean.html"
+QUOTE = "| 6(i) | Cooling-off / look-up period"
+
+def loan(digital=True):
+    rows = [dict(instalment_no=i, due_date=date(2026, 9 + i, 15), amount=D("3304.42")) for i in range(1, 4)]
+    return dict(principal=D(9000), annual_rate=D(34), tenure_months=3, processing_fee=D(100), charges=[],
+                schedule=rows, sanction_date=date(2026, 9, 15), disbursal_date=date(2026, 9, 15),
+                lender=dict(name="Kesarwala Credit Limited", grievance_officer="Isha Kadakia",
+                            grievance_phone="1800-538-7543", grievance_email="grievance@kesarwala.example"),
+                product=dict(is_digital=digital, cooling_off_days=5 if digital else None, lsp_name=None))
+
+
+class Judge:
+    def __init__(self):
+        self.seen, self.running, self.most, self.lock = [], 0, 0, threading.Lock()
+        self.answer = lambda rule_id, n: {}      # what to change in the normal answer
+
+    def call(self, role, prompt, data, system=None, schema=None, **kw):
+        rid = prompt[5:8]
+        with self.lock:
+            self.running += 1
+            self.most = max(self.most, self.running)
+            n = sum(1 for s in self.seen if s[0] == rid)
+            self.seen.append((rid, system, prompt))
+        time.sleep(0.05)
+        with self.lock:
+            self.running -= 1
+        para = prompt.split("RBI paragraph ")[1].split(":")[0]
+        a = {"quote": QUOTE, "reason": "fine", "decision": "compliant", "para_id": para}
+        a.update(self.answer(rid, n))
+        if "raise" in a:
+            raise a["raise"]
+        return {"parsed": schema(**a), "tokens_in": 10, "tokens_out": 5, "wait_s": 0.0, "model_s": 0.05}
+
+@pytest.fixture
+def judge(monkeypatch):
+    j = Judge()
+    fields = dict.fromkeys(nodes.ex.FIELDS)
+    fields["cooling_off"] = {"value": "5 days", "quote": "5 days", "part": 1, "also": []}
+    ext = {"fields": fields, "fees": [], "schedule": [], "errors": [], "dropped": []}
+    fake = {"text": "the paragraph", "direction": "d", "source_url": "u"}
+    paras = {(r.source.para_id, r.source.version_tag): fake for r in R.load_rules()}
+    monkeypatch.setattr(nodes.llm, "call", j.call)
+    monkeypatch.setattr(nodes.ex, "extract", lambda path, data, use_cache: ext)
+    monkeypatch.setattr(nodes, "load_loan", lambda conn, i: loan())
+    monkeypatch.setattr(nodes.psycopg, "connect", lambda *a, **k: open("/dev/null"))   # any context manager
+    monkeypatch.setattr(nodes, "_paragraphs", paras)
+    monkeypatch.setattr(report, "load_paragraphs", lambda: paras)
+    return j
+
+def by_id(rep):
+    return {r["rule_id"]: r for r in rep["results"]}
+
+
+def test_every_rule_gets_one_branch(judge):
+    rep, spans = graph.check(DOC, 1, data="synthetic")
+    json.dumps(rep)     #plain types only
+    assert len(judge.seen) == 15 and rep["complete"]
+    assert rep["summary"]["compliant"] == 15
+    r = by_id(rep)["R11"]
+    assert r["citation"]["para_id"] == "CF-11-1" and r["citation"]["version"] == "CF_2026-07-15"
+    assert rep["versions"]["rule_catalog"] == R.load_catalog().catalog_version
+    assert rep["versions"]["corpus_snapshot"] == "2026-12-12"
+    once = [s["name"] for s in spans if ":" not in s["name"]]
+    assert sorted(once) == ["aggregate", "extract", "load_loan_facts", "parse", "select_rules"]
+
+def test_rules_overlap_but_never_more_than_the_limit(judge, monkeypatch):
+    graph.check(DOC, 1, data="synthetic")
+    assert 1 < judge.most <= 8
+    monkeypatch.setitem(graph.settings["agent"], "concurrency", 2)
+    judge.most = 0
+    graph.check(DOC, 1, data="synthetic")
+    assert judge.most == 2
+
+def test_first_part_of_the_prompt_is_shared(judge):
+    graph.check(DOC, 1, data="synthetic")
+    assert len({s[1] for s in judge.seen}) == 1
+
+
+def test_branch_loan_skips_the_digital_rules(judge, monkeypatch):
+    monkeypatch.setattr(nodes, "load_loan", lambda conn, i: loan(digital=False))
+    rep, _ = graph.check(DOC, 1, data="synthetic")
+    skipped = [k for k, r in by_id(rep).items() if r["decision"] == "not_applicable"]
+    assert skipped == ["R11", "R12", "R13", "R15"] and len(judge.seen) == 11
+
+
+def test_made_up_quote_gets_one_more_try(judge):
+    judge.answer = lambda rid, n: {"quote": "this is not in the document"} if rid == "R02" and n == 0 else {}
+    rep, _ = graph.check(DOC, 1, data="synthetic")
+    assert by_id(rep)["R02"]["decision"] == "compliant" and rep["complete"]
+    second = [s[2] for s in judge.seen if s[0] == "R02"][1]
+    assert "the quote is not in the document" in second
+
+@pytest.mark.parametrize("wrong", [{"quote": "not in the document"}, {"para_id": "RBC-99"}, {"quote": ""}])
+def test_no_decision_without_evidence(judge, wrong):
+    judge.answer = lambda rid, n: wrong if rid == "R02" else {}
+    rep, _ = graph.check(DOC, 1, data="synthetic")
+    r = by_id(rep)["R02"]
+    assert r["decision"] is None and "refused twice" in r["error"]
+    assert not rep["complete"] and rep["summary"]["errors"] == 1 and rep["summary"]["compliant"] == 14
+
+
+def test_missing_text_needs_no_quote(judge):
+    judge.answer = lambda rid, n: {"quote": "", "decision": "violation"} if rid == "R11" else {}
+    rep, _ = graph.check(DOC, 1, data="synthetic")
+    assert by_id(rep)["R11"]["decision"] == "violation"
+
+
+
+def test_failed_call_is_not_a_decision(judge):
+    judge.answer = lambda rid, n: {"raise": llm.LLMError("503")} if rid == "R07" else {}
+    rep, _ = graph.check(DOC, 1, data="synthetic")
+    assert by_id(rep)["R07"]["decision"] is None and not rep["complete"]
+    assert rep["summary"]["compliant"] == 14          # the other branches are not lost
+
+
+
+def test_no_loan_record(judge):
+    rep, _ = graph.check(DOC, None, data="synthetic")
+    r = by_id(rep)
+    assert rep["document"]["digital"]                  # it has a cooling-off period
+    assert r["R03"]["decision"] == "not_enough_information"
+    assert "R03" not in [s[0] for s in judge.seen]     #nothing to ask the model
+
+def test_private_document_never_reaches_the_free_api(judge):
+    with pytest.raises(llm.GuardError):
+        graph.check(DOC, 1)
+    assert judge.seen == []
+
+def test_kind_of_document():
+    def b(*texts):
+        return [{"kind": "text", "text": t} for t in texts]
+    assert nodes.guess_type(b("Key Facts Statement", "part of the loan agreement")) == "kfs"
+    assert nodes.guess_type(b("PERSONAL LOAN AGREEMENT", "Key Fact Statement: annex")) == "loan_agreement"
+    assert nodes.guess_type(b("Dear customer")) is None
+
+def test_lines_about():
+    doc = {"blocks": [{"kind": "text", "text": "Issued in April"},
+                      {"kind": "table", "text": "| APR | 17% |\n| Rate | 15% |"},
+                      {"kind": "text", "text": "x " * 600 + "the APR is fixed" + " y" * 600}]}
+    rule = next(r for r in R.load_rules() if r.id == "R03")
+    got = nodes.lines_about(rule, doc, {"fields": {"apr": None}})
+    assert got[0] == "| APR | 17% |" and len(got) == 2
+    assert "the APR is fixed" in got[1] and len(got[1]) < 720

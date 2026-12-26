@@ -32,7 +32,10 @@ OUT = ROOT / "data" / "processed" / "extracted"
 # parse
 
 def text_layer(path):
-    """plain text of the pdf, used to double check quotes (docling can lose a table cell)"""
+    """plain text of the document, used to double check quotes (docling can lose a table cell)"""
+    if path.suffix == ".html":
+        from bs4 import BeautifulSoup
+        return BeautifulSoup(path.read_text(), "lxml").get_text(" ")
     import pypdfium2
     pdf = pypdfium2.PdfDocument(str(path))
     return "\n".join(pdf[i].get_textpage().get_text_range() for i in range(len(pdf)))
@@ -142,17 +145,18 @@ SHAPE = {
 }
 
 
-def exact_part(quote, value, source):
+def exact_part(quote, value, source, name=""):
     """The model often skips words in the middle of a long cell, then the whole quote is not in the
     document. This returns the longest piece of it that is and that still holds the value. The piece needs
-    some words next to the value, a lone "24%" proves nothing"""
+    some words next to the value, a lone "24%" proves nothing. The name of the fee is enough"""
     if not value.strip() or norm(quote) in source:
         return quote
     words = quote.split()
     for n in range(len(words) - 1, 0, -1):
         for i in range(len(words) - n + 1):
             piece = norm(" ".join(words[i:i + n]))
-            if len(piece) >= len(norm(value)) + 10 and norm(value) in piece and piece in source:
+            enough = len(piece) >= len(norm(value)) + 10 or (name and norm(name) in piece)
+            if enough and norm(value) in piece and piece in source:
                 return " ".join(words[i:i + n]).strip("| ")
     return quote
 
@@ -218,16 +222,39 @@ def read_schedule(blocks):
     return []
 
 
+def read_fee_table(blocks):
+    """fees out of a table with one column for the lender and one for third parties, when its cells hold
+    plain amounts. the model forgets rows of such a table. forms with merged cells are left to the model"""
+    fees = []
+    for i, b in enumerate(blocks):
+        if b["kind"] != "table" or not b["text"] or is_sample(blocks, i):
+            continue
+        grid = [[c.strip() for c in line.strip("|").split("|")] for line in b["text"].splitlines()]
+        third = find_col(grid[0], r"payable to .*third")
+        own = find_col(grid[0], r"payable to (?!.*third)")
+        if None in (own, third):
+            continue
+        for r in grid[1:]:
+            names = [c for c in r[:min(own, third)] if re.search(r"[a-z]{3}", c, re.I)]
+            if len(r) != len(grid[0]) or not names:
+                continue
+            for col, payee in ((own, "lender"), (third, "third_party")):
+                if NUM.match(r[col]):
+                    fees.append({"name": names[-1], "quote": " | ".join(r).strip("| "), "amount": r[col],
+                                 "payee": payee})
+    return fees
+
+
 # ask for every part, check, merge
 
 
 
 MONEY = re.compile(r"₹|\brs\b|\binr\b|rupee|%|per ?cent", re.I)
 
-def ask(prompt, part, data, schema):
+def ask(prompt, part, data, schema, use_cache=True):
     #the text comes first in the prompt and the question after it
     return llm.call("extract", prompt.replace("{part}", part), data=data, schema=schema,
-                    max_tokens=cfg["max_tokens"])["parsed"]
+                    max_tokens=cfg["max_tokens"], use_cache=use_cache)["parsed"]
 
 
 def merge(answers, fee_lists, source, sample="", rest=""):
@@ -257,7 +284,7 @@ def merge(answers, fee_lists, source, sample="", rest=""):
 
     for part, a in fee_lists:
         for fee in a.fees:
-            fee.quote = exact_part(fee.quote, fee.amount, source)
+            fee.quote = exact_part(fee.quote, fee.amount, source, fee.name)
             bad = why_bad("fees", fee.quote, fee.amount, source)
             if not bad and not re.search(r"\d", fee.amount):
                 bad = "no amount"
@@ -269,7 +296,13 @@ def merge(answers, fee_lists, source, sample="", rest=""):
                 fees.append({**fee.model_dump(), "part": part})
     return fields, fees, dropped
 
-def extract(path, data="public"):
+def add_table_fees(fees, table):
+    # the table is right about names, amounts and columns, so its rows win over the model's
+    have = {(norm(f["name"]), norm(f["amount"])) for f in table}
+    return table + [f for f in fees if (norm(f["name"]), norm(f["amount"])) not in have]
+
+
+def extract(path, data="public", use_cache=True):
     """data says what is in the document (see llm.call). fields are never guessed: None means that
     the document does not show it, or that the check threw the answer away (then see dropped)"""
     doc = parse_doc(path)
@@ -282,7 +315,7 @@ def extract(path, data="public"):
             jobs.append((ASK_FEES, Fees, fee_lists))
         for prompt, schema, keep in jobs:
             try:
-                keep.append((i, ask(prompt, part, data, schema)))
+                keep.append((i, ask(prompt, part, data, schema, use_cache)))
             except llm.LLMError as e:
                 errors.append({"part": i, "asked": schema.__name__, "error": str(e)[:300]})
     source = norm(" ".join(b["text"] for b in doc["blocks"])) + "\n" + norm(doc["raw"])
@@ -290,6 +323,7 @@ def extract(path, data="public"):
     for i, b in enumerate(doc["blocks"]):
         both[is_sample(doc["blocks"], i)] += norm(b["text"]) + "\n"
     fields, fees, dropped = merge(answers, fee_lists, source, sample=both[1], rest=both[0])
+    fees = add_table_fees(fees, read_fee_table(doc["blocks"]))
     return {"sha256": doc["sha256"], "pages": doc["pages"], "parts": len(parts), "fields": fields,
             "fees": fees, "schedule": [r.model_dump() for r in read_schedule(doc["blocks"])],
             "dropped": dropped, "errors": errors, "seconds": round(time.perf_counter() - t0, 1)}

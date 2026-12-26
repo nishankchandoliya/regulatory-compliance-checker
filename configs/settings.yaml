@@ -89,7 +89,9 @@ retrieval:
   rewrite_with_rule: true   # when a rule is given, search with its description instead of a short query
 
 agent:
-  concurrency: 8
+  concurrency: 8            # rule checks at the same time. the rate limiter still decides how fast calls go out
+  max_line_chars: 2400      # document text in one judge prompt, about 600 tokens
+  judge_max_tokens: 500
 
 
 synth_db:

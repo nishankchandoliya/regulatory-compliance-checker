@@ -15,9 +15,12 @@
 #                    null = no date in the paragraph, date logic per version comes later (rule versions)
 #tolerance: only for number and cross_check rules, with the reason writen down
 # verified: the day the rule was read against its paragraph and agreed. empty = not checked yet
-# tools: loan_facts = fixed sql lookup of the loan, apr = src/tools/apr.py
+# tools: loan_facts = fixed sql lookup of the loan, the others do the maths before the model sees anything
+#   (apr, dates, fees, schedule: src/agent/compare.py)
+# doc_fields: extracted fields this rule needs (names from src/agent/schemas.py)
+#look_for: words that pick the lines of the document that go into the prompt of this rule
 
-catalog_version: 1
+catalog_version: 2
 corpus_snapshot: "2026-12-12"
 
 rules:
@@ -31,7 +34,9 @@ rules:
     description: >-
       The KFS states how long the offer stays valid. At least 3 working days when the loan
       tenor is 7 days or more, at least 1 working day when the tenor is under 7 days
-    tools: [loan_facts]
+    tools: [loan_facts, dates]
+    doc_fields: [kfs_validity, document_date, tenure]
+    look_for: [valid, working day]
     tolerance: null
     severity: medium
     verified: "2026-12-22"
@@ -46,6 +51,8 @@ rules:
       The KFS shows the APR as a percentage, together with the computation sheet
       (loan amount, fees, net disbursed amount, total interest, APR)
     tools: []
+    doc_fields: [apr]
+    look_for: [annual percentage rate, apr, net disbursed, total interest, computation]
     tolerance: null
     severity: high
     verified: "2026-12-22"
@@ -61,6 +68,8 @@ rules:
       upfront fees and charges and the stored repayment schedule (IRR on net disbursed
       amount x 12, the method of RBI's own illustration)
     tools: [loan_facts, apr]
+    doc_fields: [apr]
+    look_for: [annual percentage rate, apr]
     tolerance:
       kind: apr_pp
       value: 0.05
@@ -82,7 +91,9 @@ rules:
     description: >-
       The KFS includes the repayment (amortisation) schedule for the whole tenor:
       one row per instalment with due date and amount
-    tools: []
+    tools: [schedule]
+    doc_fields: [tenure]
+    look_for: [repayment schedule, amortisation, amortization, instalment no, due date]
     tolerance: null
     severity: high
     verified: "2026-12-22"
@@ -96,7 +107,9 @@ rules:
     description: >-
       The schedule in the KFS matches the stored schedule: same number of instalments and
       every instalment amount equal within the tolerance
-    tools: [loan_facts]
+    tools: [loan_facts, schedule]
+    doc_fields: [instalment]
+    look_for: [repayment schedule, amortisation, amortization, instalment]
     tolerance:
       kind: inr
       value: 1.0
@@ -113,7 +126,9 @@ rules:
     description: >-
       The processing fee and every other fee or charge listed in the KFS (part 1, row 8)
       matches the stored amount, and the KFS lists no charge the loan record does not have
-    tools: [loan_facts]
+    tools: [loan_facts, fees]
+    doc_fields: []
+    look_for: [fee, charge, insurance, stamp duty, gst]
     tolerance:
       kind: inr
       value: 1.0
@@ -130,7 +145,9 @@ rules:
     description: >-
       Charges collected for third parties (insurance, legal, stamp duty and similar) are shown
       separately from the NBFC's own fees (KFS part 1, row 8B)
-    tools: [loan_facts]
+    tools: [loan_facts, fees]
+    doc_fields: []
+    look_for: [third party, third-party, insurance, stamp duty, legal, gst, payable to]
     tolerance: null
     severity: medium
     verified: "2026-12-22"
@@ -144,7 +161,9 @@ rules:
     description: >-
       Every charge stored for the loan appears in the KFS. A stored charge missing from
       the KFS is a violation (the borrower is charged something the KFS never mentioned)
-    tools: [loan_facts]
+    tools: [loan_facts, fees]
+    doc_fields: []
+    look_for: [fee, charge, insurance, stamp duty, gst]
     tolerance: null
     severity: high
     verified: "2026-12-22"
@@ -159,6 +178,8 @@ rules:
       The document states the amount (or rate) of penal charges and what they are charged for.
       Only pointing to a schedule on the website is not enough
     tools: []
+    doc_fields: [penal_charges]
+    look_for: [penal, penalty, late payment, delayed payment, overdue, default]
     tolerance: null
     severity: high
     verified: "2026-12-22"
@@ -174,6 +195,8 @@ rules:
       the loan rate (for example "2% p.a. additional interest on overdue amount" is a violation),
       and no interest is charged on penal charges
     tools: []
+    doc_fields: [penal_charges]
+    look_for: [penal, penalty, late payment, delayed payment, overdue, default, additional interest]
     tolerance: null
     severity: high
     verified: "2026-12-22"
@@ -189,6 +212,8 @@ rules:
       can exit by paying principal and proportionate APR without penalty, and the period is at
       least 1 day
     tools: []
+    doc_fields: [cooling_off]
+    look_for: [cooling, look-up, look up, exit the loan]
     tolerance: null
     severity: high
     verified: "2026-12-22"
@@ -203,6 +228,8 @@ rules:
       The cooling-off period in the KFS is the one set for the product in the lender's
       policy (products.cooling_off_days)
     tools: [loan_facts]
+    doc_fields: [cooling_off]
+    look_for: [cooling, look-up, look up, exit the loan]
     tolerance:
       kind: days
       value: 0
@@ -220,6 +247,8 @@ rules:
       For a digital loan the KFS gives the nodal grievance redressal officer's contact details
       (at least a phone number and an email id)
     tools: []
+    doc_fields: [grievance_name, grievance_phone, grievance_email]
+    look_for: [grievance, nodal, redressal, complaint]
     tolerance: null
     severity: high
     verified: "2026-12-22"
@@ -234,6 +263,8 @@ rules:
       The grievance officer's phone number and email id in the KFS (part 2, row 3) are the
       lender's stored ones
     tools: [loan_facts]
+    doc_fields: [grievance_phone, grievance_email]
+    look_for: [grievance, nodal, redressal, complaint]
     tolerance:
       kind: exact
       value: 0
@@ -251,6 +282,8 @@ rules:
       A digital loan's KFS is issued in the name of the NBFC that lends (the stored lender),
       not only under the app or LSP brand
     tools: [loan_facts]
+    doc_fields: [lender_name, lsp_name]
+    look_for: [name of the nbfc, name of the re, regulated entity, lender, lending service provider, lsp, limited]
     tolerance: null
     severity: high
     verified: "2026-12-22"
