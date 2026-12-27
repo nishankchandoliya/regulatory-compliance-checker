@@ -13,7 +13,7 @@ lint:
 	.venv/bin/ruff check .
 
 test:
-	$(PY) -m pytest -q
+	$(PY) -m pytest -q tests
 
 #starts postgres + pgvector and waits until it is healthy
 db-up:
@@ -68,4 +68,19 @@ DATA ?= synthetic
 check:
 	$(PY) -m src.agent.check --doc $(DOC) --loan-id $(LOAN) --data $(DATA)
 
-.PHONY: check setup lint test db-up db-down ingest ingest-fixed embed seed-db eval-retrieval eval-sql real-docs extract-real
+# the chromium that prints the synthetic documents, about 210 MB, goes into data/cache/playwright
+synth-setup:
+	PLAYWRIGHT_BROWSERS_PATH=$(CURDIR)/data/cache/playwright $(PY) -m playwright install --only-shell chromium
+
+#300 synthetic loan documents with labels and their rows in the documents table (needs seed-db)
+# same seed = same files, their hashes are compared with reports/frozen.md
+synth:
+	$(PY) -m synth.make_dataset
+
+# reads all of them, first docling alone and then the local model. 4 to 6 hours on 8 GB, ollama must be running
+extract-synth:
+	-ollama stop qwen3.5:4b-q4_K_M
+	$(PY) -m src.agent.extract --count data/synth/pdf/*.pdf
+	$(PY) -m src.agent.extract --data synthetic data/synth/pdf/*.pdf
+
+.PHONY: synth-setup synth extract-synth check setup lint test db-up db-down ingest ingest-fixed embed seed-db eval-retrieval eval-sql real-docs extract-real

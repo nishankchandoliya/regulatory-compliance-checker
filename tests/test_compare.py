@@ -81,7 +81,7 @@ def test_apr_right_and_wrong(ext, facts):
 
 def test_fees_are_paired_by_name(ext, facts):
     text = lines("fees_match_db", ext, facts)
-    assert text.count("difference 0") == 3 and "NOT" not in text
+    assert text.count("difference 0") == 3 and "NOT" not in text and "not in the loan record: none" in text
 
 def test_hidden_extra_and_changed_fee(ext, facts):
     ext["fees"].pop()                               # stamp duty is not in the document
@@ -89,20 +89,33 @@ def test_hidden_extra_and_changed_fee(ext, facts):
     ext["fees"].append(dict(name="Platform fee", amount="Rs 199", payee="lender"))
     ext["fees"].append(dict(name="Foreclosure charges", amount="4%", payee="not_stated"))
     text = lines("no_charge_outside_kfs", ext, facts)
-    assert "Stamp duty: loan record Rs 116.80 (paid to a third party), NOT in the list" in text
-    assert "difference 60" in text
-    assert "Platform fee" in text and "NOT in the loan record" in text
+    assert "Stamp duty: loan record Rs 116.80, NOT in the list" in text and "does not list: 1" in text
+    assert "Platform fee" not in text              # each rule sees only its own part
+    text = lines("fees_match_db", ext, facts)
+    assert "difference 60" in text and "Stamp duty" not in text
+    assert "Platform fee" in text and "NOT in the loan record" in text and text.endswith("record: 2")
     assert "Foreclosure" not in text               #only paid if it happens, nothing to compare
+
+def test_who_is_paid(ext, facts):
+    ext["fees"][1]["payee"] = "lender"
+    text = lines("third_party_charges_separate", ext, facts)
+    assert "GST on processing fee: in the document paid to the NBFC, in the loan record paid to a" in text
+    assert "Rs" not in text and text.endswith("paid to a third party: 1")
+
 
 def test_schedule(ext, facts):
     assert "none found" in lines("kfs_schedule_shown", ext, facts)
     rows = [dict(instalment_no=i, due_date="05-01-2026", amount="970") for i in range(1, 25)]
     ext["schedule"] = rows
-    assert "by more than Rs 1: 0" in lines("schedule_matches_db", ext, facts)      # 969.73 printed as 970
+    text = lines("schedule_matches_db", ext, facts)
+    assert "(more than Rs 1 off): none" in text and "due date" not in text      # 969.73 printed as 970
+    assert "each with a due date" in lines("kfs_schedule_shown", ext, facts)
     ext["schedule"] = copy.deepcopy(rows)
     ext["schedule"][4]["amount"] = "1,070"
     text = lines("schedule_matches_db", ext, facts)
-    assert "by more than Rs 1: 1" in text and "instalment 5: document 1,070" in text
+    assert "(more than Rs 1 off): 1" in text and "instalment 5: document 1,070" in text
+    del ext["schedule"][-3:]
+    assert "3 of them are missing in the table" in lines("schedule_matches_db", ext, facts)
 
 def test_validity_counts_working_days(ext, facts):
     # friday to tuesday, the saturday between is a 3rd one and the banks are open: 3 working days

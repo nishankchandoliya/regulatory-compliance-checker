@@ -1,0 +1,68 @@
+{# loan agreement with numbered clauses, the key facts statement is annex A at the end #}
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Loan agreement</title>
+<style>
+  @page { size: A4; margin: 20mm 18mm }
+  body { font: 10.5pt "Times New Roman", serif; line-height: 1.35; text-align: justify }
+  h1 { font-size: 15pt; text-align: center }  h2 { font-size: 11.5pt; margin: 14px 0 4px }
+  table { border-collapse: collapse; width: 100% }  td, th { border: 1px solid #333; padding: 4px 6px; text-align: left }
+  tr { break-inside: avoid }  .annex { break-before: page }
+</style></head><body>
+<h1>LOAN AGREEMENT</h1>
+<p data-f="lender">This agreement No. {{ number }} is made on {{ issued | day }} between {{ head }} (the "Lender") and {{ f.borrower.name }} of {{ f.borrower.city }} (the "Borrower")</p>
+<h2>1. Definitions</h2>
+<p>"Loan" is the amount in clause 2. "Due Date" is the day on which an instalment has to be paid. "Outstanding Dues" are the principal, the interest and all charges that are not paid yet. "Event of Default" has the meaning given in clause 9</p>
+<h2>2. The Loan</h2>
+<p data-f="amount">2.1 The Lender grants the Borrower a {{ f.product.name | lower }} of {{ f.principal | inr }} for personal use</p>
+<p data-f="tenure">2.2 The term of the Loan is {{ f.tenure_months }} months</p>
+<p>2.3 The Loan is paid into the bank account of the Borrower after the fees and charges agreed at sanction are deducted</p>
+<h2>3. Interest</h2>
+<p data-f="rate">3.1 The Loan carries interest at {{ say.rate }}, calculated on the reducing balance</p>
+<p>3.2 Interest is counted from the day of disbursal, on a year of 365 days</p>
+<h2>4. Repayment</h2>
+<p>4.1 The Borrower repays the Loan in {{ f.schedule | length }} monthly instalments of {{ emi | inr }}, the first one on {{ f.schedule[0].due_date | day }}</p>
+<p>4.2 Payments are used first for charges, then for interest and then for principal</p>
+<h2>5. Late payment</h2>
+{% if say.penal %}<p data-f="penal">5.1 When an instalment is not paid on its Due Date the Borrower pays {{ say.penal }}</p>{% endif %}
+<p>5.2 A payment that is returned by the bank costs {{ bounce | inr }} each time</p>
+<h2>6. Early repayment</h2>
+{% if say.prepay %}<p data-f="prepay">6.1 {{ say.prepay }}</p>
+{% else %}<p>6.1 The Borrower informs the Lender in writing before any payment outside the agreed dates</p>{% endif %}
+<h2>7. Changes</h2>
+{% if say.changes %}<p data-f="changes">7.1 {{ say.changes }}</p>{% endif %}
+<p>7.2 The Borrower tells the Lender about a new address, employer or phone number within 15 days</p>
+<h2>8. Promises of the Borrower</h2>
+<p>8.1 The information in the application is true and complete. The Borrower will not use the Loan for speculation, for buying land or for any purpose that is not legal</p>
+<p>8.2 The Borrower keeps enough balance in the account from which the instalments are collected</p>
+<h2>9. Events of Default</h2>
+<p>9.1 It is an Event of Default when an instalment stays unpaid for more than 30 days, when information given by the Borrower is wrong in a material way or when the Borrower becomes insolvent</p>
+<p>9.2 After an Event of Default the Lender may ask for all Outstanding Dues at once, after a notice of 21 days</p>
+<h2>10. Credit information</h2>
+<p>The Lender reports the Loan and its repayment to credit information companies. An account that is overdue for more than 90 days is classified as a non performing asset</p>
+<h2>11. Recovery</h2>
+<p>The Lender may appoint recovery agents. The Borrower is told the name of the agent before the first contact. Agents call only between 8 in the morning and 7 in the evening</p>
+<h2>12. Transfer</h2>
+<p>The Lender may transfer its rights from this agreement to another regulated entity. The Borrower may not transfer the Loan</p>
+<h2>13. Complaints</h2>
+<p data-f="contact">Complaints go to the nodal grievance redressal officer {{ f.lender.grievance_officer }}, phone {{ f.lender.grievance_phone }}, email {{ f.lender.grievance_email }}</p>
+<h2>14. Law</h2>
+<p>Indian law applies. The courts at the registered office of the Lender have jurisdiction</p>
+{% if say.annex %}<p data-f="annex">{{ say.annex }}</p>{% endif %}
+<p>Signed for the Lender: ________________ &nbsp;&nbsp;&nbsp; Signed by the Borrower: ________________</p>
+
+{% if d.annex == 'ok' %}
+<h2 class="annex" data-f="annex">Annex A: Key Facts Statement (part of this agreement)</h2>
+<table>
+<tr><th>Row</th><th>Parameter</th><th>Details</th></tr>
+<tr><td>1</td><td>Loan proposal No. and type of loan</td><td>{{ number }}, {{ f.product.name }}</td></tr>
+<tr><td>2</td><td>Sanctioned loan amount</td><td>{{ f.principal | inr }}</td></tr>
+<tr><td>4</td><td>Loan term</td><td>{{ f.tenure_months }} months</td></tr>
+<tr><td>5</td><td>Instalments</td><td>{{ f.schedule | length }} of {{ emi | inr }}</td></tr>
+<tr><td>6</td><td>Interest rate and type</td><td>{{ say.rate }}</td></tr>
+{% for c in fees %}<tr><td>8</td><td>{{ c.charge_name }}, payable to {{ 'the NBFC' if c.payee == 'nbfc' else 'a third party' }}</td><td>{{ c.amount | inr }}</td></tr>
+{% endfor %}
+<tr><td>9</td><td>Annual Percentage Rate (APR)</td><td>{{ f.apr }}%</td></tr>
+<tr><td>10</td><td>Contingent charges</td><td>As in clauses 5 and 6 of this agreement</td></tr>
+</table>
+{% endif %}
+</body></html>

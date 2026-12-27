@@ -1,0 +1,132 @@
+# every template says things in its own words, so the test documents use sentences the dev documents never had
+#
+# first level: template, second: what the sentence is about, third: which version of it a document gets
+# inject_violations.py picks the version, a missing version (none) means the document has no such line
+# {n}, {date}, {rate}, ... are filled by render.py
+
+kfs_a:
+  validity:
+    ok: "The terms of this statement are valid for {n} working days from the date of issue, until {date}"
+  rate:
+    fixed: "{rate}% per annum, fixed"
+    floating: "{rate}% per annum, floating"
+  penal:
+    fixed: "Rs {fine} for every instalment that is paid after its due date"
+    percent: "{pct}% per month on the overdue instalment, charged for the days of delay"
+    interest: "Additional interest of {pct}% p.a. over and above the interest rate on the overdue amount, for the days of delay"
+    website: "Applicable, please refer to the schedule of charges on our website"
+  prepay:
+    nil: "Nil"
+    charge: "{close}% of the principal outstanding on the date of foreclosure"
+  cooling:
+    ok: "{cool} days from disbursal"
+    vague: "As per the policy of the company"
+  ack:
+    ok: "I have read this statement and understood its contents"
+    sign_only: "Signature of the borrower"
+  schedule:
+    later: "The repayment schedule will be sent to the borrower after disbursal"
+
+kfs_b:
+  validity:
+    ok: "This offer remains valid for {n} working days and lapses after {date}"
+  rate:
+    fixed: "{rate}% p.a. (fixed rate)"
+    floating: "{rate}% p.a. (floating rate, linked to the lender's reference rate)"
+  penal:
+    fixed: "Flat charge of ₹ {fine} per missed due date, levied when an EPI is not received in time"
+    percent: "{pct}% a month of the unpaid EPI, for as long as it stays overdue"
+    interest: "In case of delay the rate of interest goes up by {pct}% p.a. on the amount in default until it is paid"
+    website: "Penal charges apply. The current amounts can be seen at any branch"
+  prepay:
+    nil: "No charge"
+    charge: "{close}% on the outstanding principal, plus taxes"
+  cooling:
+    ok: "{cool} days. In this time the loan can be closed by paying back the principal and the proportionate APR, without a penalty"
+    vague: "Available as decided by the lender from time to time"
+  ack:
+    ok: "The contents of this Key Facts Statement were explained to me and I have understood them"
+    sign_only: "Borrower's signature and date"
+  schedule:
+    later: "A detailed amortisation schedule can be requested from customer care once the loan is active"
+
+
+kfs_c:
+  validity:
+    ok: "Offer open for {n} working days (last day: {date})"
+  rate:
+    fixed: "{rate}% yearly, does not change during the loan"
+    floating: "{rate}% yearly, floating"
+  penal:
+    fixed: "INR {fine} each time an EMI is late"
+    percent: "{pct}% per month on the EMI that is late, only for the days it is late"
+    interest: "Penal interest at {pct}% p.a., added to your loan rate while an EMI is late"
+    website: "Late payment charges as shown in the app"
+  prepay:
+    nil: "Free, you can prepay any time"
+    charge: "{close}% of the remaining principal if you prepay in full"
+  cooling:
+    ok: "You can exit the loan within {cool} days. You only return the principal and the proportionate APR, there is no penalty"
+    vague: "You can exit the loan early in the cooling-off period, see the app for details"
+  ack:
+    ok: "By tapping Accept I confirm that I went through these key facts and understood them"
+    sign_only: "Accepted electronically"
+  schedule:
+    later: "Your EMI dates will be visible in the app after the money is paid out"
+
+sl_a:
+  rate:
+    fixed: "{rate}% per annum (fixed)"
+    floating: "{rate}% per annum (floating)"
+    monthly_fixed: "{month}% per month (fixed)"
+    monthly_floating: "{month}% per month (floating)"
+  prepay:
+    nil: "Nil"
+    charge: "{close}% of the principal that is prepaid"
+
+sl_b:
+  rate:
+    fixed: "interest will be charged at a fixed rate of {rate}% p.a. on the reducing balance"
+    floating: "interest will be charged at a floating rate, at present {rate}% p.a., on the reducing balance"
+    monthly_fixed: "interest will be charged at a fixed rate of {month}% for every month on the reducing balance"
+    monthly_floating: "interest will be charged at a floating rate, at present {month}% for every month, on the reducing balance"
+  prepay:
+    nil: "You may close the loan before the end of its term. No pre-payment charge is levied for this"
+    charge: "If you close the loan before the end of its term, a pre-payment charge of {close}% on the outstanding principal is payable"
+
+
+la_a:
+  rate:
+    fixed: "{rate}% per annum, fixed for the whole term"
+    floating: "{rate}% per annum, floating"
+  penal:
+    fixed: "a penal charge of Rs {fine} for each instalment that is not paid on its due date"
+    percent: "a penal charge of {pct}% per month on the overdue instalment, for the days of delay"
+    interest: "additional interest of {pct}% per annum over and above the interest rate, on every overdue amount for the days of delay"
+    website: "penal charges at the rates that the Lender publishes on its website from time to time"
+  prepay:
+    nil: "The Borrower may prepay the Loan in full or in part at any time. No foreclosure or pre-payment charge is payable"
+    charge: "The Borrower may prepay the Loan in full at any time against payment of a foreclosure charge of {close}% of the outstanding principal"
+  changes:
+    ok: "Any change of the interest rate or of the charges applies only prospectively, after notice to the Borrower"
+    retro: "The Lender may revise the interest rate and the charges, the revised rate applies with retrospective effect from the date of disbursal"
+  annex:
+    mention: "The Key Facts Statement was handed over to the Borrower as a separate paper and is not repeated here"
+
+la_b:
+  rate:
+    fixed: "{rate}% p.a. on a fixed basis"
+    floating: "{rate}% p.a. on a floating basis"
+  penal:
+    fixed: "Late payment of an EMI attracts a penal charge of ₹ {fine} per EMI"
+    percent: "Late payment of an EMI attracts a penal charge of {pct}% per month, worked out on the overdue EMI and the days of delay"
+    interest: "On late payment of an EMI the Company charges penal interest of {pct}% p.a. on top of the agreed rate, on the overdue sum and for the period of delay"
+    website: "Late payment of an EMI attracts penal charges as decided by the Company from time to time"
+  prepay:
+    nil: "Early closure of the loan is allowed. The foreclosure charge is nil"
+    charge: "Early closure of the loan is allowed. The foreclosure charge is {close}% of the principal then outstanding"
+  changes:
+    ok: "The Company may change the rate of interest and other charges. A change takes effect from a future date only and is told to the Borrower in advance"
+    retro: "The Company may change the rate of interest and other charges. A change may also cover months that are already over and the difference is then added to the next EMI"
+  annex:
+    mention: "The Borrower confirms that the KFS was received by email before signing"

@@ -259,12 +259,36 @@ python -m src.agent.check --doc tests/fixtures/kfs_clean.html --loan-id 236 --da
 
 ## Labels for the real documents
 
-The 30 real documents are labelled by hand, `eval/labelling_guide.md` has the rules for it
+The 30 real documents have reference labels: for each document and rule one decision, with the words and the page that prove it. `eval/labelling_guide.md` has the rules for them
+
+- 108 of the 324 rows need a loan record. Blank forms have none, so these rows are `not_enough_information`
+- The labels come from one pass with the guide. 40 of the 216 other rows were gone through a second time with the first labels known: 39 stayed the same and one was corrected. This is no independent check, so it does not say how many labels are right
 
 ```bash
 python -m eval.make_label_sheet    # empty sheet in data/golden/labels_1.csv, one row per document and rule
 python -m eval.check_labels        # finds empty rows, wrong words and evidence that is not in the document
 ```
+
+## Synthetic loan documents
+
+```bash
+make synth-setup    # once: the Chromium that prints the PDFs, about 210 MB inside data/cache/
+make synth          # 300 documents with labels, about 11 s, needs make seed-db before
+make extract-synth  # parse them and read the fields with the local model (hours on 8 GB)
+```
+
+Real filled loan documents are private, so the rules are tested on made up ones. Each document belongs to one loan of the synthetic database
+
+- `synth/templates/` has 7 layouts: 3 key facts statements, 2 sanction letters and 2 loan agreements. `synth/wording.yaml` has the sentences, every template words its clauses in its own way
+- `synth/inject_violations.py` breaks a rule on purpose: it takes the APR line out, changes a fee, hides a charge, renames penal charges to penal interest and so on. Each change writes the exact label with the words that prove it. Some documents get a near miss, for example an APR that is off but inside the tolerance, to test for false alarms
+- 40% of the documents have no violation, the others have 2 to 4 and never two on the same field
+
+| Split | documents | without violation | violations | templates | lenders |
+|---|---|---|---|---|---|
+| dev | 90 | 36 | 150 | 3 | 6 |
+| test | 210 | 84 | 375 | 4 | 14 |
+
+Every rule is broken 6 times in dev and 15 times in test. Dev and test share no template and no lender, so a system can not score by knowing the layout. The same command gives the same files, byte for byte. `reports/frozen.md` has the hashes and the rules for the test set
 
 ## Pinned versions (8 Dec 2026)
 
@@ -295,7 +319,7 @@ We use the GGUF build: a little slower, but about 1.2 GB less memory and it resp
 configs/     settings.yaml (all settings), rules.yaml (rule catalog), rbi_sources.yaml
 data/        manifest.csv is committed, downloaded and generated data is not
 src/         ingest, db, retrieval, agent, tools, guardrails, api, ui
-synth/       synthetic loan document templates
+synth/       makes the synthetic loan documents: templates, wording, mistakes and labels
 eval/        evaluation and benchmark scripts
 tests/       pytest tests
 reports/     results from real runs

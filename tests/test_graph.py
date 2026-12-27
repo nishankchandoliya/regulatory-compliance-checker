@@ -124,6 +124,15 @@ def test_quote_of_several_lines(judge):
     rep, _ = graph.check(DOC, 1, data="synthetic")
     assert by_id(rep)["R02"]["decision"] is None
 
+def test_quote_written_in_quotes(judge):
+    empty = {"quote": '""', "decision": "violation"}
+    judge.answer = lambda rid, n: empty if rid == "R11" else {"quote": f'"{QUOTE}"'}
+    rep, _ = graph.check(DOC, 1, data="synthetic")
+    r = by_id(rep)
+    assert r["R11"]["decision"] == "violation" and r["R11"]["quote"] == ""
+    assert r["R02"]["decision"] == "compliant" and len(judge.seen) == 20     # nothing is asked twice
+
+
 def test_missing_text_needs_no_quote(judge):
     judge.answer = lambda rid, n: {"quote": "", "decision": "violation"} if rid == "R11" else {}
     rep, _ = graph.check(DOC, 1, data="synthetic")
@@ -170,11 +179,11 @@ def test_kind_of_document():
 
 def test_lines_about():
     doc = {"blocks": [{"kind": "text", "text": "Issued in April"},
-                      {"kind": "table", "text": "| APR | 17% |\n| Rate | 15% |"},
+                      {"kind": "table", "text": "| APR |  | 17% |  |\n| Rate | 15% |"},
                       {"kind": "text", "text": "x " * 600 + "the APR is fixed" + " y" * 600}]}
     rule = next(r for r in R.load_rules() if r.id == "R03")
     got = nodes.lines_about(rule, doc, {"fields": {"apr": None}})
-    assert got[0] == "| APR | 17% |" and len(got) == 2
+    assert got[0] == "APR | (empty) | 17%" and len(got) == 2
     assert "the APR is fixed" in got[1] and len(got[1]) < 720
 
 

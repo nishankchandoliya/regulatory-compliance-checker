@@ -92,6 +92,7 @@ agent:
   concurrency: 8            # rule checks at the same time. the rate limiter still decides how fast calls go out
   max_line_chars: 3600      # document text in one judge prompt, about 900 tokens. only long agreements need it
   judge_max_tokens: 500
+  b1_max_tokens: 5000       # baseline with one prompt: up to 21 decisions in one answer
 
 tracing:
   langfuse: true            # needs the LANGFUSE_ keys in .env, without them traces are only local files
@@ -108,6 +109,23 @@ synth_db:
   n_lenders: 20
   sanction_from: "2024-01-01"   # spread over 2024 to 2026 so the law-in-force tests have old and new loans
   sanction_to: "2026-11-30"
+
+synth_docs:
+  seed: 42
+  # a template and a lender belong to one side only, so test shows wording and layouts the dev set never had
+  templates:
+    dev: {kfs: [kfs_a], sanction_letter: [sl_a], loan_agreement: [la_a]}
+    test: {kfs: [kfs_b, kfs_c], sanction_letter: [sl_b], loan_agreement: [la_b]}
+  documents:
+    dev: {kfs: 58, sanction_letter: 15, loan_agreement: 17}      # 90
+    test: {kfs: 138, sanction_letter: 34, loan_agreement: 38}    # 210
+  dev_lenders: 6            # of 20
+  violating_share: 0.6      # the others meet every rule
+  positives: {dev: 6, test: 15}     # documents that break a rule, for each rule
+  max_violations: 4
+  floating_share: 0.3
+  keep_old_loans: 0.15      # share of the loans before 1 Oct 2024 that may be used, few rules apply to them
+
 
 golden:
   seed: 42

@@ -97,6 +97,13 @@ def select_rules(state):
 
 # from here: one time per rule, these run next to each other
 
+def tidy(line):
+    """table row without the outer bars. an empty cell gets a word, on "|  |" gemma sometimes writes bars
+    until the answer is cut"""
+    if not line.startswith("|"):
+        return line
+    return " | ".join(c.strip() or "(empty)" for c in line.strip("| \n").split("|"))
+
 def lines_about(rule, doc, ext):
     """the part of the document this rule needs: quotes of its fields, then every line with one of its
     words. When there are too many, lines with the first words of look_for win: "default" is all over a loan
@@ -128,7 +135,7 @@ def lines_about(rule, doc, ext):
         if size + len(lines[i][1]) <= cfg["max_line_chars"]:
             keep.add(i)
             size += len(lines[i][1])
-    out = [line for i, (_, line) in enumerate(lines) if i in keep]      # back in the order of the document
+    out = [tidy(line) for i, (_, line) in enumerate(lines) if i in keep]    # in document order
     if len(keep) < len(lines):
         out.append("(more lines with these words are left out here)")
     return out
@@ -156,6 +163,10 @@ Compared by our code:
 {chr(10).join('- ' + n for n in numbers) or NOTHING}"""
     return text, numbers
 
+def clean_quote(q):
+    #some answers put the quote in quotes, even "". the word (empty) comes from tidy()
+    return q.replace("(empty)", "").strip().strip('"').strip()
+
 def problem_with(v, rule, source):
     if v.para_id != rule.source.para_id:
         return f"para_id must be {rule.source.para_id}"
@@ -163,7 +174,7 @@ def problem_with(v, rule, source):
     if any(ex.norm(q) not in source for q in v.quote.split("\n") if q.strip()):
         return "the quote is not in the document. Copy it letter by letter from one line"
     if v.decision == "compliant" and not v.quote.strip():
-        return "a compliant decision needs a quote from the document"
+        return "a compliant decision needs a quote from the document. Copy the one line that shows it best"
     return None
 
 _paragraphs = {}
@@ -202,6 +213,7 @@ def check_rule(state):
             for k in ("tokens_in", "tokens_out", "wait_s", "model_s"):
                 out[k] += r[k]
             v = r["parsed"]
+            v.quote = clean_quote(v.quote)
             bad = problem_with(v, rule, source)
             if not bad:
                 break

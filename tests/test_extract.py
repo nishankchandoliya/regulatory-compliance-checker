@@ -55,6 +55,17 @@ def test_exact_part_of_a_quote(quote, value, want):
     source = ex.norm("Officer | For LSP - XYZ GRO Name: B Sen For Lender - ABC GRO Name: A Rao | rate 24%")
     assert ex.exact_part(quote, value, source) == want
 
+def test_email_and_amount_that_were_quoted_almost_right():
+    # both from the synthetic dev documents: the phone left out of the line, the commas out of the amount
+    doc = ex.norm("Officer | A Rao, phone 1800-111-2222, email gro@abc.example | Rs 86,000 for personal use")
+    a = Fields(**found(grievance_email=("Officer | A Rao, email gro@abc.example", "gro@abc.example"),
+                       loan_amount=("Rs 86,000 for personal use", "86000")))
+    fields, _, dropped = ex.merge([(1, a)], [], doc)
+    assert fields["grievance_email"]["quote"] == "email gro@abc.example" and not dropped
+    assert fields["loan_amount"]["value"] == "86,000"
+    assert ex.as_printed("8600", "Rs 86,000") == "8600"       # another number stays what it is
+
+
 def test_merge_keeps_first_good_value_and_lists_the_rest():
     a = Fields(**found(apr=("Annual Percentage Rate (APR) | 99%", "99%")))      # not in the text
     b = Fields(**found(apr=("Annual Percentage Rate (APR) | 27.4%", "27.4%")))
@@ -174,3 +185,24 @@ def test_short_fee_quote_with_words_that_are_not_there():
     quote = "Stamp duty Rs 100.00 Payable to a third party"
     assert ex.exact_part(quote, "Rs 100.00", source, "stamp duty") == "Stamp duty Rs 100.00"
     assert ex.exact_part(quote, "Rs 100.00", source) == quote      # without the name it is too short
+
+
+def test_table_over_a_page_break():
+    def t(page, *rows, kind="table"):
+        return {"kind": kind, "page": page, "text": "\n".join(rows)}
+
+    head = "| Instalment No. | Due date | Principal | Interest | Instalment |"
+    row = "| {0} | 0{0}-01-2026 | 90 | 10 | 100 |"
+    rows = [row.format(i) for i in (1, 2, 3)]
+    again = [t(1, head, rows[0]), t(2, head, rows[1]), t(3, rows[2])]
+    assert [r.instalment_no for r in ex.read_schedule(again)] == [1, 2, 3]
+    assert len(ex.read_schedule([t(1, head), t(2, *rows)])) == 3   # first page has the header only
+    #a heading in between, another width or the same page: that is a new table
+    assert len(ex.read_schedule([t(1, head, rows[0]), t(2, "Annex", kind="heading"), t(2, rows[1])])) == 1
+    assert len(ex.read_schedule([t(1, head, rows[0]), t(1, rows[1])])) == 1
+    sample = [t(1, "Illustration", kind="text"), t(1, head, rows[0]), t(2, rows[1])]
+    assert ex.read_schedule(sample) == []
+    top = "| Fee | Payable to the NBFC (A) | Payable to a third party (B) |"
+    fees = [t(1, top, "| Processing fee | Rs 9 | |"),
+            t(2, "| Stamp duty | | Rs 5 |")]
+    assert [f["payee"] for f in ex.read_fee_table(fees)] == ["lender", "third_party"]

@@ -22,7 +22,7 @@
 #look_for: words that pick the lines of the document that go into the prompt of this rule. most telling word
 #   first: a long document has more lines than fit and then the first words win
 
-catalog_version: 3
+catalog_version: 4
 corpus_snapshot: "2026-12-12"
 
 rules:
@@ -350,7 +350,7 @@ rules:
       any case, the quote is then the words that say the rate is fixed
     tools: []
     doc_fields: [interest_rate]
-    look_for: [foreclos, pre-pay, prepay, pre-clos, preclos, part payment, part-payment, floating, fixed rate]
+    look_for: [foreclos, pre-pay, prepay, pre-clos, preclos, part payment, part-payment, floating, fixed]
     tolerance: null
     severity: high
     verified: "2026-12-26"
@@ -371,7 +371,7 @@ rules:
       case, the quote is then the words that say the rate is fixed
     tools: []
     doc_fields: [interest_rate]
-    look_for: [foreclos, pre-pay, prepay, pre-clos, preclos, part payment, part-payment, floating, fixed rate]
+    look_for: [foreclos, pre-pay, prepay, pre-clos, preclos, part payment, part-payment, floating, fixed]
     tolerance: null
     severity: high
     verified: "2026-12-26"

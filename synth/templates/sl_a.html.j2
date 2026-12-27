@@ -1,0 +1,33 @@
+{# sanction letter with a table of terms #}
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Sanction letter</title>
+<style>
+  @page { size: A4; margin: 20mm 18mm }
+  body { font: 10.5pt Arial, sans-serif }
+  h1 { font-size: 14pt }  h2 { font-size: 12pt; text-align: center }
+  table { border-collapse: collapse; width: 100% }  td, th { border: 1px solid #444; padding: 5px 7px; text-align: left }
+</style></head><body>
+<h1 data-f="lender">{{ head }}</h1>
+<h2>SANCTION LETTER</h2>
+<p>Date: {{ issued | day }}<br>Reference: {{ number }}</p>
+<p>{{ f.borrower.name }}<br>{{ f.borrower.city }}</p>
+<p>With reference to your application we are pleased to sanction a loan on the terms below. The letter has to be read together with the loan agreement</p>
+<table>
+<tr><th>No.</th><th>Term</th><th>Details</th></tr>
+<tr><td>1</td><td>Type of loan</td><td>{{ f.product.name }}</td></tr>
+<tr data-f="amount"><td>2</td><td>Sanctioned loan amount</td><td>{{ f.principal | inr }}</td></tr>
+<tr data-f="rate"><td>3</td><td>Rate of interest</td><td>{{ say.rate }}</td></tr>
+<tr data-f="tenure"><td>4</td><td>Loan term</td><td>{{ f.tenure_months }} months</td></tr>
+<tr><td>5</td><td>Monthly instalment</td><td>{{ emi | inr }}</td></tr>
+<tr data-f="fee:Processing fee"><td>6</td><td>Processing fee</td><td>{{ f.processing_fee | inr }}</td></tr>
+<tr><td>7</td><td>Charge for a dishonoured payment</td><td>{{ bounce | inr }}</td></tr>
+{% if say.prepay %}<tr data-f="prepay"><td>8</td><td>Foreclosure / part payment charges</td><td>{{ say.prepay }}</td></tr>{% endif %}
+</table>
+<h2>Conditions</h2>
+<p>1. The loan is paid out after the loan agreement and the repayment mandate are signed and the KYC documents are verified</p>
+<p>2. The lender may withdraw this letter if any information given in the application turns out to be wrong</p>
+<p>3. The purpose of the loan is personal use. It must not be used for speculation or any purpose that is not legal</p>
+<p>For questions or complaints: {{ f.lender.grievance_officer }}, {{ f.lender.grievance_phone }}, {{ f.lender.grievance_email }}</p>
+<p>For {{ head }}</p>
+<p>Authorised signatory: ________________ &nbsp;&nbsp; Accepted by the borrower: ________________</p>
+</body></html>

@@ -1,0 +1,70 @@
+{# key facts statement on a letter head, one long table, whole rupees in the schedule #}
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>KFS</title>
+<style>
+  @page { size: A4; margin: 14mm 12mm }
+  body { font: 9.5pt "Times New Roman", serif }
+  .top { border-bottom: 2px solid #234; text-align: center; padding-bottom: 6px }
+  .top div { font-size: 17pt; font-weight: bold; color: #234 }
+  h2 { font-size: 12pt; text-align: center; margin: 12px 0 6px }  h3 { font-size: 10.5pt; margin: 12px 0 4px }
+  table { border-collapse: collapse; width: 100% }
+  td, th { border: 1px solid #234; padding: 3px 5px; text-align: left }
+  th { background: #e4e9ef }  tr { break-inside: avoid }
+</style></head><body>
+<div class="top"><div data-f="lender">{{ head }}</div>{% if not d.lender == 'app' %}Registered as a non-banking financial company with the Reserve Bank of India{% endif %}</div>
+<h2>KEY FACTS STATEMENT</h2>
+<p>To: {{ f.borrower.name }}, {{ f.borrower.city }}<br>Issue date: {{ issued | day }}</p>
+<h3>A. Loan and cost of the loan</h3>
+<table>
+{% if d.number %}<tr data-f="number"><td>Application reference no.</td><td>{{ number }}</td></tr>{% endif %}
+<tr><td>Product</td><td>{{ f.product.name }}</td></tr>
+<tr data-f="amount"><td>Loan amount sanctioned</td><td>{{ f.principal | inr }}</td></tr>
+<tr data-f="tenure"><td>Tenure</td><td>{{ f.tenure_months }} months</td></tr>
+<tr data-f="rate"><td>Rate of interest</td><td>{{ say.rate }}</td></tr>
+<tr><td>EPI (equated periodic instalment)</td><td>{{ emi | inr }} a month, {{ f.schedule | length }} EPIs</td></tr>
+<tr><td>Mode of disbursal</td><td>One payment into the bank account of the borrower</td></tr>
+{% if d.apr %}<tr data-f="apr"><td>APR (Annual Percentage Rate)</td><td>{{ f.apr }} %</td></tr>{% endif %}
+</table>
+<h3>B. Fees taken from the loan amount</h3>
+<table>
+<tr><th>No.</th><th>Description</th><th>Payable to the lender (A)</th><th>Payable to a third party through the lender (B)</th></tr>
+{% for c in fees %}<tr data-f="fee:{{ c.charge_name }}"><td>{{ loop.index }}</td><td>{{ c.charge_name }}</td><td>{% if c.payee == 'nbfc' %}{{ c.amount | inr }}{% endif %}</td><td>{% if c.payee != 'nbfc' %}{{ c.amount | inr }}{% endif %}</td></tr>
+{% endfor %}
+</table>
+<h3>C. Contingent charges</h3>
+<table>
+{% if say.penal %}<tr data-f="penal"><td>Late payment of an EPI</td><td>{{ say.penal }}</td></tr>{% endif %}
+<tr><td>Return of a NACH mandate or cheque</td><td>{{ bounce | inr }}</td></tr>
+{% if say.prepay %}<tr data-f="prepay"><td>Pre-closure or part payment</td><td>{{ say.prepay }}</td></tr>{% endif %}
+</table>
+<h3>D. Other information</h3>
+<table>
+{% if say.cooling %}<tr data-f="cooling"><td>Look-up (cooling-off) period</td><td>{{ say.cooling }}</td></tr>{% endif %}
+{% if app %}<tr><td>Lending service provider acting for the lender</td><td>{{ app }}</td></tr>{% endif %}
+<tr><td>Recovery agents</td><td>Article 9 of the loan agreement</td></tr>
+<tr data-f="contact"><td>Grievance redressal officer</td><td>{{ f.lender.grievance_officer }}{% if d.contact != 'name_only' %}<br>Tel. {{ f.lender.grievance_phone | replace('-', ' ') }}{% endif %}{% if d.contact == 'full' %}<br>{{ f.lender.grievance_email }}{% endif %}</td></tr>
+<tr><td>Transfer of the loan to another regulated entity</td><td>Possible, the terms for the borrower stay the same</td></tr>
+</table>
+{% if say.validity %}<p data-f="validity">{{ say.validity }}</p>{% endif %}
+{% if d.sheet %}
+<h3>E. How the APR was worked out</h3>
+<table data-f="sheet">
+<tr><td>Loan amount</td><td>{{ f.principal | inr }}</td></tr>
+<tr><td>Less: fees and charges payable at disbursal</td><td>{{ fee_total | inr }}</td></tr>
+<tr><td>Net disbursed amount</td><td>{{ (f.principal - fee_total) | inr }}</td></tr>
+<tr><td>Total interest over the tenure</td><td>{{ interest | inr }}</td></tr>
+{% if d.apr %}<tr><td>APR (IRR method, reducing balance)</td><td>{{ f.apr }} %</td></tr>{% endif %}
+</table>
+{% endif %}
+<h3>Annexure: amortisation schedule</h3>
+{% if say.schedule %}<p data-f="schedule">{{ say.schedule }}</p>
+{% else %}
+<table>
+<tr data-f="schedule"><th>Instalment no.</th>{% if d.schedule != 'no_dates' %}<th>Due date</th>{% endif %}<th>Principal component</th><th>Interest component</th><th>EPI</th></tr>
+{% for r in f.schedule %}<tr data-f="row:{{ r.instalment_no }}"><td>{{ r.instalment_no }}</td>{% if d.schedule != 'no_dates' %}<td>{{ r.due_date | day }}</td>{% endif %}<td>{{ r.principal_part | num }}</td><td>{{ r.interest_part | num }}</td><td>{{ r.amount | num }}</td></tr>
+{% endfor %}
+</table>
+{% endif %}
+{% if say.ack %}<p data-f="ack">{{ say.ack }}</p>{% endif %}
+<p>Place: ____________ &nbsp; Date: ____________ &nbsp; Signature: ____________</p>
+</body></html>

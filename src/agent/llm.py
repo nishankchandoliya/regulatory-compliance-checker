@@ -33,6 +33,7 @@ log = logging.getLogger("llm")
 RETRY_CODES = {429, 500, 502, 503, 504}
 
 _log_lock = threading.Lock()
+_limiter_lock = threading.Lock()
 _limiters = {}
 _tokenizer = None
 
@@ -134,10 +135,11 @@ def limiter_for(provider, model):
     if "rpm" not in p:
         return None      # local model, no limits
     key = (provider, model)
-    if key not in _limiters:
-        h = p.get("headroom", 1.0)
-        _limiters[key] = Limiter(max(1, int(p["rpm"] * h)), p["tpm"] * h, p["rpd"] * h,
-                                 CACHE_DIR / f"limits_{safe(model)}.json")
+    with _limiter_lock:       # two threads at the same moment would make two, each with the full limit
+        if key not in _limiters:
+            h = p.get("headroom", 1.0)
+            _limiters[key] = Limiter(max(1, int(p["rpm"] * h)), p["tpm"] * h, p["rpd"] * h,
+                                     CACHE_DIR / f"limits_{safe(model)}.json")
     return _limiters[key]
 
 
@@ -240,7 +242,11 @@ def send(req, sleep=None):
     """one real call with rate limit and retries. returns the backend reply plus wait_s and model_s"""
     backend = BACKENDS[req["provider"]]
     lim = limiter_for(req["provider"], req["model"])
-    guess = (len(req["prompt"]) + len(req["system"] or "") + len(json.dumps(req["schema"] or ""))) // 3 + 20
+    # gemma needs a token for every digit and one for about 4 other characters. a failed try keeps this guess
+    # in the window, so a guess that is much too high makes a busy api even slower
+    text = req["prompt"] + (req["system"] or "")
+    digits = sum(c.isdigit() for c in text)
+    guess = (len(text) - digits) // 4 + digits * 3 // 2 + 20
     waited = 0.0
     for attempt in range(cfg["max_retries"] + 1):
         event = None

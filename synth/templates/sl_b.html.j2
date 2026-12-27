@@ -1,0 +1,27 @@
+{# sanction letter in plain sentences, no table #}
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Loan sanction letter</title>
+<style>
+  @page { size: A4; margin: 24mm 22mm }
+  body { font: 11pt Georgia, serif; line-height: 1.45 }
+  .firm { text-align: right; font-weight: bold; font-size: 13pt }  h1 { font-size: 13pt }  li { margin-bottom: 7px }
+</style></head><body>
+<p class="firm" data-f="lender">{{ head }}</p>
+<p>{{ issued | day }}</p>
+<p>To<br>{{ f.borrower.name }}<br>{{ f.borrower.city }}</p>
+<h1>Loan sanction letter for your {{ f.product.name | lower }}, reference {{ number }}</h1>
+<p>Dear customer,</p>
+<p data-f="amount">We have approved your application and sanctioned a loan of {{ f.principal | inr }} in your name</p>
+<p>The main conditions are:</p>
+<ol>
+<li data-f="tenure">The loan is repaid over {{ f.tenure_months }} months in {{ f.schedule | length }} equal instalments of {{ emi | inr }}</li>
+<li data-f="rate">On the loan, {{ say.rate }}</li>
+<li data-f="fee:Processing fee">A one time processing fee of {{ f.processing_fee | inr }} is deducted from the amount that is paid out. Taxes and statutory charges are extra</li>
+{% if say.prepay %}<li data-f="prepay">{{ say.prepay }}</li>{% endif %}
+<li>If a payment is returned unpaid by your bank, {{ bounce | inr }} is charged each time</li>
+<li>Instalments are collected through the mandate you registered with your bank. Please keep enough balance in the account two days before the due date</li>
+<li>The sanction can be withdrawn if your credit profile changes in a material way before the money is paid out</li>
+</ol>
+<p>Please sign the loan agreement to accept these conditions. You can reach us at {{ f.lender.grievance_phone }} or {{ f.lender.grievance_email }}</p>
+<p>Yours faithfully<br>{{ head }}</p>
+</body></html>

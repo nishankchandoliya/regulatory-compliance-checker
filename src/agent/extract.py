@@ -148,17 +148,26 @@ SHAPE = {
 def exact_part(quote, value, source, name=""):
     """The model often skips words in the middle of a long cell, then the whole quote is not in the
     document. This returns the longest piece of it that is and that still holds the value. The piece needs
-    some words next to the value, a lone "24%" proves nothing. The name of the fee is enough"""
+    some words next to the value, a lone "24%" proves nothing. The name of the fee is enough and an email
+    address needs nothing next to it"""
     if not value.strip() or norm(quote) in source:
         return quote
     words = quote.split()
     for n in range(len(words) - 1, 0, -1):
         for i in range(len(words) - n + 1):
             piece = norm(" ".join(words[i:i + n]))
-            enough = len(piece) >= len(norm(value)) + 10 or (name and norm(name) in piece)
+            enough = len(piece) >= len(norm(value)) + 10 or (name and norm(name) in piece) or "@" in value
             if enough and norm(value) in piece and piece in source:
                 return " ".join(words[i:i + n]).strip("| ")
     return quote
+
+
+def as_printed(value, quote):
+    """the model sometimes writes 86000 for "Rs 86,000". then take the number the way the document has it"""
+    for n in re.findall(r"\d[\d,]*(?:\.\d+)?", quote):
+        if n.replace(",", "") == value:
+            return n
+    return value
 
 
 def why_bad(name, quote, value, source):
@@ -194,12 +203,31 @@ def is_sample(blocks, i):
     return blocks[i]["kind"] == "table" and bool(
         re.search("illustrat|hypothetical", around, re.I) or "of the KFS template" in blocks[i]["text"])
 
+def cells(line):
+    return [c.strip() for c in line.strip("|").split("|")]
+
+def whole_tables(blocks):
+    """rows of every table that is not a sample. A table that goes on after a page break comes out of the
+    parser as two, the second one without a header, so they are put together again"""
+    out, last = [], None        # last = page and width of the table right before this block
+    for i, b in enumerate(blocks):
+        if b["kind"] != "table" or not b["text"]:
+            last = None
+            continue
+        grid = [cells(line) for line in b["text"].splitlines()]
+        here = (b["page"], len(grid[-1]))
+        if last and b["page"] and last == (b["page"] - 1, len(grid[0])):
+            if out[-1] and not is_sample(blocks, i):       # the rest of a sample is a sample too
+                out[-1] += grid[1:] if grid[0] == out[-1][0] else grid     #some forms print the header again
+        else:
+            out.append([] if is_sample(blocks, i) else grid)
+        last = here
+    return [g for g in out if g]
+
+
 def read_schedule(blocks):
     """rows of the first repayment table that has numbers in it. a blank form gives []"""
-    for i, b in enumerate(blocks):
-        if b["kind"] != "table" or is_sample(blocks, i):
-            continue
-        grid = [[c.strip() for c in line.strip("|").split("|")] for line in b["text"].splitlines()]
+    for grid in whole_tables(blocks):
         for h, header in enumerate(grid):
             no = find_col(header, r"inst\w*\.?\s*(no|number)", r"^s(r|l)?\.? ?no")
             amount = find_col(header, r"^(total|instal\w*|emi|epi)\b(?!.*\b(no|number)\b)")
@@ -226,10 +254,7 @@ def read_fee_table(blocks):
     """fees out of a table with one column for the lender and one for third parties, when its cells hold
     plain amounts. the model forgets rows of such a table. forms with merged cells are left to the model"""
     fees = []
-    for i, b in enumerate(blocks):
-        if b["kind"] != "table" or not b["text"] or is_sample(blocks, i):
-            continue
-        grid = [[c.strip() for c in line.strip("|").split("|")] for line in b["text"].splitlines()]
+    for grid in whole_tables(blocks):
         third = find_col(grid[0], r"payable to .*third")
         own = find_col(grid[0], r"payable to (?!.*third)")
         if None in (own, third):
@@ -268,6 +293,7 @@ def merge(answers, fee_lists, source, sample="", rest=""):
             x = getattr(a, f)
             if not x.quote.strip() and not x.value.strip():
                 continue
+            x.value = as_printed(x.value, x.quote)
             quote = exact_part(x.quote, x.value, source)
             hit = {"value": x.value, "quote": quote, "part": part}
             bad = why_bad(f, quote, x.value, source)
@@ -349,6 +375,7 @@ def main():
     ap.add_argument("files", nargs="*")
     ap.add_argument("--real", action="store_true", help="every document of data/real_docs.csv")
     ap.add_argument("--count", action="store_true", help="only parse and count tokens, no model call")
+    ap.add_argument("--data", choices=["public", "synthetic", "private"], default="public")
     a = ap.parse_args()
     paths = [Path(f) for f in a.files]
     if a.real:
@@ -359,7 +386,7 @@ def main():
         if a.count:
             print(p.stem, json.dumps(count(p)), flush=True)
             continue
-        res = extract(p)
+        res = extract(p, a.data)
         (OUT / f"{p.stem}.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
         got = [f for f in FIELDS if res["fields"][f]]
         print(f"{p.stem}: {res['parts']} parts, {res['seconds']} s, {len(got)} fields, "

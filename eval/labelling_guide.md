@@ -1,6 +1,6 @@
 # Labelling guide
 
-These rules are written before any document is labelled. A label is one row: document, rule, decision, evidence
+These rules were written before the first label. The section "Cases from the documents" was added while reading and the words about R10 were corrected, all labels follow the new text. A label is one row: document, rule, decision, evidence
 
 ## The question
 
@@ -69,17 +69,31 @@ All 30 real documents are blank forms. Fixed text (penal charges, contacts, clau
 
 ## Cases that are easy to mix up
 
-- A percentage for late payment: "charges of 2% per month on the overdue amount" is a penal charge, so R10 is fine with it. "Additional interest", "penal interest" or "over and above the interest rate" is what R10 forbids. If the text says both, take `violation`
+- A percentage for late payment: "charges of 2% per month on the overdue amount" is a penal charge, so R10 is fine with it. "Additional interest", "penal interest" or a higher loan rate is what R10 forbids. If the text says both, take `violation`
 - RBI wants an acknowledgement from the borrower but does not say that it must stand on the KFS. When the KFS has no text for it, R17 is a `violation` here and means "look for it in the other papers of the loan"
 - R24 is about the agreement: a KFS as an annex or a summary box counts, a sentence that only mentions one does not
 - "As per the schedule of charges" is enough only when that schedule is part of the same document and is filled in
 - R13 and R15 are for digital loans only. The sheet has them only for those documents
 - Not sure between two decisions: take the one you lean to and write "unsure" into `note`. Do not leave the row empty
 
+## Cases from the documents
+
+The same case gets the same decision in every document
+
+- R01: "valid till ____" is an empty field. A sentence that only says that a KFS has a validity period, with no place for the number, is a `violation`
+- R02 and R04: a page with an empty table or with RBI's sample loan is a field for it, so `not_enough_information`. No page for it or "will be shared later" is a `violation`
+- R09: an annex that belongs to the document but is not in the file counts as an empty field. A pointer to a seperate document is a `violation`, like the website. When the row for overdue charges is empty, a filled late payment or bounce fee next to it is not enough: `not_enough_information`
+- R10: penal charges "over and above the interest" are fine when they are taken on the overdue amount and are not added to the loan, the borrower pays both in any case. When the loan rate itself goes up after a breach or when the charges carry interest it is a `violation`
+- R10: some forms take a penal charge on the whole outstanding loan for other breaches (not for late payment). Take `compliant` when it is called a charge and is not capitalised, with "unsure" in the note
+- R18: "the borrower shall pay the prepayment charges in the schedule" says that charges apply, so `compliant` even when the amount is empty. an empty row alone is `not_enough_information`. Only a pointer to another document does not say if they apply: `violation`
+- R19: the words "fixed rate" are enough for `compliant`, for a business loan too. A business loan without them is `not_applicable`. A personal loan with an empty type of rate is `not_enough_information`, unless the text says that floating rate loans pay nothing
+- R24: the agreement says that the KFS is its annex but the file ends without it, or only the heading is there: `not_enough_information`. No word about a KFS: `violation`
+- R25: the condition must cover the interest rate and the charges. For only one of them it is a `violation`
+
 ## How to work
 
 1. `python -m eval.make_label_sheet` writes `data/golden/labels_1.csv`, one row for each document and rule that applies
 2. The documents are in `data/raw/real/`, `real_01.pdf` and so on. Open the sheet with Numbers or Excel, fill `decision`, `evidence`, `page` and `note`, save it as CSV again
 3. `python -m eval.check_labels` says what is missing or wrong, for example evidence that is not in the document
-4. Do not look at the results of the system before you are done. The labels are only useful when they are your own
-5. Ten documents are labelled a second time, at least 7 days later and without looking at the first labels: `python -m eval.make_label_sheet --second`
+4. Do not look at the results of the system before all rows are filled. Labels that follow the system can not measure it
+5. `python -m eval.make_label_sheet --second` makes a sheet with ten of the documents again. Filled at least 7 days later and without the first sheet open, it shows how repeatable the labels are

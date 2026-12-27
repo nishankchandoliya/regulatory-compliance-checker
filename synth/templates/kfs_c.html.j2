@@ -1,0 +1,61 @@
+{# key facts as a loan app shows them: two pairs of label and value per row, a list instead of part 2 #}
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Key Facts Statement</title>
+<style>
+  @page { size: A4; margin: 18mm 18mm }
+  body { font: 10.5pt Helvetica, Arial, sans-serif; color: #222 }
+  h1 { font-size: 18pt; margin: 0 0 2px }  h2 { font-size: 12pt; margin: 18px 0 6px; color: #0a5c4a }
+  table { border-collapse: collapse; width: 100% }
+  td, th { border-bottom: 1px solid #bbb; padding: 6px 4px; text-align: left }
+  tr, li { break-inside: avoid }  li { margin-bottom: 5px }
+</style></head><body>
+<h1>Your loan at a glance</h1>
+<p>Key Facts Statement, issued on {{ issued | day }} for {{ f.borrower.name }}</p>
+<p data-f="lender">{% if d.lender == 'app' %}Brought to you by {{ head }}{% else %}Your lender: {{ head }}{% endif %}</p>
+{% if app %}<p>Loan app and service provider (LSP): {{ app }}</p>{% endif %}
+<table>
+<tr><td data-f="amount">Loan amount</td><td data-f="amount">{{ f.principal | inr }}</td><td data-f="tenure">Loan term</td><td data-f="tenure">{{ f.tenure_months }} months</td></tr>
+<tr><td>EMI</td><td>{{ emi | inr }}</td><td>Number of EMIs</td><td>{{ f.schedule | length }}</td></tr>
+<tr><td data-f="rate">Interest rate</td><td data-f="rate">{{ say.rate }}</td>{% if d.apr %}<td data-f="apr">Annual Percentage Rate</td><td data-f="apr">{{ f.apr }}%</td>{% else %}<td>Repayment</td><td>Monthly</td>{% endif %}</tr>
+<tr><td>Product</td><td>{{ f.product.name }}</td>{% if d.number %}<td data-f="number">Loan account number</td><td data-f="number">{{ number }}</td>{% else %}<td>Paid out</td><td>In one go</td>{% endif %}</tr>
+</table>
+<h2>What is taken off before we pay out</h2>
+<table>
+<tr><th>Charge</th><th>Amount</th><th>Goes to</th></tr>
+{% for c in fees %}<tr data-f="fee:{{ c.charge_name }}"><td>{{ c.charge_name }}</td><td>{{ c.amount | inr }}</td><td>{{ 'Lender' if c.payee == 'nbfc' else 'Third party' }}</td></tr>
+{% endfor %}
+</table>
+<h2>What it can cost later</h2>
+<ul>
+{% if say.penal %}<li data-f="penal">Late payment: {{ say.penal }}</li>{% endif %}
+<li>Failed auto debit: {{ bounce | inr }}</li>
+{% if say.prepay %}<li data-f="prepay">Prepayment: {{ say.prepay }}</li>{% endif %}
+</ul>
+<h2>Good to know</h2>
+<ul>
+{% if say.validity %}<li data-f="validity">{{ say.validity }}</li>{% endif %}
+{% if say.cooling %}<li data-f="cooling">Cooling-off: {{ say.cooling }}</li>{% endif %}
+<li data-f="contact">Complaints: nodal grievance officer {{ f.lender.grievance_officer }}{% if d.contact != 'name_only' %}, call {{ f.lender.grievance_phone }}{% endif %}{% if d.contact == 'full' %}, write to {{ f.lender.grievance_email }}{% endif %}</li>
+<li>Your loan can be transferred to another lender. Recovery agents are covered in clause 8 of the loan agreement</li>
+</ul>
+{% if d.sheet %}
+<h2>The maths behind the yearly cost</h2>
+<table data-f="sheet">
+<tr><td>Loan amount</td><td>{{ f.principal | inr }}</td></tr>
+<tr><td>All charges payable at the start</td><td>{{ fee_total | inr }}</td></tr>
+<tr><td>Net disbursed amount (what you receive)</td><td>{{ (f.principal - fee_total) | inr }}</td></tr>
+<tr><td>Total interest</td><td>{{ interest | inr }}</td></tr>
+{% if d.apr %}<tr><td>Annual Percentage Rate</td><td>{{ f.apr }}%</td></tr>{% endif %}
+</table>
+{% endif %}
+<h2>EMI plan</h2>
+{% if say.schedule %}<p data-f="schedule">{{ say.schedule }}</p>
+{% else %}
+<table>
+<tr data-f="schedule"><th>Sr. No.</th>{% if d.schedule != 'no_dates' %}<th>Due date</th>{% endif %}<th>EMI</th><th>Principal</th><th>Interest</th></tr>
+{% for r in f.schedule %}<tr data-f="row:{{ r.instalment_no }}"><td>{{ r.instalment_no }}</td>{% if d.schedule != 'no_dates' %}<td>{{ r.due_date | day }}</td>{% endif %}<td>{{ r.amount | num }}</td><td>{{ r.principal_part | num }}</td><td>{{ r.interest_part | num }}</td></tr>
+{% endfor %}
+</table>
+{% endif %}
+{% if say.ack %}<p data-f="ack">{{ say.ack }}</p>{% endif %}
+</body></html>

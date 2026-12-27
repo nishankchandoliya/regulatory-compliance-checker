@@ -1,0 +1,75 @@
+{# key facts statement in the order of RBI's own format: part 1, part 2, APR sheet, schedule #}
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Key Facts Statement</title>
+<style>
+  @page { size: A4; margin: 16mm 14mm }
+  body { font: 10pt Arial, sans-serif; color: #111 }
+  h1 { font-size: 15pt; margin: 0 }  h2 { font-size: 11.5pt; margin: 14px 0 5px }
+  table { border-collapse: collapse; width: 100% }
+  td, th { border: 1px solid #555; padding: 4px 6px; text-align: left; vertical-align: top }
+  tr { break-inside: avoid }
+</style></head><body>
+<h1 data-f="lender">{{ head }}</h1>
+<h2>Key Facts Statement</h2>
+<p>Date of issue: {{ issued | day }}</p>
+<p>Name of the borrower: {{ f.borrower.name }}, {{ f.borrower.city }}</p>
+{% if say.validity %}<p data-f="validity">{{ say.validity }}</p>{% endif %}
+
+<h2>Part 1: Interest rate and fees / charges</h2>
+<table>
+<tr><th>Sr. No.</th><th>Parameter</th><th>Details</th></tr>
+{% if d.number %}<tr data-f="number"><td>1</td><td>Loan proposal / account No.</td><td>{{ number }}</td></tr>{% endif %}
+<tr><td>1a</td><td>Type of loan</td><td>{{ f.product.name }}</td></tr>
+<tr data-f="amount"><td>2</td><td>Sanctioned loan amount (in Rupees)</td><td>{{ f.principal | inr }}</td></tr>
+<tr><td>3</td><td>Disbursal schedule</td><td>100% upfront</td></tr>
+<tr data-f="tenure"><td>4</td><td>Loan term</td><td>{{ f.tenure_months }} months</td></tr>
+<tr><td>5</td><td>Instalment details</td><td>{{ f.schedule | length }} monthly instalments of {{ emi | inr }}, first one due on {{ f.schedule[0].due_date | day }}</td></tr>
+<tr data-f="rate"><td>6</td><td>Interest rate and type</td><td>{{ say.rate }}</td></tr>
+{% if d.apr %}<tr data-f="apr"><td>9</td><td>Annual Percentage Rate (APR)</td><td>{{ f.apr }}%</td></tr>{% endif %}
+{% if say.penal %}<tr data-f="penal"><td>10(i)</td><td>Penal charges in case of delayed payment</td><td>{{ say.penal }}</td></tr>{% endif %}
+<tr><td>10(ii)</td><td>Charge for a dishonoured payment</td><td>{{ bounce | inr }}</td></tr>
+{% if say.prepay %}<tr data-f="prepay"><td>10(iii)</td><td>Foreclosure charges, if applicable</td><td>{{ say.prepay }}</td></tr>{% endif %}
+</table>
+
+<h2>Fees and charges (row 8)</h2>
+<table>
+<tr><th>Fee or charge</th><th>Payable to the NBFC (A)</th><th>Payable to a third party through the NBFC (B)</th></tr>
+{% for c in fees %}<tr data-f="fee:{{ c.charge_name }}"><td>{{ c.charge_name }}</td><td>{% if c.payee == 'nbfc' %}{{ c.amount | inr }}{% endif %}</td><td>{% if c.payee != 'nbfc' %}{{ c.amount | inr }}{% endif %}</td></tr>
+{% endfor %}
+</table>
+
+<h2>Part 2: Other qualitative information</h2>
+<table>
+<tr><th>Sr. No.</th><th>Parameter</th><th>Details</th></tr>
+<tr><td>1</td><td>Clause of the loan agreement on the engagement of recovery agents</td><td>Clause 11</td></tr>
+<tr><td>2</td><td>Clause of the loan agreement on the grievance redressal mechanism</td><td>Clause 13</td></tr>
+<tr data-f="contact"><td>3</td><td>Nodal grievance redressal officer</td><td>{{ f.lender.grievance_officer }}{% if d.contact != 'name_only' %}, phone {{ f.lender.grievance_phone }}{% endif %}{% if d.contact == 'full' %}, email {{ f.lender.grievance_email }}{% endif %}</td></tr>
+<tr><td>4</td><td>Whether the loan is, or in future may be, subject to transfer to other REs or securitisation</td><td>Yes</td></tr>
+{% if say.cooling %}<tr data-f="cooling"><td>6(i)</td><td>Cooling off / look-up period, during which the borrower is not charged any penalty on prepayment of the loan</td><td>{{ say.cooling }}</td></tr>{% endif %}
+{% if app %}<tr><td>6(ii)</td><td>Lending service provider (LSP)</td><td>{{ app }}</td></tr>{% endif %}
+</table>
+
+{% if d.sheet %}
+<h2>Computation of APR</h2>
+<table data-f="sheet">
+<tr><th>Parameter</th><th>Details</th></tr>
+<tr><td>Sanctioned loan amount</td><td>{{ f.principal | inr }}</td></tr>
+<tr><td>Total interest for the whole term</td><td>{{ interest | inr }}</td></tr>
+<tr><td>Fees and charges payable</td><td>{{ fee_total | inr }}</td></tr>
+<tr><td>Net disbursed amount</td><td>{{ (f.principal - fee_total) | inr }}</td></tr>
+{% if d.apr %}<tr><td>Annual Percentage Rate (APR)</td><td>{{ f.apr }}%</td></tr>{% endif %}
+</table>
+{% endif %}
+
+<h2>Repayment schedule</h2>
+{% if say.schedule %}<p data-f="schedule">{{ say.schedule }}</p>
+{% else %}
+<table>
+<tr data-f="schedule"><th>Instalment No.</th>{% if d.schedule != 'no_dates' %}<th>Due date</th>{% endif %}<th>Principal</th><th>Interest</th><th>Instalment</th></tr>
+{% for r in f.schedule %}<tr data-f="row:{{ r.instalment_no }}"><td>{{ r.instalment_no }}</td>{% if d.schedule != 'no_dates' %}<td>{{ r.due_date | day }}</td>{% endif %}<td>{{ r.principal_part | num }}</td><td>{{ r.interest_part | num }}</td><td>{{ r.amount | num }}</td></tr>
+{% endfor %}
+</table>
+{% endif %}
+{% if say.ack %}<p data-f="ack">{{ say.ack }}</p>{% endif %}
+<p>______________________</p>
+</body></html>

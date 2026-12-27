@@ -1,10 +1,10 @@
-"""Empty sheet for labelling the real documents by hand, one row per document and rule that applies
+"""Empty label sheet for the real documents, one row per document and rule that applies
 
 python -m eval.make_label_sheet            data/golden/labels_1.csv, all 30 documents
 python -m eval.make_label_sheet --second   data/golden/labels_2.csv, 10 of them again (at least 7 days later)
 
 Rules that compare with a loan record are filled in already: these documents have no loan, so there is
-nothing to compare. All other rows are for a person, nothing in here suggests an answer
+nothing to compare. All other rows stay empty and nothing in here suggests an answer
 """
 import argparse
 import csv
@@ -54,7 +54,7 @@ def main():
         w.writeheader()
         w.writerows(rows)
     todo = sum(r["decision"] == "" for r in rows)
-    print(f"{path.relative_to(ROOT)}: {len(docs)} documents, {len(rows)} rows, {todo} to fill by hand")
+    print(f"{path.relative_to(ROOT)}: {len(docs)} documents, {len(rows)} rows, {todo} still to fill")
 
 
 if __name__ == "__main__":

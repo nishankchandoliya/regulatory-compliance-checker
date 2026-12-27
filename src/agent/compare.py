@@ -153,41 +153,61 @@ LATER = re.compile("foreclos|pre-?pay|part.?pay|bounce|dishono|penal|late|overdu
 PAYEE = {"nbfc": "the NBFC", "lender": "the NBFC", "third_party": "a third party", "not_stated": "not stated"}
 
 def compare_fees(rule, ext, facts):
+    """every rule gets only its own part: R06 the amounts, R07 who is paid, R08 the charges the KFS does not
+    list. with all of it in one prompt the judge blames R06 for a mistake that belongs to R07 or R08. The last
+    line sums it up, a small model gets lost in the single ones"""
     stored = [dict(charge_name="Processing fee", amount=facts["processing_fee"], payee="nbfc")]
     stored += facts["charges"]
     stored = [s for s in stored if s["amount"] > 0]
     allowed = rule.tolerance.value if rule.tolerance else 1
-    out = []
+    out, bad = [], 0
     for d, s in match_fees(ext["fees"], stored):
-        if d is None:
-            out.append(f"{s['charge_name']}: loan record Rs {s['amount']} (paid to {PAYEE[s['payee']]}), "
-                       "NOT in the list of fees read from the document")
-        elif s is None and LATER.search(d["name"]):
+        if rule.id == "R08":
+            if s:
+                there = "listed in the document" if d else "NOT in the list of fees read from the document"
+                out.append(f"{s['charge_name']}: loan record Rs {s['amount']}, {there}")
+                bad += d is None
+        elif d is None:
             continue
         elif s is None:
-            out.append(f"{d['name']}: document \"{d['amount']}\" (paid to {PAYEE[d['payee']]}), "
-                       "NOT in the loan record")
+            if rule.id == "R06" and not LATER.search(d["name"]):
+                out.append(f"{d['name']}: document \"{d['amount']}\", NOT in the loan record")
+                bad += 1
+        elif rule.id == "R07":
+            out.append(f"{s['charge_name']}: in the document paid to {PAYEE[d['payee']]}, "
+                       f"in the loan record paid to {PAYEE[s['payee']]}")
+            bad += s["payee"] == "third_party" and d["payee"] != "third_party"
         else:
             gap = "a percentage, can not be compared"
             if "%" not in d["amount"]:
-                gap = f"difference {abs(number(d['amount']) - s['amount'])}"
-            out.append(f"{s['charge_name']}: document \"{d['amount']}\" (paid to {PAYEE[d['payee']]}), "
-                       f"loan record Rs {s['amount']} (paid to {PAYEE[s['payee']]}), {gap}")
-    return out + [f"allowed difference: Rs {allowed:g}"]
+                gap = abs(number(d["amount"]) - s["amount"])
+                bad += gap > allowed
+                gap = f"difference {gap}"
+            out.append(f"{s['charge_name']}: document \"{d['amount']}\", loan record Rs {s['amount']}, {gap}")
+
+    if rule.id == "R06":
+        out.append(f"allowed difference: Rs {allowed:g}")
+    says = {"R06": "charges in the document with another amount or not in the loan record",
+            "R07": "third-party charges that the document does not show as paid to a third party",
+            "R08": "charges of the loan record that the document does not list"}
+    return out + [f"{says[rule.id]}: {bad or 'none'}"]
 
 def compare_schedule(rule, ext, facts):
     rows = ext["schedule"]
     if not rows:
         return ["repayment table with one row per instalment: none found in the document"]
-    dated = sum(bool(r["due_date"]) for r in rows)
     out = [f"repayment table in the document: {len(rows)} rows, instalment {rows[0]['instalment_no']} "
-           f"to {rows[-1]['instalment_no']}, {dated} of them with a due date"]
+           f"to {rows[-1]['instalment_no']}"]
+    if not rule.tolerance:       #only R04 is about the dates, R05 is about the amounts
+        dated = sum(bool(r["due_date"]) for r in rows)
+        some = "each" if dated == len(rows) else f"{dated or 'none'} of them"
+        out[0] += f", {some} with a due date"
     if facts is None:
         return out
     stored = {r["instalment_no"]: r["amount"] for r in facts["schedule"]}
     missing = set(stored) - {r["instalment_no"] for r in rows}
-    out.append(f"loan term in the loan record: {len(stored)} instalments, {len(missing)} of them are missing "
-               "in the table")
+    gone = f"{len(missing)} of them are missing in the table" if missing else "all of them are in the table"
+    out.append(f"loan term in the loan record: {len(stored)} instalments, {gone}")
     if not rule.tolerance:
         return out
     wrong = []
@@ -196,7 +216,8 @@ def compare_schedule(rule, ext, facts):
         if s is None or abs(number(r["amount"]) - s) > Decimal(str(rule.tolerance.value)):
             wrong.append(f"instalment {r['instalment_no']}: document {r['amount']}, "
                          f"loan record {s or 'no such row'}")
-    out.append(f"rows that differ by more than Rs {rule.tolerance.value:g}: {len(wrong)}")
+    out.append(f"instalments with another amount than in the loan record (more than Rs "
+               f"{rule.tolerance.value:g} off): {len(wrong) or 'none'}")
     return out + wrong[:5]
 
 
