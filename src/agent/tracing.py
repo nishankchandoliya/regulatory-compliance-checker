@@ -17,6 +17,7 @@ import uuid
 from contextlib import contextmanager
 
 from src.config import ROOT, settings
+from src.guardrails.pii import mask, mask_all
 
 cfg = settings["tracing"]
 DIR = ROOT / "data" / "cache" / "traces"
@@ -27,8 +28,8 @@ _client = None
 _lock = threading.Lock()
 
 class Trace:
-    def __init__(self, data):
-        self.id = uuid.uuid4().hex      # 32 hex digits, the form langfuse wants
+    def __init__(self, data, trace_id=None):
+        self.id = trace_id or uuid.uuid4().hex      # 32 hex digits, the form langfuse wants
         self.data = data
         self.steps = []
         self.remote = send_it(self.id, data)
@@ -56,7 +57,8 @@ def remote_start(t, name, kind, given, first):
         return None
     try:
         where = {"trace_id": t.id} if first else None     # later steps find their parent by themselves
-        cm = client().start_as_current_observation(name=name, as_type=kind, input=given, trace_context=where)
+        cm = client().start_as_current_observation(name=name, as_type=kind, input=mask_all(given),
+                                                            trace_context=where)
         return cm, cm.__enter__()
     except Exception as e:
         log.warning("langfuse does not work, this trace is only local: %s", e)
@@ -77,7 +79,7 @@ def remote_end(opened, kind, out, error):
     if error:
         extra.update(level="ERROR", status_message=error)
     try:
-        obs.update(output=out.get("output"), metadata=more, **extra)
+        obs.update(output=mask_all(out.get("output")), metadata=more, **extra)
         cm.__exit__(None, None, None)
     except Exception as e:
         log.warning("langfuse did not take a step: %s", e)
@@ -98,7 +100,7 @@ def step(name, kind="span", given=None):
     try:
         yield out
     except BaseException as e:
-        error = f"{type(e).__name__}: {e}"[:300]
+        error = mask(f"{type(e).__name__}: {e}"[:300])
         raise
     finally:
         seconds = round(time.time() - t0, 3)
@@ -111,8 +113,8 @@ def step(name, kind="span", given=None):
 
 
 @contextmanager
-def trace(name, data, given=None):
-    t = Trace(data)
+def trace(name, data, given=None, trace_id=None):
+    t = Trace(data, trace_id)
     token = _now.set((t, None))
     try:
         with step(name, given=given) as out:

@@ -113,7 +113,7 @@ def fake_model(monkeypatch, tmp_path, words):
     monkeypatch.setattr(llm, "CACHE_DIR", tmp_path)
     monkeypatch.setitem(llm.BACKENDS, "ollama", backend)
     doc = {"sha256": "x", "pages": 1, "blocks": [block("text", DOC)], "raw": DOC}
-    monkeypatch.setattr(ex, "parse_doc", lambda path: doc)
+    monkeypatch.setattr(ex, "read_doc", lambda path: doc)
     return prompts, texts
 
 GOOD = json.dumps(found(apr=("(APR) | 27.4%", "27.4%")))
@@ -139,7 +139,7 @@ def test_bad_json_twice_is_logged_not_hidden(fake_model):
 def test_fees_are_only_asked_when_the_part_has_an_amount(fake_model, monkeypatch):
     prompts, texts = fake_model
     doc = {"sha256": "y", "pages": 1, "blocks": [block("text", "Courts of Pune")], "raw": ""}
-    monkeypatch.setattr(ex, "parse_doc", lambda path: doc)
+    monkeypatch.setattr(ex, "read_doc", lambda path: doc)
     texts.append(json.dumps(found()))
     out = ex.extract("some.pdf")
     assert len(prompts) == 1 and out["fees"] == [] and not any(out["fields"].values())

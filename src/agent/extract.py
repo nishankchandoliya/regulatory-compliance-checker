@@ -20,6 +20,7 @@ from src.agent import llm
 from src.agent.rules import squash
 from src.agent.schemas import FIELDS, Fees, Fields, ScheduleRow
 from src.config import ROOT, settings
+from src.guardrails.injection import read_doc
 from src.ingest.download import sha256_bytes
 
 cfg = settings["extract"]
@@ -37,8 +38,9 @@ def text_layer(path):
         from bs4 import BeautifulSoup
         return BeautifulSoup(path.read_text(), "lxml").get_text(" ")
     import pypdfium2
-    pdf = pypdfium2.PdfDocument(str(path))
-    return "\n".join(pdf[i].get_textpage().get_text_range() for i in range(len(pdf)))
+    from docling.utils.locks import pypdfium2_lock
+    with pypdfium2_lock, pypdfium2.PdfDocument(str(path)) as pdf:
+        return "\n".join(pdf[i].get_textpage().get_text_range() for i in range(len(pdf)))
 
 def table_rows(item):
     # a merged cell sits at several places of the grid, print it once. empty cells stay, they show
@@ -75,6 +77,10 @@ def parse_doc(path):
     PARSED.mkdir(parents=True, exist_ok=True)
     cache.write_text(json.dumps(out, ensure_ascii=False))
     return out
+
+def parsed_text(sha):
+    """blocks of a document that was parsed before, by its hash"""
+    return json.loads((PARSED / f"{sha}.json").read_text())["blocks"]
 
 _converter = None
 
@@ -331,7 +337,7 @@ def add_table_fees(fees, table):
 def extract(path, data="public", use_cache=True):
     """data says what is in the document (see llm.call). fields are never guessed: None means that
     the document does not show it, or that the check threw the answer away (then see dropped)"""
-    doc = parse_doc(path)
+    doc = read_doc(path)
     parts = split_parts(doc["blocks"], cfg["part_tokens"])
     t0 = time.perf_counter()
     answers, fee_lists, errors = [], [], []

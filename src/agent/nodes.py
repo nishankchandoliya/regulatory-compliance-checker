@@ -17,6 +17,7 @@ from src.agent.rules import DOC_TYPES, load_paragraphs, rules_for
 from src.agent.schemas import Quote, Strict
 from src.config import ROOT, database_url, settings
 from src.db.loan_facts import load_loan
+from src.guardrails.injection import read_doc
 
 cfg = settings["agent"]
 JUDGE = (ROOT / "src" / "agent" / "prompts" / "judge.txt").read_text()
@@ -52,16 +53,17 @@ def timed(name):
 TITLES = {"kfs": r"key facts? statement", "sanction_letter": r"sanction letter",
           "loan_agreement": r"loan agreement|agreement for loan"}
 
-def guess_type(blocks):
-    """the title that comes first near the start of the document"""
-    top = " ".join(b["text"] for b in blocks)[:1500].lower()
+def guess_type(blocks, raw=""):
+    """the title that comes first near the start of the document. the parser can take a title for a page
+    header and drop it, the plain text (raw) still has it"""
+    top = re.sub(r"\s+", " ", raw[:1500] or " ".join(b["text"] for b in blocks)[:1500]).lower()
     found = [(m.start(), t) for t, pat in TITLES.items() if (m := re.search(pat, top))]
     return min(found)[1] if found else None
 
 @timed("parse")
 def parse(state):
-    doc = ex.parse_doc(state["path"])
-    kind = state.get("doc_type") or guess_type(doc["blocks"])
+    doc = read_doc(state["path"])       # without hidden words and instructions, see injection.py
+    kind = state.get("doc_type") or guess_type(doc["blocks"], doc["raw"])
     if kind not in DOC_TYPES:
         raise ValueError(f"can not tell what kind of document this is, pass one of {', '.join(DOC_TYPES)}")
     return {"doc": doc, "doc_type": kind}

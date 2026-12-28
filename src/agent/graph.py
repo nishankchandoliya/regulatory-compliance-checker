@@ -60,7 +60,8 @@ def build():
     g.add_edge("aggregate", END)
     return g.compile()
 
-def check(path, loan_id=None, data="private", doc_type=None, digital=None, judge="judge", use_cache=True):
+def check(path, loan_id=None, data="private", doc_type=None, digital=None, judge="judge", use_cache=True,
+          trace_id=None):
     """returns (report, steps), steps is the list from tracing.py. data is private unless the caller says
     otherwise, so a real document can not go to the free api by accident"""
     llm.check_data(llm.cfg["roles"][judge]["provider"], data)     # fail now, not after minutes of reading
@@ -69,7 +70,8 @@ def check(path, loan_id=None, data="private", doc_type=None, digital=None, judge
     if doc_type:
         start["doc_type"] = doc_type
     name = Path(path).name
-    with tracing.trace("check", data, {"file": name, "loan_id": loan_id, "judge": judge}) as (t, seen):
+    with tracing.trace("check", data, {"file": name, "loan_id": loan_id, "judge": judge},
+                       trace_id) as (t, seen):
         end = build().invoke(start, {"max_concurrency": settings["agent"]["concurrency"]})
         seen["output"] = end["report"]["summary"]
     # the id is in the report, so the trace of a report can be found again

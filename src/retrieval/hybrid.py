@@ -137,7 +137,8 @@ def retrieve(query, mode="hybrid_rerank", k=None, rule=None, current_only=True):
             ms["rerank"] = (time.perf_counter() - t3) * 1000
 
     ms["total"] = (time.perf_counter() - t0) * 1000
-    log.info("mode=%s ms=%s query=%r", mode, {a: round(b, 1) for a, b in ms.items()}, query[:80])
+    # no text of the question here, it can hold personal data
+    log.info("mode=%s ms=%s", mode, {a: round(b, 1) for a, b in ms.items()})
     return {"query": query, "mode": mode, "hits": hits, "ms": ms}
 
 

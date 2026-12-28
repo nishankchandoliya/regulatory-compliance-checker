@@ -8,6 +8,7 @@ from pathlib import Path
 from src.agent import llm
 from src.agent.rules import RULES_PATH, load_catalog, load_paragraphs
 from src.config import ROOT, SETTINGS_PATH
+from src.guardrails import citations
 
 PROMPTS = ROOT / "src" / "agent" / "prompts"
 DECISIONS = ("violation", "compliant", "not_enough_information", "not_applicable")
@@ -28,16 +29,20 @@ CATALOG = load_catalog()
 def build_report(state):
     paras = load_paragraphs()
     found = {f["rule_id"]: f for f in state["findings"]}
+    source = citations.doc_source(state["doc"])
     results = []
     for r in CATALOG.rules:
         para = paras[(r.source.para_id, r.source.version_tag)]
         row = {"rule_id": r.id, "name": r.name, "severity": r.severity,
                "decision": "not_applicable", "reason": "", "quote": "", "compared": [], "error": None,
                "citation": {"para_id": r.source.para_id, "version": r.source.version_tag,
-                            "direction": para["direction"], "url": para["source_url"]}}
+                            "direction": para["direction"], "url": para["source_url"],
+                            "text": para["text"]}}
         f = found.get(r.id)
         if f:
             row.update({k: f[k] for k in ("decision", "reason", "quote", "compared", "error")})
+        if bad := citations.problem(row, para, source):
+            row.update(decision=None, error=f"dropped by the citation check: {bad}")
         results.append(row)
 
     ext = state["ext"]
@@ -57,5 +62,8 @@ def build_report(state):
         "results": results,
         "fields": {k: v and v["value"] for k, v in ext["fields"].items()},
         "extract_errors": ext["errors"],
+        # text that was meant for the checker and not for the borrower. a reason to look at the document
+        # closely
+        "flags": state["doc"].get("flags", []),
         "disclaimer": "Automatic check, not legal advice. A person has to look at every result",
     }

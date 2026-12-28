@@ -51,7 +51,7 @@ def judge(monkeypatch):
     fields = dict.fromkeys(nodes.ex.FIELDS)
     fields["cooling_off"] = {"value": "5 days", "quote": "5 days", "part": 1, "also": []}
     ext = {"fields": fields, "fees": [], "schedule": [], "errors": [], "dropped": []}
-    fake = {"text": "the paragraph", "direction": "d", "source_url": "u"}
+    fake = {"text": "the paragraph", "direction": "d", "source_url": "u", "is_current": True}
     paras = {(r.source.para_id, r.source.version_tag): fake for r in R.load_rules()}
     monkeypatch.setattr(nodes.llm, "call", j.call)
     monkeypatch.setattr(nodes.ex, "extract", lambda path, data, use_cache: ext)
@@ -200,6 +200,10 @@ def test_kind_of_document():
     assert nodes.guess_type(b("Key Facts Statement", "part of the loan agreement")) == "kfs"
     assert nodes.guess_type(b("PERSONAL LOAN AGREEMENT", "Key Fact Statement: annex")) == "loan_agreement"
     assert nodes.guess_type(b("Dear customer")) is None
+    # the title is missing in the blocks
+    letter = b("Parijat Finance Limited", "read this together with the loan agreement")
+    assert nodes.guess_type(letter, "Parijat Finance Limited SANCTION\nLETTER read this ... loan agreement") \
+        == "sanction_letter"
 
 def test_lines_about():
     doc = {"blocks": [{"kind": "text", "text": "Issued in April"},

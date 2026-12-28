@@ -19,6 +19,8 @@ llm:
     judge_small: {provider: ollama, model: "qwen3.5:4b-q4_K_M"}   # small side of the model ablation
     sql: {provider: gemini_free, model: gemma-4-31b-it}            # question to sql
     sql_small: {provider: ollama, model: "qwen3.5:4b-q4_K_M"}      # the other side of the sql comparison
+    ask: {provider: gemini_free, model: gemma-4-31b-it}            # questions about the rules
+    ask_small: {provider: ollama, model: "qwen3.5:4b-q4_K_M"}      # the same for a private question
     draft: {provider: gemini_free, model: gemma-4-31b-it}
 
   # $0 guard: only these models can be called. price is per 1M tokens and must stay 0
@@ -95,6 +97,15 @@ agent:
   max_line_chars: 3600      # document text in one judge prompt, about 900 tokens. only long agreements need it
   judge_max_tokens: 500
   b1_max_tokens: 5000       # baseline with one prompt: up to 21 decisions in one answer
+
+ask:
+  passages: 5
+  max_tokens: 700
+
+api:
+  max_upload_mb: 10
+  keep_uploads: false       # the pdf is deleted after its check. the text we read out of it stays in data/processed
+  url: http://localhost:8000      # where the ui finds the api, the env variable API_URL wins
 
 tracing:
   langfuse: true            # needs the LANGFUSE_ keys in .env, without them traces are only local files
