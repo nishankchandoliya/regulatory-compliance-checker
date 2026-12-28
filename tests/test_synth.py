@@ -114,8 +114,8 @@ def test_labels_agree_with_the_comparison_code(made, conn):
         if want.get("R03") in ("violation", "compliant"):
             shown = marked(html)["apr"].split("|")[-1].strip(" %")
             ext["fields"]["apr"] = {"value": shown, "quote": shown}
-            gap = facts_for(rules["R03"], ext, facts)[-1].split()
-            assert (float(gap[1]) > float(gap[-1])) == (want["R03"] == "violation"), row
+            said = facts_for(rules["R03"], ext, facts)[-1]
+            assert said.endswith("too big") == (want["R03"] == "violation"), row
             checked["R03"] += 1
     assert min(checked["R03"], checked["R05"], checked["R06"]) > 90, checked
 

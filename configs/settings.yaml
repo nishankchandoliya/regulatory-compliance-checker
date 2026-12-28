@@ -13,7 +13,9 @@ llm:
   # which provider and model each role uses. switching to a paid model later is a change here
   roles:
     extract: {provider: ollama, model: "qwen3.5:4b-q4_K_M"}
-    judge: {provider: gemini_free, model: gemma-4-31b-it}
+    # 26b is as good as 31b here (F1 0.98 and 0.97 on the same 15 dev documents) and the free api answers it
+    # about twice as often
+    judge: {provider: gemini_free, model: gemma-4-26b-a4b-it}
     judge_small: {provider: ollama, model: "qwen3.5:4b-q4_K_M"}   # small side of the model ablation
     sql: {provider: gemini_free, model: gemma-4-31b-it}            # question to sql
     sql_small: {provider: ollama, model: "qwen3.5:4b-q4_K_M"}      # the other side of the sql comparison
@@ -23,7 +25,7 @@ llm:
   free_models:
     "qwen3.5:4b-q4_K_M": {price_in: 0.0, price_out: 0.0}
     gemma-4-31b-it: {price_in: 0.0, price_out: 0.0}
-    gemma-4-26b-a4b-it: {price_in: 0.0, price_out: 0.0}   # fallback if 31b gets cut
+    gemma-4-26b-a4b-it: {price_in: 0.0, price_out: 0.0}
 
   # data guard: what each provider is allowed to see
   allowed_data:

@@ -1,0 +1,651 @@
+{
+ "docs": 90,
+ "pairs": 1154,
+ "tp": 150,
+ "fp": 0,
+ "fn": 0,
+ "precision": 1.0,
+ "recall": 1.0,
+ "f1": 1.0,
+ "f1_ci": [
+  1.0,
+  1.0
+ ],
+ "documents_all_right": [
+  84,
+  90
+ ],
+ "citation": [
+  150,
+  150
+ ],
+ "evidence": [
+  93,
+  113
+ ],
+ "no_decision": 2,
+ "nei_rate": [
+  20,
+  1154
+ ],
+ "confusion": {
+  "violation": {
+   "violation": 150,
+   "compliant": 0,
+   "not_enough_information": 0,
+   "no decision": 0
+  },
+  "compliant": {
+   "violation": 0,
+   "compliant": 978,
+   "not_enough_information": 0,
+   "no decision": 2
+  },
+  "not_enough_information": {
+   "violation": 0,
+   "compliant": 4,
+   "not_enough_information": 20,
+   "no decision": 0
+  }
+ },
+ "by_kind": {
+  "kfs": {
+   "docs": 58,
+   "pairs": 1009,
+   "tp": 104,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ]
+  },
+  "sanction_letter": {
+   "docs": 15,
+   "pairs": 56,
+   "tp": 21,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ]
+  },
+  "loan_agreement": {
+   "docs": 17,
+   "pairs": 89,
+   "tp": 25,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "by_type": {
+  "text": {
+   "docs": 90,
+   "pairs": 581,
+   "tp": 78,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ]
+  },
+  "number": {
+   "docs": 57,
+   "pairs": 91,
+   "tp": 12,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ]
+  },
+  "cross_check": {
+   "docs": 72,
+   "pairs": 482,
+   "tp": 60,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "by_rule": {
+  "R01": {
+   "name": "kfs_validity_period",
+   "docs": 57,
+   "pairs": 57,
+   "tp": 6,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.6096569663469354,
+    0.9999999999999999
+   ]
+  },
+  "R02": {
+   "name": "kfs_apr_shown",
+   "docs": 57,
+   "pairs": 57,
+   "tp": 6,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.6096569663469354,
+    0.9999999999999999
+   ]
+  },
+  "R03": {
+   "name": "apr_matches_computed",
+   "docs": 57,
+   "pairs": 57,
+   "tp": 6,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.6096569663469354,
+    0.9999999999999999
+   ]
+  },
+  "R04": {
+   "name": "kfs_schedule_shown",
+   "docs": 57,
+   "pairs": 57,
+   "tp": 6,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.6096569663469354,
+    0.9999999999999999
+   ]
+  },
+  "R05": {
+   "name": "schedule_matches_db",
+   "docs": 57,
+   "pairs": 57,
+   "tp": 6,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.6096569663469354,
+    0.9999999999999999
+   ]
+  },
+  "R06": {
+   "name": "fees_match_db",
+   "docs": 57,
+   "pairs": 57,
+   "tp": 6,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.6096569663469354,
+    0.9999999999999999
+   ]
+  },
+  "R07": {
+   "name": "third_party_charges_separate",
+   "docs": 57,
+   "pairs": 57,
+   "tp": 6,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.6096569663469354,
+    0.9999999999999999
+   ]
+  },
+  "R08": {
+   "name": "no_charge_outside_kfs",
+   "docs": 57,
+   "pairs": 57,
+   "tp": 6,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.6096569663469354,
+    0.9999999999999999
+   ]
+  },
+  "R09": {
+   "name": "penal_charges_disclosed",
+   "docs": 74,
+   "pairs": 74,
+   "tp": 6,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.6096569663469354,
+    0.9999999999999999
+   ]
+  },
+  "R10": {
+   "name": "no_penal_interest",
+   "docs": 74,
+   "pairs": 74,
+   "tp": 6,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.6096569663469354,
+    0.9999999999999999
+   ]
+  },
+  "R11": {
+   "name": "cooling_off_stated",
+   "docs": 34,
+   "pairs": 34,
+   "tp": 6,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.6096569663469354,
+    0.9999999999999999
+   ]
+  },
+  "R12": {
+   "name": "cooling_off_matches_db",
+   "docs": 34,
+   "pairs": 34,
+   "tp": 6,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.6096569663469354,
+    0.9999999999999999
+   ]
+  },
+  "R13": {
+   "name": "grievance_officer_in_kfs",
+   "docs": 34,
+   "pairs": 34,
+   "tp": 6,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.6096569663469354,
+    0.9999999999999999
+   ]
+  },
+  "R14": {
+   "name": "grievance_contact_matches_db",
+   "docs": 57,
+   "pairs": 57,
+   "tp": 6,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.6096569663469354,
+    0.9999999999999999
+   ]
+  },
+  "R15": {
+   "name": "lender_named_on_kfs",
+   "docs": 34,
+   "pairs": 34,
+   "tp": 6,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.6096569663469354,
+    0.9999999999999999
+   ]
+  },
+  "R16": {
+   "name": "kfs_proposal_number",
+   "docs": 57,
+   "pairs": 57,
+   "tp": 6,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.6096569663469354,
+    0.9999999999999999
+   ]
+  },
+  "R17": {
+   "name": "kfs_acknowledgement",
+   "docs": 57,
+   "pairs": 57,
+   "tp": 6,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.6096569663469354,
+    0.9999999999999999
+   ]
+  },
+  "R18": {
+   "name": "prepayment_charges_stated",
+   "docs": 33,
+   "pairs": 33,
+   "tp": 6,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.6096569663469354,
+    0.9999999999999999
+   ]
+  },
+  "R19": {
+   "name": "no_prepayment_charge_floating",
+   "docs": 33,
+   "pairs": 33,
+   "tp": 6,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.6096569663469354,
+    0.9999999999999999
+   ]
+  },
+  "R20": {
+   "name": "no_prepayment_charge_floating_old",
+   "docs": 57,
+   "pairs": 57,
+   "tp": 6,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.6096569663469354,
+    0.9999999999999999
+   ]
+  },
+  "R21": {
+   "name": "loan_terms_match_db",
+   "docs": 57,
+   "pairs": 57,
+   "tp": 6,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.6096569663469354,
+    0.9999999999999999
+   ]
+  },
+  "R22": {
+   "name": "sanction_amount_and_rate",
+   "docs": 15,
+   "pairs": 15,
+   "tp": 6,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.6096569663469354,
+    0.9999999999999999
+   ]
+  },
+  "R23": {
+   "name": "sanction_terms_match_db",
+   "docs": 15,
+   "pairs": 15,
+   "tp": 6,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.6096569663469354,
+    0.9999999999999999
+   ]
+  },
+  "R24": {
+   "name": "kfs_in_agreement",
+   "docs": 16,
+   "pairs": 16,
+   "tp": 6,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.6096569663469354,
+    0.9999999999999999
+   ]
+  },
+  "R25": {
+   "name": "changes_only_prospective",
+   "docs": 17,
+   "pairs": 17,
+   "tp": 6,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.6096569663469354,
+    0.9999999999999999
+   ]
+  }
+ },
+ "false_positives": [],
+ "false_negatives": [],
+ "model": "gemma-4-26b-a4b-it",
+ "version": "6ecfd6287f88",
+ "when": "2026-12-28",
+ "by_use": {
+  "the 30 used for fixes": {
+   "docs": 30,
+   "pairs": 360,
+   "tp": 50,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ]
+  },
+  "the other 60": {
+   "docs": 60,
+   "pairs": 794,
+   "tp": 100,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ]
+  }
+ }
+}

@@ -115,6 +115,22 @@ def test_no_decision_without_evidence(judge, wrong):
     assert not rep["complete"] and rep["summary"]["errors"] == 1 and rep["summary"]["compliant"] == 19
 
 
+def test_compared_values_are_the_quote_when_the_model_gives_none(judge):
+    judge.answer = lambda rid, n: {"quote": ""} if rid == "R12" else {}
+    rep, _ = graph.check(DOC, 1, data="synthetic")
+    r = by_id(rep)["R12"]
+    assert (r["decision"], r["quote"]) == ("compliant", "5 days")
+    assert sum(s[0] == "R12" for s in judge.seen) == 1       # no second try needed
+
+
+def test_answer_cut_twice_is_no_decision(judge):
+    cut = {"raise": llm.CutError("answer was cut at 500 tokens, raise max_tokens")}
+    judge.answer = lambda rid, n: cut if rid == "R02" else {}
+    rep, _ = graph.check(DOC, 1, data="synthetic")
+    r = by_id(rep)["R02"]
+    assert r["decision"] is None and "answer was cut" in r["error"] and not rep["complete"]
+
+
 def test_quote_of_several_lines(judge):
     lines = QUOTE + "\n| 4 | Loan term"
     judge.answer = lambda rid, n: {"quote": lines} if rid == "R02" else {}
@@ -131,6 +147,14 @@ def test_quote_written_in_quotes(judge):
     r = by_id(rep)
     assert r["R11"]["decision"] == "violation" and r["R11"]["quote"] == ""
     assert r["R02"]["decision"] == "compliant" and len(judge.seen) == 20     # nothing is asked twice
+
+
+@pytest.mark.parametrize("quote, want", [
+    ("Fee | (empty) | Rs 100", "Fee |  | Rs 100"), ("a | b\n(41 more rows like this one)", "a | b"),
+    ('"Rs. 500."', "Rs. 500."), ("... charged from the day ...", "charged from the day"), ('""', ""),
+    ("x\n(more lines with these words are left out here)", "x"), ("(iii) Nil", "(iii) Nil")])
+def test_our_own_notes_are_no_quote(quote, want):
+    assert nodes.clean_quote(quote) == want
 
 
 def test_missing_text_needs_no_quote(judge):
@@ -185,6 +209,20 @@ def test_lines_about():
     got = nodes.lines_about(rule, doc, {"fields": {"apr": None}})
     assert got[0] == "APR | (empty) | 17%" and len(got) == 2
     assert "the APR is fixed" in got[1] and len(got[1]) < 720
+
+
+def test_schedule_is_shown_with_its_first_row():
+    table = ["| Instalment No. | Principal | Interest | Instalment |", "| 1 | 900.10 | 99.90 | 1,000 |",
+             "| 2 | 909.10 | 90.90 | 1,000 |"]
+    texts = ["| 2 | Loan amount | Rs 5,000 |", "\n".join(table)]
+    blocks = [{"kind": "table", "page": i, "text": t} for i, t in enumerate(texts)]
+    rows = nodes.ex.read_schedule(blocks)
+    ext = {"fields": dict.fromkeys(nodes.ex.FIELDS), "schedule": [r.model_dump() for r in rows]}
+    rules = {r.id: r for r in R.load_rules()}
+    got = nodes.lines_about(rules["R05"], {"blocks": blocks}, ext)
+    assert got[-2:] == ["1 | 900.10 | 99.90 | 1,000", "(1 more rows like this one)"]
+    assert len(nodes.number_rows({"blocks": blocks})) == 2      #row 2 of the form has a word in it
+    assert "more rows" not in " ".join(nodes.lines_about(rules["R21"], {"blocks": blocks}, ext))
 
 
 def test_telling_words_win_when_there_are_too_many_lines():

@@ -70,10 +70,12 @@ def test_contacts():
 
 def test_apr_right_and_wrong(ext, facts):
     ext["fields"]["apr"] = field("17.07%")
-    assert "difference 0.00" in lines("apr_matches_computed", ext, facts)
+    text = lines("apr_matches_computed", ext, facts)
+    assert "difference 0.00" in text and text.endswith(": fine")
     ext["fields"]["apr"] = field("15%")
     text = lines("apr_matches_computed", ext, facts)
     assert "computed from the loan record: 17.07%" in text and "difference 2.07" in text
+    assert text.endswith("too big")
     ext["fields"]["apr"] = None
     assert "not found" in lines("apr_matches_computed", ext, facts)
 
@@ -132,7 +134,7 @@ def test_plain_fields(ext, facts):
     assert "same: yes" in text
     ext["fields"]["cooling_off"] = field("5 days")
     text = lines("cooling_off_matches_db", ext, facts)
-    assert "difference 2" in text and "allowed difference: 0" in text
+    assert "difference 2, allowed 0: too big" in text
 
 
 def test_without_a_loan(ext):
@@ -147,5 +149,13 @@ def test_loan_terms_have_their_own_limits():
     ext = {"fields": {"loan_amount": {"value": "Rs 90,000"}, "tenure": {"value": "18 months"},
                       "interest_rate": {"value": "16.5% p.a."}}}
     text = "\n".join(C.facts_for(rule, ext, f))
-    assert "difference 0.00, allowed 1" in text and "difference 6, allowed 0" in text
-    assert "allowed 0.01" in text
+    assert "difference 0.00, allowed 1: fine" in text and "difference 6, allowed 0: too big" in text
+    assert "allowed 0.01: fine" in text
+    ext["fields"]["interest_rate"] = {"value": "1.375% per month"}      # not a yearly rate at all
+    assert "16.50\", can not be compared" in "\n".join(C.facts_for(rule, ext, f))
+
+
+@pytest.mark.parametrize("text, want", [("18% p.a. on the monthly reducing balance", 18), ("2% p.m.", None),
+                                        ("24.5%", D("24.5")), ("1.17% per month (floating)", None)])
+def test_only_a_yearly_rate_counts(text, want):
+    assert C.yearly(text) == want

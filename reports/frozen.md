@@ -5,7 +5,7 @@ Frozen on 27 Dec 2026, before any system was run on the test documents. SHA-256 
 - synth_labels.jsonl: 4b3ff4ff0362442c1104d20359aa793ff60affa620ac2eefa57d86e79efe070f
 - synth_docs.csv: 0193410270d831727a8d897cfc595ed60447be70104834d8dd5470f7208d8c2c
 
-`synth_docs.csv` has the hash of every PDF, so a changed document is noticed too. `make synth` compares both files with these hashes at the end
+`synth_docs.csv` has the hash of every PDF, so a changed document is noticed too. `make synth` compares both files with these hashes at the end and `eval/eval_checker.py` does not start on the test set when one of them is different
 
 Rules for the test set (210 documents):
 

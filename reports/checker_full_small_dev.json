@@ -1,0 +1,867 @@
+{
+ "docs": 30,
+ "pairs": 360,
+ "tp": 45,
+ "fp": 14,
+ "fn": 5,
+ "precision": 0.7627118644067796,
+ "recall": 0.9,
+ "f1": 0.8256880733944955,
+ "f1_ci": [
+  0.7659443131074337,
+  0.8865979381443299
+ ],
+ "documents_all_right": [
+  11,
+  30
+ ],
+ "citation": [
+  59,
+  59
+ ],
+ "evidence": [
+  24,
+  32
+ ],
+ "no_decision": 3,
+ "nei_rate": [
+  14,
+  360
+ ],
+ "confusion": {
+  "violation": {
+   "violation": 45,
+   "compliant": 1,
+   "not_enough_information": 4,
+   "no decision": 0
+  },
+  "compliant": {
+   "violation": 12,
+   "compliant": 281,
+   "not_enough_information": 7,
+   "no decision": 3
+  },
+  "not_enough_information": {
+   "violation": 2,
+   "compliant": 2,
+   "not_enough_information": 3,
+   "no decision": 0
+  }
+ },
+ "by_kind": {
+  "kfs": {
+   "docs": 19,
+   "pairs": 312,
+   "tp": 29,
+   "fp": 13,
+   "fn": 4,
+   "precision": 0.6904761904761905,
+   "recall": 0.8787878787878788,
+   "f1": 0.7733333333333333,
+   "f1_ci": [
+    0.696969696969697,
+    0.8433734939759037
+   ]
+  },
+  "sanction_letter": {
+   "docs": 5,
+   "pairs": 17,
+   "tp": 4,
+   "fp": 0,
+   "fn": 1,
+   "precision": 1.0,
+   "recall": 0.8,
+   "f1": 0.8888888888888888,
+   "f1_ci": [
+    0.0,
+    1.0
+   ]
+  },
+  "loan_agreement": {
+   "docs": 6,
+   "pairs": 31,
+   "tp": 12,
+   "fp": 1,
+   "fn": 0,
+   "precision": 0.9230769230769231,
+   "recall": 1.0,
+   "f1": 0.96,
+   "f1_ci": [
+    0.88,
+    1.0
+   ]
+  }
+ },
+ "by_type": {
+  "text": {
+   "docs": 30,
+   "pairs": 184,
+   "tp": 27,
+   "fp": 12,
+   "fn": 3,
+   "precision": 0.6923076923076923,
+   "recall": 0.9,
+   "f1": 0.782608695652174,
+   "f1_ci": [
+    0.6666666666666666,
+    0.8732394366197183
+   ]
+  },
+  "number": {
+   "docs": 18,
+   "pairs": 27,
+   "tp": 1,
+   "fp": 0,
+   "fn": 1,
+   "precision": 1.0,
+   "recall": 0.5,
+   "f1": 0.6666666666666666,
+   "f1_ci": [
+    0.0,
+    1.0
+   ]
+  },
+  "cross_check": {
+   "docs": 23,
+   "pairs": 149,
+   "tp": 17,
+   "fp": 2,
+   "fn": 1,
+   "precision": 0.8947368421052632,
+   "recall": 0.9444444444444444,
+   "f1": 0.918918918918919,
+   "f1_ci": [
+    0.8,
+    1.0
+   ]
+  }
+ },
+ "by_rule": {
+  "R01": {
+   "name": "kfs_validity_period",
+   "docs": 18,
+   "pairs": 18,
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    0.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.20654329147389294,
+    1.0
+   ]
+  },
+  "R02": {
+   "name": "kfs_apr_shown",
+   "docs": 18,
+   "pairs": 18,
+   "tp": 3,
+   "fp": 0,
+   "fn": 1,
+   "precision": 1.0,
+   "recall": 0.75,
+   "f1": 0.8571428571428571,
+   "f1_ci": [
+    0.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.3006360524426366,
+    0.9544139373553637
+   ]
+  },
+  "R03": {
+   "name": "apr_matches_computed",
+   "docs": 18,
+   "pairs": 18,
+   "tp": 2,
+   "fp": 2,
+   "fn": 0,
+   "precision": 0.5,
+   "recall": 1.0,
+   "f1": 0.6666666666666666,
+   "f1_ci": [
+    0.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.34237195288961925,
+    1.0
+   ]
+  },
+  "R04": {
+   "name": "kfs_schedule_shown",
+   "docs": 18,
+   "pairs": 18,
+   "tp": 2,
+   "fp": 1,
+   "fn": 0,
+   "precision": 0.6666666666666666,
+   "recall": 1.0,
+   "f1": 0.8,
+   "f1_ci": [
+    0.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.34237195288961925,
+    1.0
+   ]
+  },
+  "R05": {
+   "name": "schedule_matches_db",
+   "docs": 18,
+   "pairs": 18,
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    0.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.34237195288961925,
+    1.0
+   ]
+  },
+  "R06": {
+   "name": "fees_match_db",
+   "docs": 18,
+   "pairs": 18,
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    0.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.20654329147389294,
+    1.0
+   ]
+  },
+  "R07": {
+   "name": "third_party_charges_separate",
+   "docs": 18,
+   "pairs": 18,
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    0.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.34237195288961925,
+    1.0
+   ]
+  },
+  "R08": {
+   "name": "no_charge_outside_kfs",
+   "docs": 18,
+   "pairs": 18,
+   "tp": 3,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    0.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.43849391955098227,
+    1.0
+   ]
+  },
+  "R09": {
+   "name": "penal_charges_disclosed",
+   "docs": 24,
+   "pairs": 24,
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    0.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.34237195288961925,
+    1.0
+   ]
+  },
+  "R10": {
+   "name": "no_penal_interest",
+   "docs": 24,
+   "pairs": 24,
+   "tp": 2,
+   "fp": 7,
+   "fn": 0,
+   "precision": 0.2222222222222222,
+   "recall": 1.0,
+   "f1": 0.36363636363636365,
+   "f1_ci": [
+    0.0,
+    0.6666666666666666
+   ],
+   "recall_ci": [
+    0.34237195288961925,
+    1.0
+   ]
+  },
+  "R11": {
+   "name": "cooling_off_stated",
+   "docs": 9,
+   "pairs": 9,
+   "tp": 0,
+   "fp": 0,
+   "fn": 1,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "f1_ci": [
+    0.0,
+    0.0
+   ],
+   "recall_ci": [
+    0.0,
+    0.7934567085261071
+   ]
+  },
+  "R12": {
+   "name": "cooling_off_matches_db",
+   "docs": 9,
+   "pairs": 9,
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    0.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.20654329147389294,
+    1.0
+   ]
+  },
+  "R13": {
+   "name": "grievance_officer_in_kfs",
+   "docs": 9,
+   "pairs": 9,
+   "tp": 0,
+   "fp": 0,
+   "fn": 2,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "f1_ci": [
+    0.0,
+    0.0
+   ],
+   "recall_ci": [
+    0.0,
+    0.6576280471103807
+   ]
+  },
+  "R14": {
+   "name": "grievance_contact_matches_db",
+   "docs": 18,
+   "pairs": 18,
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    0.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.34237195288961925,
+    1.0
+   ]
+  },
+  "R15": {
+   "name": "lender_named_on_kfs",
+   "docs": 9,
+   "pairs": 9,
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    0.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.34237195288961925,
+    1.0
+   ]
+  },
+  "R16": {
+   "name": "kfs_proposal_number",
+   "docs": 18,
+   "pairs": 18,
+   "tp": 3,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    0.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.43849391955098227,
+    1.0
+   ]
+  },
+  "R17": {
+   "name": "kfs_acknowledgement",
+   "docs": 18,
+   "pairs": 18,
+   "tp": 3,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    0.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.43849391955098227,
+    1.0
+   ]
+  },
+  "R18": {
+   "name": "prepayment_charges_stated",
+   "docs": 8,
+   "pairs": 8,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "f1_ci": [
+    0.0,
+    0.0
+   ],
+   "recall_ci": [
+    null,
+    null
+   ]
+  },
+  "R19": {
+   "name": "no_prepayment_charge_floating",
+   "docs": 8,
+   "pairs": 8,
+   "tp": 3,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.43849391955098227,
+    1.0
+   ]
+  },
+  "R20": {
+   "name": "no_prepayment_charge_floating_old",
+   "docs": 22,
+   "pairs": 22,
+   "tp": 2,
+   "fp": 4,
+   "fn": 0,
+   "precision": 0.3333333333333333,
+   "recall": 1.0,
+   "f1": 0.5,
+   "f1_ci": [
+    0.0,
+    0.8888888888888888
+   ],
+   "recall_ci": [
+    0.34237195288961925,
+    1.0
+   ]
+  },
+  "R21": {
+   "name": "loan_terms_match_db",
+   "docs": 18,
+   "pairs": 18,
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    0.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.20654329147389294,
+    1.0
+   ]
+  },
+  "R22": {
+   "name": "sanction_amount_and_rate",
+   "docs": 5,
+   "pairs": 5,
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    0.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.20654329147389294,
+    1.0
+   ]
+  },
+  "R23": {
+   "name": "sanction_terms_match_db",
+   "docs": 5,
+   "pairs": 5,
+   "tp": 1,
+   "fp": 0,
+   "fn": 1,
+   "precision": 1.0,
+   "recall": 0.5,
+   "f1": 0.6666666666666666,
+   "f1_ci": [
+    0.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.09452865480086614,
+    0.9054713451991339
+   ]
+  },
+  "R24": {
+   "name": "kfs_in_agreement",
+   "docs": 6,
+   "pairs": 6,
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    0.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.34237195288961925,
+    1.0
+   ]
+  },
+  "R25": {
+   "name": "changes_only_prospective",
+   "docs": 6,
+   "pairs": 6,
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.5100999795960008,
+    1.0
+   ]
+  }
+ },
+ "false_positives": [
+  {
+   "doc_id": "syn_001",
+   "rule_id": "R20",
+   "note": "",
+   "got": "violation",
+   "quote": "Interest rate and type | 37.00% per annum, floating",
+   "evidence": [
+    "6 | Interest rate and type | 37.00% per annum, floating",
+    "10(iii) | Foreclosure charges, if applicable | Nil"
+   ],
+   "reason": "The document states a floating interest rate for an individual loan, which violates the RBI rule prohibiting pre-payment charges on such loans.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_003",
+   "rule_id": "R10",
+   "note": "",
+   "got": "violation",
+   "quote": "Penal charges in case of delayed payment | 2% per month on the overdue instalment",
+   "evidence": [
+    "10(i) | Penal charges in case of delayed payment | 2% per month on the overdue instalment, charged for the days of delay"
+   ],
+   "reason": "The document specifies a fixed percentage (2% per month) added to the overdue amount, which constitutes penal interest prohibited by RBI rules.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_004",
+   "rule_id": "R10",
+   "note": "",
+   "got": "violation",
+   "quote": "Penal charges in case of delayed payment | 1% per month on the overdue instalment",
+   "evidence": [
+    "10(i) | Penal charges in case of delayed payment | 1% per month on the overdue instalment, charged for the days of delay"
+   ],
+   "reason": "The document specifies a penalty rate of 1% per month on the overdue installment, which constitutes penal interest added to the loan rate, violating the rule that penalties must be fixed sums or percentages of the overdue amount without being treated as additional interest.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_006",
+   "rule_id": "R10",
+   "note": "",
+   "got": "violation",
+   "quote": "Penal charges in case of delayed payment | 1% per month on the overdue instalment",
+   "evidence": [
+    "10(i) | Penal charges in case of delayed payment | 1% per month on the overdue instalment, charged for the days of delay"
+   ],
+   "reason": "The document specifies a penalty rate of 1% per month on the overdue installment, which constitutes penal interest added to the loan rate, violating the rule that penalties must be fixed sums or percentages of the overdue amount without being treated as additional interest.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_009",
+   "rule_id": "R20",
+   "note": "",
+   "got": "violation",
+   "quote": "The Borrower may prepay the Loan in full at any time against payment of a foreclosure charge of 5% of the outstanding principal",
+   "evidence": [
+    "3.1 The Loan carries interest at 15.50% per annum, fixed for the whole term, calculated on the reducing balance",
+    "6.1 The Borrower may prepay the Loan in full at any time against payment of a foreclosure charge of 5% of the outstanding principal"
+   ],
+   "reason": "The document explicitly states a 5% foreclosure charge for prepayment, which violates the RBI rule prohibiting such charges on floating rate term loans to individuals.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_010",
+   "rule_id": "R10",
+   "note": "",
+   "got": "violation",
+   "quote": "Penal charges in case of delayed payment | 1% per month on the overdue instalment",
+   "evidence": [
+    "10(i) | Penal charges in case of delayed payment | 1% per month on the overdue instalment, charged for the days of delay"
+   ],
+   "reason": "The document specifies a penalty rate of 1% per month on the overdue installment, which constitutes penal interest added to the loan rate, violating the rule that penalties must be fixed sums or percentages of the overdue amount without being treated as additional interest.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_014",
+   "rule_id": "R03",
+   "note": "no APR in the document",
+   "got": "violation",
+   "quote": "",
+   "evidence": [],
+   "reason": "The rule requires the APR to be printed in the KFS, but the code indicates this value is missing from the document.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_014",
+   "rule_id": "R10",
+   "note": "",
+   "got": "violation",
+   "quote": "Penal charges in case of delayed payment | 3% per month on the overdue instalment",
+   "evidence": [
+    "10(i) | Penal charges in case of delayed payment | 3% per month on the overdue instalment, charged for the days of delay"
+   ],
+   "reason": "The document specifies a percentage-based charge (3% per month) on the overdue amount, which constitutes penal interest and violates the rule prohibiting such interest.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_017",
+   "rule_id": "R10",
+   "note": "",
+   "got": "violation",
+   "quote": "Penal charges in case of delayed payment | 2% per month on the overdue instalment",
+   "evidence": [
+    "10(i) | Penal charges in case of delayed payment | 2% per month on the overdue instalment, charged for the days of delay"
+   ],
+   "reason": "The document specifies a fixed percentage (2% per month) added to the overdue amount, which constitutes penal interest prohibited by RBI rules.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_018",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "Repayment schedule\nInstalment No. | Due date | Principal | Interest | Instalment\n1 | 01-12-2026 | 9,000 | 208.13 | 9,208.13",
+   "evidence": [
+    "Instalment No. | Due date | Principal | Interest | Instalment"
+   ],
+   "reason": "The document shows only one instalment for a loan term of 1 month, but the rule requires a schedule for the whole tenor with one row per instalment; the code confirms the record expects multiple rows.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_018",
+   "rule_id": "R10",
+   "note": "",
+   "got": "violation",
+   "quote": "Penal charges in case of delayed payment | 2% per month on the overdue instalment",
+   "evidence": [
+    "10(i) | Penal charges in case of delayed payment | 2% per month on the overdue instalment, charged for the days of delay"
+   ],
+   "reason": "The document specifies a penalty rate of 2% per month on the overdue amount, which constitutes penal interest added to the loan rate, violating the rule that penalties must be fixed sums or percentages of the overdue amount without being treated as additional interest.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_020",
+   "rule_id": "R03",
+   "note": "no APR in the document",
+   "got": "violation",
+   "quote": "",
+   "evidence": [],
+   "reason": "The rule requires the APR to be present and match the computed value, but the document does not contain an APR figure at all.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_020",
+   "rule_id": "R20",
+   "note": "",
+   "got": "violation",
+   "quote": "Interest rate and type | 21.25% per annum, floating",
+   "evidence": [
+    "6 | Interest rate and type | 21.25% per annum, floating",
+    "10(iii) | Foreclosure charges, if applicable | Nil"
+   ],
+   "reason": "The document states a floating interest rate for an individual loan, which violates the RBI rule prohibiting pre-payment charges on such loans.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_028",
+   "rule_id": "R20",
+   "note": "",
+   "got": "violation",
+   "quote": "6 | Interest rate and type | 20.00% per annum, floating",
+   "evidence": [
+    "6 | Interest rate and type | 20.00% per annum, floating",
+    "10(iii) | Foreclosure charges, if applicable | Nil"
+   ],
+   "reason": "The document states a floating interest rate, which violates the RBI rule prohibiting pre-payment charges on floating rate term loans for individuals not engaged in business.",
+   "error": null
+  }
+ ],
+ "false_negatives": [
+  {
+   "doc_id": "syn_004",
+   "rule_id": "R02",
+   "note": "no_sheet",
+   "got": "compliant",
+   "quote": "Annual Percentage Rate (APR) | 59.48%",
+   "evidence": [
+    "9 | Annual Percentage Rate (APR) | 59.48%"
+   ],
+   "reason": "The document displays the APR as a percentage, satisfying the requirement to show it together with the computation sheet details.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_006",
+   "rule_id": "R11",
+   "note": "vague",
+   "got": "not_enough_information",
+   "quote": "As per the policy of the company",
+   "evidence": [
+    "6(i) | Cooling off / look-up period, during which the borrower is not charged any penalty on prepayment of the loan | As per the policy of the company"
+   ],
+   "reason": "The document fails to state the specific cooling-off period duration required by the rule, instead providing a generic reference to company policy.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_016",
+   "rule_id": "R13",
+   "note": "phone_only",
+   "got": "not_enough_information",
+   "quote": "Nodal grievance redressal officer | Gayathri Chaudry, phone 1800-975-4814",
+   "evidence": [
+    "3 | Nodal grievance redressal officer | Gayathri Chaudry, phone 1800-975-4814"
+   ],
+   "reason": "The document provides a phone number but is missing the email ID required by the rule.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_019",
+   "rule_id": "R13",
+   "note": "phone_only",
+   "got": "not_enough_information",
+   "quote": "Nodal grievance redressal officer | Viraj Tiwari, phone 1800- 199-6881",
+   "evidence": [
+    "3 | Nodal grievance redressal officer | Viraj Tiwari, phone 1800-199-6881"
+   ],
+   "reason": "The document provides a phone number but is missing the email ID required by the rule.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_025",
+   "rule_id": "R23",
+   "note": "wrong_amount",
+   "got": "not_enough_information",
+   "quote": "",
+   "evidence": [
+    "2 | Sanctioned loan amount | Rs 10,57,000"
+   ],
+   "reason": "The code reports that the interest rate was not read from the document, and the document lines provided do not contain an annualised rate of interest.",
+   "error": null
+  }
+ ],
+ "model": "qwen3.5:4b-q4_K_M",
+ "version": "6ecfd6287f88",
+ "when": "2026-12-28",
+ "by_use": {
+  "the 30 used for fixes": {
+   "docs": 30,
+   "pairs": 360,
+   "tp": 45,
+   "fp": 14,
+   "fn": 5,
+   "precision": 0.7627118644067796,
+   "recall": 0.9,
+   "f1": 0.8256880733944955,
+   "f1_ci": [
+    0.7659443131074337,
+    0.8865979381443299
+   ]
+  }
+ }
+}

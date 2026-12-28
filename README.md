@@ -233,9 +233,9 @@ python -m src.agent.check --doc some.pdf --loan-id 12 --judge judge_small   # pr
 3. one branch per rule, at most 8 at the same time. The paragraph is fetched by its id from the catalog, there is no search
 4. put all findings into one report
 
-What a branch does (`src/agent/nodes.py`): it takes the lines of the document that belong to the topic (`look_for` in the catalog), the RBI paragraph and the values that `src/agent/compare.py` has worked out, for example "difference 0.84 percentage points, allowed difference 0.05". The model does no maths. It answers with a quote, a reason and one of three decisions: `violation`, `compliant` or `not_enough_information`
+What a branch does (`src/agent/nodes.py`): it takes the lines of the document that belong to the topic (`look_for` in the catalog), the RBI paragraph and the values that `src/agent/compare.py` has worked out, for example "difference 0.84 percentage points, allowed difference 0.05: too big". The model does no maths. It answers with a quote, a reason and one of three decisions: `violation`, `compliant` or `not_enough_information`
 
-- The quote must be in the document and the paragraph id must be the right one. A wrong answer gets one second try. After that the rule has no decision and the report says why this happend
+- The quote must be in the document and the paragraph id must be the right one. A wrong answer gets one second try. After that the rule has no decision and the report says why this happend. When compared values fit and the model quotes nothing, the lines that were compared are the quote
 - When the document does not show a value at all there is nothing to compare. The code then answers `not_enough_information` without a model, the rule that asks for the value reports that it is missing. So a KFS without the cooling-off period is one violation (R11) and not two
 - a failed model call is an error in the report and never a decision. Then `complete` is false. Run the same command again, the answers we already have come from the cache
 - `--data` is `private` unless you say otherwise, so a real document can not go to the free API by accident
@@ -289,6 +289,39 @@ Real filled loan documents are private, so the rules are tested on made up ones.
 | test | 210 | 84 | 375 | 4 | 14 |
 
 Every rule is broken 6 times in dev and 15 times in test. Dev and test share no template and no lender, so a system can not score by knowing the layout. The same command gives the same files, byte for byte. `reports/frozen.md` has the hashes and the rules for the test set
+
+## Scoring the checks
+
+```bash
+python -m eval.eval_checker --system full --set dev30              # 30 dev documents, then the scores
+python -m eval.eval_checker --system b1 --set test --estimate      # calls and hours before a run
+eval/run_bg.sh dev python -m eval.eval_checker --system full --set dev   # long runs in the background
+make eval                                                          # scores of all saved runs
+python -m eval.draw_findings --system full --set test              # 50 reported violations with their paragraphs
+```
+
+One item is a document and a rule that applies to it. The scores are precision, recall and F1 for violations: overall, per rule, document type and check type. Next to them are the share of right citations, how well the quote fits the labelled words, a confusion matrix and every false alarm and miss in `reports/checker_*.json`. Intervals come from 1,000 samples of whole documents, becuase decisions inside one document belong together. Two systems are compared on the same documents (F1 difference with an interval and McNemar's test)
+
+Every saved answer keeps the model and a hash of the code, prompts and rules it was made with, so a score never mixes two versions. After a change the documents run again and the answers to prompts that stayed the same come from the cache. The full system runs on the test set one time, the script refuses a second version of it
+
+A right paragraph id does not prove that the paragraph supports the finding. `eval/draw_findings.py` takes 50 random findings and puts the paragraph text next to them, with an empty column for the answer
+
+The baselines in `eval/baselines.py`:
+
+- B0: regular expressions and SQL, no model. Its patterns were written for wording like that of the templates, so its score on synthetic documents says little about real ones
+- B1: one big prompt with the document, all rules, their RBI paragraphs and the loan record
+- B2: one prompt per rule with paragraphs from the search and the same lines of the document the agent gets, plus every row of the repayment table. Nothing is calculated for the model
+
+Results (28 Dec 2026, violations, 95% intervals from samples of whole documents, tables by rule and kind of document in `reports/results.md`):
+
+| System | documents | violations | precision | recall | F1 |
+|---|---|---|---|---|---|
+| B0, code only | 210 test | 375 | 0.61 | 0.95 | 0.74 (0.71 to 0.77) |
+| B0, code only | 90 dev | 150 | 1.00 | 1.00 | 1.00 |
+| full system, Gemma 4 26B | 90 dev | 150 | 1.00 | 1.00 | 1.00 |
+| full system, local Qwen3.5 4B | first 30 of dev | 50 | 0.76 | 0.90 | 0.83 (0.77 to 0.89) |
+
+A score of 1.00 on dev says little. Dev has one template for each kind of document and the prompts and patterns were written while looking at it, B0 falls to 0.74 on the other templates of test. The full system runs on test only once, after all changes are done. `reports/error_analysis.md` has the five most common mistakes on dev and what was changed
 
 ## Pinned versions (8 Dec 2026)
 

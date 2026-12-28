@@ -1,0 +1,3649 @@
+{
+ "docs": 210,
+ "pairs": 2669,
+ "tp": 356,
+ "fp": 230,
+ "fn": 19,
+ "precision": 0.6075085324232082,
+ "recall": 0.9493333333333334,
+ "f1": 0.740894901144641,
+ "f1_ci": [
+  0.7089245495495495,
+  0.7728206713099529
+ ],
+ "documents_all_right": [
+  69,
+  210
+ ],
+ "citation": [
+  586,
+  586
+ ],
+ "evidence": [
+  162,
+  261
+ ],
+ "no_decision": 0,
+ "nei_rate": [
+  74,
+  2669
+ ],
+ "confusion": {
+  "violation": {
+   "violation": 356,
+   "compliant": 17,
+   "not_enough_information": 2,
+   "no decision": 0
+  },
+  "compliant": {
+   "violation": 230,
+   "compliant": 1987,
+   "not_enough_information": 10,
+   "no decision": 0
+  },
+  "not_enough_information": {
+   "violation": 0,
+   "compliant": 5,
+   "not_enough_information": 62,
+   "no decision": 0
+  }
+ },
+ "by_kind": {
+  "kfs": {
+   "docs": 138,
+   "pairs": 2342,
+   "tp": 241,
+   "fp": 207,
+   "fn": 14,
+   "precision": 0.5379464285714286,
+   "recall": 0.9450980392156862,
+   "f1": 0.6856330014224751,
+   "f1_ci": [
+    0.6467794373269813,
+    0.7190196350324478
+   ]
+  },
+  "sanction_letter": {
+   "docs": 34,
+   "pairs": 119,
+   "tp": 50,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ]
+  },
+  "loan_agreement": {
+   "docs": 38,
+   "pairs": 208,
+   "tp": 65,
+   "fp": 23,
+   "fn": 5,
+   "precision": 0.7386363636363636,
+   "recall": 0.9285714285714286,
+   "f1": 0.8227848101265823,
+   "f1_ci": [
+    0.7460250201775626,
+    0.8826889932247711
+   ]
+  }
+ },
+ "by_type": {
+  "text": {
+   "docs": 210,
+   "pairs": 1345,
+   "tp": 190,
+   "fp": 77,
+   "fn": 5,
+   "precision": 0.7116104868913857,
+   "recall": 0.9743589743589743,
+   "f1": 0.8225108225108225,
+   "f1_ci": [
+    0.7805881444890398,
+    0.8584086195922223
+   ]
+  },
+  "number": {
+   "docs": 135,
+   "pairs": 215,
+   "tp": 30,
+   "fp": 62,
+   "fn": 0,
+   "precision": 0.32608695652173914,
+   "recall": 1.0,
+   "f1": 0.4918032786885246,
+   "f1_ci": [
+    0.3853034580098801,
+    0.5882352941176471
+   ]
+  },
+  "cross_check": {
+   "docs": 169,
+   "pairs": 1109,
+   "tp": 136,
+   "fp": 91,
+   "fn": 14,
+   "precision": 0.5991189427312775,
+   "recall": 0.9066666666666666,
+   "f1": 0.7214854111405835,
+   "f1_ci": [
+    0.6782559147776539,
+    0.7634435086604163
+   ]
+  }
+ },
+ "by_rule": {
+  "R01": {
+   "name": "kfs_validity_period",
+   "docs": 129,
+   "pairs": 129,
+   "tp": 15,
+   "fp": 62,
+   "fn": 0,
+   "precision": 0.19480519480519481,
+   "recall": 1.0,
+   "f1": 0.32608695652173914,
+   "f1_ci": [
+    0.2021360661810101,
+    0.4468627876682587
+   ],
+   "recall_ci": [
+    0.7961107336956521,
+    1.0
+   ]
+  },
+  "R02": {
+   "name": "kfs_apr_shown",
+   "docs": 129,
+   "pairs": 129,
+   "tp": 15,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.7961107336956521,
+    1.0
+   ]
+  },
+  "R03": {
+   "name": "apr_matches_computed",
+   "docs": 129,
+   "pairs": 129,
+   "tp": 15,
+   "fp": 51,
+   "fn": 0,
+   "precision": 0.22727272727272727,
+   "recall": 1.0,
+   "f1": 0.37037037037037035,
+   "f1_ci": [
+    0.23907322654462249,
+    0.5
+   ],
+   "recall_ci": [
+    0.7961107336956521,
+    1.0
+   ]
+  },
+  "R04": {
+   "name": "kfs_schedule_shown",
+   "docs": 129,
+   "pairs": 129,
+   "tp": 15,
+   "fp": 50,
+   "fn": 0,
+   "precision": 0.23076923076923078,
+   "recall": 1.0,
+   "f1": 0.375,
+   "f1_ci": [
+    0.22527386541471056,
+    0.5106501182033096
+   ],
+   "recall_ci": [
+    0.7961107336956521,
+    1.0
+   ]
+  },
+  "R05": {
+   "name": "schedule_matches_db",
+   "docs": 129,
+   "pairs": 129,
+   "tp": 13,
+   "fp": 40,
+   "fn": 2,
+   "precision": 0.24528301886792453,
+   "recall": 0.8666666666666667,
+   "f1": 0.38235294117647056,
+   "f1_ci": [
+    0.2332377049180329,
+    0.5195072051236435
+   ],
+   "recall_ci": [
+    0.6211750079348376,
+    0.9626395301086407
+   ]
+  },
+  "R06": {
+   "name": "fees_match_db",
+   "docs": 129,
+   "pairs": 129,
+   "tp": 7,
+   "fp": 0,
+   "fn": 8,
+   "precision": 1.0,
+   "recall": 0.4666666666666667,
+   "f1": 0.6363636363636364,
+   "f1_ci": [
+    0.3333333333333333,
+    0.8484848484848485
+   ],
+   "recall_ci": [
+    0.24809225259746442,
+    0.6988336984894921
+   ]
+  },
+  "R07": {
+   "name": "third_party_charges_separate",
+   "docs": 129,
+   "pairs": 129,
+   "tp": 11,
+   "fp": 0,
+   "fn": 4,
+   "precision": 1.0,
+   "recall": 0.7333333333333333,
+   "f1": 0.8461538461538461,
+   "f1_ci": [
+    0.6666666666666666,
+    0.9655172413793104
+   ],
+   "recall_ci": [
+    0.4804911034231324,
+    0.8910272389681718
+   ]
+  },
+  "R08": {
+   "name": "no_charge_outside_kfs",
+   "docs": 129,
+   "pairs": 129,
+   "tp": 15,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.7961107336956521,
+    1.0
+   ]
+  },
+  "R09": {
+   "name": "penal_charges_disclosed",
+   "docs": 173,
+   "pairs": 173,
+   "tp": 10,
+   "fp": 0,
+   "fn": 5,
+   "precision": 1.0,
+   "recall": 0.6666666666666666,
+   "f1": 0.8,
+   "f1_ci": [
+    0.5714285714285714,
+    0.9523809523809523
+   ],
+   "recall_ci": [
+    0.41713125151212976,
+    0.8482389930530876
+   ]
+  },
+  "R10": {
+   "name": "no_penal_interest",
+   "docs": 173,
+   "pairs": 173,
+   "tp": 15,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.7961107336956521,
+    1.0
+   ]
+  },
+  "R11": {
+   "name": "cooling_off_stated",
+   "docs": 86,
+   "pairs": 86,
+   "tp": 15,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.7961107336956521,
+    1.0
+   ]
+  },
+  "R12": {
+   "name": "cooling_off_matches_db",
+   "docs": 86,
+   "pairs": 86,
+   "tp": 15,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.7961107336956521,
+    1.0
+   ]
+  },
+  "R13": {
+   "name": "grievance_officer_in_kfs",
+   "docs": 86,
+   "pairs": 86,
+   "tp": 15,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.7961107336956521,
+    1.0
+   ]
+  },
+  "R14": {
+   "name": "grievance_contact_matches_db",
+   "docs": 129,
+   "pairs": 129,
+   "tp": 15,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.7961107336956521,
+    1.0
+   ]
+  },
+  "R15": {
+   "name": "lender_named_on_kfs",
+   "docs": 86,
+   "pairs": 86,
+   "tp": 15,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.7961107336956521,
+    1.0
+   ]
+  },
+  "R16": {
+   "name": "kfs_proposal_number",
+   "docs": 129,
+   "pairs": 129,
+   "tp": 15,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.7961107336956521,
+    1.0
+   ]
+  },
+  "R17": {
+   "name": "kfs_acknowledgement",
+   "docs": 129,
+   "pairs": 129,
+   "tp": 15,
+   "fp": 4,
+   "fn": 0,
+   "precision": 0.7894736842105263,
+   "recall": 1.0,
+   "f1": 0.8823529411764706,
+   "f1_ci": [
+    0.7368421052631579,
+    0.9767936665017317
+   ],
+   "recall_ci": [
+    0.7961107336956521,
+    1.0
+   ]
+  },
+  "R18": {
+   "name": "prepayment_charges_stated",
+   "docs": 78,
+   "pairs": 78,
+   "tp": 15,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.7961107336956521,
+    1.0
+   ]
+  },
+  "R19": {
+   "name": "no_prepayment_charge_floating",
+   "docs": 78,
+   "pairs": 78,
+   "tp": 15,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.7961107336956521,
+    1.0
+   ]
+  },
+  "R20": {
+   "name": "no_prepayment_charge_floating_old",
+   "docs": 132,
+   "pairs": 132,
+   "tp": 15,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.7961107336956521,
+    1.0
+   ]
+  },
+  "R21": {
+   "name": "loan_terms_match_db",
+   "docs": 129,
+   "pairs": 129,
+   "tp": 15,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.7961107336956521,
+    1.0
+   ]
+  },
+  "R22": {
+   "name": "sanction_amount_and_rate",
+   "docs": 34,
+   "pairs": 34,
+   "tp": 15,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.7961107336956521,
+    1.0
+   ]
+  },
+  "R23": {
+   "name": "sanction_terms_match_db",
+   "docs": 34,
+   "pairs": 34,
+   "tp": 15,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.7961107336956521,
+    1.0
+   ]
+  },
+  "R24": {
+   "name": "kfs_in_agreement",
+   "docs": 37,
+   "pairs": 37,
+   "tp": 15,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.7961107336956521,
+    1.0
+   ]
+  },
+  "R25": {
+   "name": "changes_only_prospective",
+   "docs": 38,
+   "pairs": 38,
+   "tp": 15,
+   "fp": 23,
+   "fn": 0,
+   "precision": 0.39473684210526316,
+   "recall": 1.0,
+   "f1": 0.5660377358490566,
+   "f1_ci": [
+    0.4166666666666667,
+    0.711864406779661
+   ],
+   "recall_ci": [
+    0.7961107336956521,
+    1.0
+   ]
+  }
+ },
+ "false_positives": [
+  {
+   "doc_id": "syn_091",
+   "rule_id": "R25",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "The Company may change the rate of interest and other charges. A change takes effect from a future date only and is told to the Borrower in advance"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_094",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 3 working days (last day: 14 Jan 2025)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_094",
+   "rule_id": "R03",
+   "note": "",
+   "got": "violation",
+   "quote": "| Interest rate | 31.75% yearly, floating | Annual Percentage Rate | 36.91% |",
+   "evidence": [
+    "Annual Percentage Rate | 36.91%"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_095",
+   "rule_id": "R17",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "The contents of this Key Facts Statement were explained to me and I have understood them"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_096",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 15 working days (last day: 19 Sep 2025)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_097",
+   "rule_id": "R17",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "The contents of this Key Facts Statement were explained to me and I have understood them"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_098",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 10 working days (last day: 22 May 2025)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_098",
+   "rule_id": "R03",
+   "note": "",
+   "got": "violation",
+   "quote": "| Interest rate | 34.50% yearly, does not change during the loan | Annual Percentage Rate | 67.19% |",
+   "evidence": [
+    "Annual Percentage Rate | 67.19%"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_100",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 3 working days (last day: 16 Aug 2025)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_102",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_102",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 10/10/2026 | 2,388 | 275 | 2,663"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_105",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 5 working days (last day: 19 Nov 2026)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_105",
+   "rule_id": "R03",
+   "note": "",
+   "got": "violation",
+   "quote": "| Interest rate | 25.00% yearly, floating | Annual Percentage Rate | 127.14% |",
+   "evidence": [
+    "Annual Percentage Rate | 127.14%"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_105",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "| Sr. No. | Due date | EMI | Principal | Interest |",
+   "evidence": [
+    "Sr. No. | Due date | EMI | Principal | Interest"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_106",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_106",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 15/05/2025 | 2,473 | 108 | 2,582"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_109",
+   "rule_id": "R25",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "The Company may change the rate of interest and other charges. A change takes effect from a future date only and is told to the Borrower in advance"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_110",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 3 working days (last day: 15 Mar 2025)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_110",
+   "rule_id": "R03",
+   "note": "",
+   "got": "violation",
+   "quote": "| Interest rate | 14.25% yearly, floating | Annual Percentage Rate | 17.61% |",
+   "evidence": [
+    "Annual Percentage Rate | 17.61%"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_111",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_111",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 11/08/2025 | 3,788 | 1,458 | 5,245"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_112",
+   "rule_id": "R25",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "The Company may change the rate of interest and other charges. A change takes effect from a future date only and is told to the Borrower in advance"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_113",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 15 working days (last day: 23 Jan 2026)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_113",
+   "rule_id": "R03",
+   "note": "",
+   "got": "violation",
+   "quote": "| Interest rate | 18.25% yearly, does not change during the loan | Annual Percentage Rate | 24.16% |",
+   "evidence": [
+    "Annual Percentage Rate | 24.16%"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_115",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 30 working days (last day: 03 Jul 2026)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_115",
+   "rule_id": "R03",
+   "note": "",
+   "got": "violation",
+   "quote": "| Interest rate | 19.75% yearly, does not change during the loan | Annual Percentage Rate | 22.16% |",
+   "evidence": [
+    "Annual Percentage Rate | 22.16%"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_116",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_116",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 06/11/2024 | 1,102 | 282 | 1,384"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_118",
+   "rule_id": "R25",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "The Company may change the rate of interest and other charges. A change takes effect from a future date only and is told to the Borrower in advance"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_120",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 3 working days (last day: 25 Feb 2025)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_121",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_121",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 28/02/2026 | 4,074 | 773 | 4,846"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_122",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 3 working days (last day: 16 Dec 2024)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_122",
+   "rule_id": "R03",
+   "note": "",
+   "got": "violation",
+   "quote": "| Interest rate | 29.25% yearly, floating | Annual Percentage Rate | 53.06% |",
+   "evidence": [
+    "Annual Percentage Rate | 53.06%"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_123",
+   "rule_id": "R25",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "The Company may change the rate of interest and other charges. A change takes effect from a future date only and is told to the Borrower in advance"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_124",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_124",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 26/02/2025 | 446 | 465 | 911"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_125",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 10 working days (last day: 04 May 2026)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_126",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_131",
+   "rule_id": "R25",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "The Company may change the rate of interest and other charges. A change takes effect from a future date only and is told to the Borrower in advance"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_132",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_132",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 14/06/2025 | 10,351 | 604 | 10,955"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_133",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 3 working days (last day: 18 Dec 2024)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_133",
+   "rule_id": "R03",
+   "note": "",
+   "got": "violation",
+   "quote": "| Interest rate | 35.50% yearly, does not change during the loan | Annual Percentage Rate | 42.04% |",
+   "evidence": [
+    "Annual Percentage Rate | 42.04%"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_136",
+   "rule_id": "R25",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "The Company may change the rate of interest and other charges. A change takes effect from a future date only and is told to the Borrower in advance"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_138",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 7 working days (last day: 11 Mar 2025)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_138",
+   "rule_id": "R03",
+   "note": "",
+   "got": "violation",
+   "quote": "| Interest rate | 29.50% yearly, does not change during the loan | Annual Percentage Rate | 38.15% |",
+   "evidence": [
+    "Annual Percentage Rate | 38.15%"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_140",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 7 working days (last day: 22 May 2025)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_140",
+   "rule_id": "R03",
+   "note": "",
+   "got": "violation",
+   "quote": "| Interest rate | 14.25% yearly, does not change during the loan | Annual Percentage Rate | 15.09% |",
+   "evidence": [
+    "Annual Percentage Rate | 15.09%"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_142",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 10 working days (last day: 25 Sep 2025)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_142",
+   "rule_id": "R03",
+   "note": "",
+   "got": "violation",
+   "quote": "| Interest rate | 10.50% yearly, floating | Annual Percentage Rate | 15.10% |",
+   "evidence": [
+    "Annual Percentage Rate | 15.10%"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_143",
+   "rule_id": "R25",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "The Company may change the rate of interest and other charges. A change takes effect from a future date only and is told to the Borrower in advance"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_144",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_146",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 30 working days (last day: 23 May 2025)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_146",
+   "rule_id": "R03",
+   "note": "",
+   "got": "violation",
+   "quote": "| Interest rate | 31.75% yearly, floating | Annual Percentage Rate | 43.28% |",
+   "evidence": [
+    "Annual Percentage Rate | 43.28%"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_147",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_147",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 27/12/2026 | 6,409 | 6,096 | 12,505"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_148",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 3 working days (last day: 15 Sep 2026)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_148",
+   "rule_id": "R03",
+   "note": "",
+   "got": "violation",
+   "quote": "| Interest rate | 28.25% yearly, does not change during the loan | Annual Percentage Rate | 60.72% |",
+   "evidence": [
+    "Annual Percentage Rate | 60.72%"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_149",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_149",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 12/01/2026 | 10,104 | 2,217 | 12,320"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_152",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 7 working days (last day: 20 Feb 2025)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_152",
+   "rule_id": "R03",
+   "note": "",
+   "got": "violation",
+   "quote": "| Interest rate | 29.00% yearly, does not change during the loan | Annual Percentage Rate | 52.21% |",
+   "evidence": [
+    "Annual Percentage Rate | 52.21%"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_154",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 7 working days (last day: 30 Sep 2025)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_154",
+   "rule_id": "R03",
+   "note": "",
+   "got": "violation",
+   "quote": "| Interest rate | 16.50% yearly, does not change during the loan | Annual Percentage Rate | 18.26% |",
+   "evidence": [
+    "Annual Percentage Rate | 18.26%"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_155",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_155",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 04/01/2025 | 14,075 | 5,914 | 19,989"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_156",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 7 working days (last day: 16 Sep 2026)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_156",
+   "rule_id": "R03",
+   "note": "",
+   "got": "violation",
+   "quote": "| Interest rate | 18.50% yearly, floating | Annual Percentage Rate | 20.91% |",
+   "evidence": [
+    "Annual Percentage Rate | 20.91%"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_157",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_158",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 30 working days (last day: 03 Oct 2025)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_158",
+   "rule_id": "R03",
+   "note": "",
+   "got": "violation",
+   "quote": "| Interest rate | 18.25% yearly, does not change during the loan | Annual Percentage Rate | 26.45% |",
+   "evidence": [
+    "Annual Percentage Rate | 26.45%"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_160",
+   "rule_id": "R25",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "The Company may change the rate of interest and other charges. A change takes effect from a future date only and is told to the Borrower in advance"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_161",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Principal component | Interest component | EPI",
+    "1 | 2,144 | 669 | 2,813"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_162",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 10 working days (last day: 08 Apr 2025)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_162",
+   "rule_id": "R03",
+   "note": "",
+   "got": "violation",
+   "quote": "| Interest rate | 17.50% yearly, does not change during the loan | Annual Percentage Rate | 20.95% |",
+   "evidence": [
+    "Annual Percentage Rate | 20.95%"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_164",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_164",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 10/07/2025 | 1,748 | 934 | 2,683"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_166",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 5 working days (last day: 28 Aug 2026)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_167",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_167",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 28/04/2025 | 7,080 | 10,592 | 17,671"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_168",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 7 working days (last day: 27 Dec 2024)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_168",
+   "rule_id": "R03",
+   "note": "",
+   "got": "violation",
+   "quote": "| Interest rate | 12.00% yearly, floating | Annual Percentage Rate | 15.24% |",
+   "evidence": [
+    "Annual Percentage Rate | 15.24%"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_171",
+   "rule_id": "R25",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "The Company may change the rate of interest and other charges. A change takes effect from a future date only and is told to the Borrower in advance"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_173",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 30 working days (last day: 22 Jul 2025)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_174",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_174",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 10/03/2025 | 5,479 | 1,976 | 7,455"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_175",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 10 working days (last day: 24 Oct 2024)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_176",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_176",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 09/08/2025 | 44,044 | 17,262 | 61,306"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_177",
+   "rule_id": "R25",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "The Company may change the rate of interest and other charges. A change takes effect from a future date only and is told to the Borrower in advance"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_179",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 10 working days (last day: 02 May 2026)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_179",
+   "rule_id": "R03",
+   "note": "",
+   "got": "violation",
+   "quote": "| Interest rate | 24.25% yearly, does not change during the loan | Annual Percentage Rate | 38.69% |",
+   "evidence": [
+    "Annual Percentage Rate | 38.69%"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_180",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_180",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 28/04/2026 | 6,984 | 1,247 | 8,231"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_181",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 5 working days (last day: 22 Sep 2025)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_181",
+   "rule_id": "R03",
+   "note": "",
+   "got": "violation",
+   "quote": "| Interest rate | 32.75% yearly, does not change during the loan | Annual Percentage Rate | 51.43% |",
+   "evidence": [
+    "Annual Percentage Rate | 51.43%"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_183",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_183",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 21/02/2025 | 18,281 | 3,263 | 21,545"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_184",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 3 working days (last day: 09 Dec 2024)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_184",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "| Sr. No. | Due date | EMI | Principal | Interest |",
+   "evidence": [
+    "Sr. No. | Due date | EMI | Principal | Interest"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_184",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "| Sr. No. | Due date | EMI | Principal | Interest |",
+   "evidence": [
+    "Sr. No. | Due date | EMI | Principal | Interest",
+    "1 | 06 Jan 2025 | 4,161.96 | 3,946.96 | 215"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_185",
+   "rule_id": "R25",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "The Company may change the rate of interest and other charges. A change takes effect from a future date only and is told to the Borrower in advance"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_186",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_186",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 17/10/2026 | 685 | 333 | 1,018"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_187",
+   "rule_id": "R03",
+   "note": "",
+   "got": "violation",
+   "quote": "| Interest rate | 31.75% yearly, does not change during the loan | Annual Percentage Rate | 50.35% |",
+   "evidence": [
+    "Annual Percentage Rate | 50.35%"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_189",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 7 working days (last day: 02 Nov 2026)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_189",
+   "rule_id": "R03",
+   "note": "",
+   "got": "violation",
+   "quote": "| Interest rate | 26.25% yearly, floating | Annual Percentage Rate | 61.40% |",
+   "evidence": [
+    "Annual Percentage Rate | 61.40%"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_189",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "| Sr. No. | Due date | EMI | Principal | Interest |",
+   "evidence": [
+    "Sr. No. | Due date | EMI | Principal | Interest"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_189",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "| Sr. No. | Due date | EMI | Principal | Interest |",
+   "evidence": [
+    "Sr. No. | Due date | EMI | Principal | Interest",
+    "1 | 25 Nov 2026 | 2,784.17 | 2,609.17 | 175"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_191",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_193",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 7 working days (last day: 26 Aug 2026)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_193",
+   "rule_id": "R03",
+   "note": "",
+   "got": "violation",
+   "quote": "| Interest rate | 30.75% yearly, floating | Annual Percentage Rate | 57.96% |",
+   "evidence": [
+    "Annual Percentage Rate | 57.96%"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_193",
+   "rule_id": "R17",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "By tapping Accept I confirm that I went through these key facts and understood them"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_194",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_194",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 28/07/2026 | 2,916 | 1,162 | 4,078"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_195",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 15 working days (last day: 16 Apr 2025)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_195",
+   "rule_id": "R03",
+   "note": "",
+   "got": "violation",
+   "quote": "| Interest rate | 23.25% yearly, does not change during the loan | Annual Percentage Rate | 24.73% |",
+   "evidence": [
+    "Annual Percentage Rate | 24.73%"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_197",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_197",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 03/01/2025 | 28,700 | 6,729 | 35,429"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_199",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 3 working days (last day: 21 Feb 2025)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_200",
+   "rule_id": "R25",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "The Company may change the rate of interest and other charges. A change takes effect from a future date only and is told to the Borrower in advance"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_201",
+   "rule_id": "R25",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "The Company may change the rate of interest and other charges. A change takes effect from a future date only and is told to the Borrower in advance"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_205",
+   "rule_id": "R03",
+   "note": "",
+   "got": "violation",
+   "quote": "| Interest rate | 26.25% yearly, does not change during the loan | Annual Percentage Rate | 37.07% |",
+   "evidence": [
+    "Annual Percentage Rate | 37.07%"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_206",
+   "rule_id": "R25",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "The Company may change the rate of interest and other charges. A change takes effect from a future date only and is told to the Borrower in advance"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_207",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_208",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 5 working days (last day: 17 Oct 2025)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_208",
+   "rule_id": "R03",
+   "note": "",
+   "got": "violation",
+   "quote": "| Interest rate | 14.75% yearly, floating | Annual Percentage Rate | 17.11% |",
+   "evidence": [
+    "Annual Percentage Rate | 17.11%"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_209",
+   "rule_id": "R25",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "The Company may change the rate of interest and other charges. A change takes effect from a future date only and is told to the Borrower in advance"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_210",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_210",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 10/03/2025 | 600 | 152 | 752"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_211",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 3 working days (last day: 01 Oct 2026)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_211",
+   "rule_id": "R03",
+   "note": "",
+   "got": "violation",
+   "quote": "| Interest rate | 27.25% yearly, does not change during the loan | Annual Percentage Rate | 32.68% |",
+   "evidence": [
+    "Annual Percentage Rate | 32.68%"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_213",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 5 working days (last day: 25 Jul 2025)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_213",
+   "rule_id": "R03",
+   "note": "",
+   "got": "violation",
+   "quote": "| Interest rate | 23.75% yearly, does not change during the loan | Annual Percentage Rate | 24.58% |",
+   "evidence": [
+    "Annual Percentage Rate | 24.58%"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_213",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "| Sr. No. | Due date | EMI | Principal | Interest |",
+   "evidence": [
+    "Sr. No. | Due date | EMI | Principal | Interest"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_213",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "| Sr. No. | Due date | EMI | Principal | Interest |",
+   "evidence": [
+    "Sr. No. | Due date | EMI | Principal | Interest",
+    "1 | 25 Aug 2025 | 7,194.71 | 3,553.04 | 3,641.67"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_214",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_216",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 10 working days (last day: 14 Jan 2025)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_216",
+   "rule_id": "R03",
+   "note": "",
+   "got": "violation",
+   "quote": "| Interest rate | 27.75% yearly, does not change during the loan | Annual Percentage Rate | 48.89% |",
+   "evidence": [
+    "Annual Percentage Rate | 48.89%"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_217",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_217",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 28/05/2026 | 1,907 | 596 | 2,503"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_219",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 5 working days (last day: 16 May 2025)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_221",
+   "rule_id": "R25",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "The Company may change the rate of interest and other charges. A change takes effect from a future date only and is told to the Borrower in advance"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_222",
+   "rule_id": "R25",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "The Company may change the rate of interest and other charges. A change takes effect from a future date only and is told to the Borrower in advance"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_223",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 10 working days (last day: 02 Apr 2025)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_223",
+   "rule_id": "R03",
+   "note": "",
+   "got": "violation",
+   "quote": "| Interest rate | 34.25% yearly, does not change during the loan | Annual Percentage Rate | 58.33% |",
+   "evidence": [
+    "Annual Percentage Rate | 58.33%"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_223",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Sr. No. | EMI | Principal | Interest",
+    "1 | 13,043.96 | 11,987.92 | 1,056.04"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_224",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_224",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 28/06/2025 | 3,216 | 1,473 | 4,688"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_227",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 7 working days (last day: 23 Oct 2025)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_229",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_229",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 24/12/2024 | 1,034 | 179 | 1,213"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_230",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 30 working days (last day: 12 Mar 2025)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_230",
+   "rule_id": "R03",
+   "note": "",
+   "got": "violation",
+   "quote": "| Interest rate | 24.75% yearly, floating | Annual Percentage Rate | 39.56% |",
+   "evidence": [
+    "Annual Percentage Rate | 39.56%"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_232",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_232",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 05/12/2025 | 5,806 | 2,372 | 8,178"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_233",
+   "rule_id": "R03",
+   "note": "",
+   "got": "violation",
+   "quote": "| Interest rate | 20.25% yearly, does not change during the loan | Annual Percentage Rate | 24.04% |",
+   "evidence": [
+    "Annual Percentage Rate | 24.04%"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_234",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_234",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 28/09/2025 | 12,472 | 7,828 | 20,300"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_235",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 7 working days (last day: 30 Sep 2025)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_235",
+   "rule_id": "R03",
+   "note": "",
+   "got": "violation",
+   "quote": "| Interest rate | 20.25% yearly, does not change during the loan | Annual Percentage Rate | 21.01% |",
+   "evidence": [
+    "Annual Percentage Rate | 21.01%"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_237",
+   "rule_id": "R25",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "The Company may change the rate of interest and other charges. A change takes effect from a future date only and is told to the Borrower in advance"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_238",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 7 working days (last day: 04 Mar 2026)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_238",
+   "rule_id": "R03",
+   "note": "",
+   "got": "violation",
+   "quote": "| Interest rate | 27.25% yearly, floating | Annual Percentage Rate | 44.30% |",
+   "evidence": [
+    "Annual Percentage Rate | 44.30%"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_239",
+   "rule_id": "R25",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "The Company may change the rate of interest and other charges. A change takes effect from a future date only and is told to the Borrower in advance"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_241",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_241",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 25/01/2025 | 37,377 | 17,554 | 54,931"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_242",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 7 working days (last day: 15 Nov 2025)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_242",
+   "rule_id": "R03",
+   "note": "",
+   "got": "violation",
+   "quote": "| Interest rate | 27.50% yearly, does not change during the loan | Annual Percentage Rate | 37.88% |",
+   "evidence": [
+    "Annual Percentage Rate | 37.88%"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_246",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 7 working days (last day: 15 May 2026)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_246",
+   "rule_id": "R17",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "By tapping Accept I confirm that I went through these key facts and understood them"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_249",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 15 working days (last day: 30 May 2025)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_249",
+   "rule_id": "R03",
+   "note": "",
+   "got": "violation",
+   "quote": "| Interest rate | 21.50% yearly, does not change during the loan | Annual Percentage Rate | 24.02% |",
+   "evidence": [
+    "Annual Percentage Rate | 24.02%"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_254",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 7 working days (last day: 18 Nov 2024)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_254",
+   "rule_id": "R03",
+   "note": "",
+   "got": "violation",
+   "quote": "| Interest rate | 23.75% yearly, floating | Annual Percentage Rate | 24.70% |",
+   "evidence": [
+    "Annual Percentage Rate | 24.70%"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_255",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_256",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 7 working days (last day: 01 Jun 2026)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_256",
+   "rule_id": "R03",
+   "note": "",
+   "got": "violation",
+   "quote": "| Interest rate | 15.75% yearly, does not change during the loan | Annual Percentage Rate | 17.69% |",
+   "evidence": [
+    "Annual Percentage Rate | 17.69%"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_258",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_258",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 19/12/2025 | 20,006 | 15,396 | 35,402"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_259",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 3 working days (last day: 29 Oct 2025)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_259",
+   "rule_id": "R03",
+   "note": "",
+   "got": "violation",
+   "quote": "| Interest rate | 31.75% yearly, does not change during the loan | Annual Percentage Rate | 50.45% |",
+   "evidence": [
+    "Annual Percentage Rate | 50.45%"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_261",
+   "rule_id": "R25",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "The Company may change the rate of interest and other charges. A change takes effect from a future date only and is told to the Borrower in advance"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_262",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 15 working days (last day: 14 Sep 2026)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_262",
+   "rule_id": "R03",
+   "note": "",
+   "got": "violation",
+   "quote": "| Interest rate | 35.50% yearly, does not change during the loan | Annual Percentage Rate | 113.78% |",
+   "evidence": [
+    "Annual Percentage Rate | 113.78%"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_263",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_265",
+   "rule_id": "R03",
+   "note": "",
+   "got": "violation",
+   "quote": "| Interest rate | 19.50% yearly, does not change during the loan | Annual Percentage Rate | 26.05% |",
+   "evidence": [
+    "Annual Percentage Rate | 26.05%"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_266",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_266",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 18/06/2025 | 11,745 | 1,688 | 13,433"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_267",
+   "rule_id": "R25",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "The Company may change the rate of interest and other charges. A change takes effect from a future date only and is told to the Borrower in advance"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_268",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 30 working days (last day: 12 Mar 2025)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_268",
+   "rule_id": "R03",
+   "note": "",
+   "got": "violation",
+   "quote": "| Interest rate | 11.50% yearly, does not change during the loan | Annual Percentage Rate | 13.10% |",
+   "evidence": [
+    "Annual Percentage Rate | 13.10%"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_269",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_269",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 05/05/2026 | 6,599 | 2,634 | 9,233"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_270",
+   "rule_id": "R25",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "The Company may change the rate of interest and other charges. A change takes effect from a future date only and is told to the Borrower in advance"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_271",
+   "rule_id": "R03",
+   "note": "",
+   "got": "violation",
+   "quote": "| Interest rate | 28.50% yearly, does not change during the loan | Annual Percentage Rate | 105.63% |",
+   "evidence": [
+    "Annual Percentage Rate | 105.63%"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_272",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_274",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 30 working days (last day: 26 Mar 2026)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_275",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_275",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 28/02/2025 | 8,016 | 3,887 | 11,903"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_276",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 30 working days (last day: 08 May 2025)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_277",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_278",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 30 working days (last day: 30 Jul 2026)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_281",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_281",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 11/05/2025 | 4,169 | 4,780 | 8,950"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_282",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 30 working days (last day: 24 Dec 2025)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_283",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_283",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 23/01/2025 | 833 | 130 | 963"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_284",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 10 working days (last day: 02 May 2025)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_284",
+   "rule_id": "R03",
+   "note": "",
+   "got": "violation",
+   "quote": "| Interest rate | 25.25% yearly, floating | Annual Percentage Rate | 47.92% |",
+   "evidence": [
+    "Annual Percentage Rate | 47.92%"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_285",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_285",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 01/03/2025 | 2,468 | 1,909 | 4,377"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_286",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 3 working days (last day: 05 Sep 2026)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_286",
+   "rule_id": "R03",
+   "note": "",
+   "got": "violation",
+   "quote": "| Interest rate | 26.25% yearly, does not change during the loan | Annual Percentage Rate | 37.83% |",
+   "evidence": [
+    "Annual Percentage Rate | 37.83%"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_288",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_288",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 28/05/2026 | 791 | 103 | 895"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_289",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 10 working days (last day: 27 May 2025)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_289",
+   "rule_id": "R03",
+   "note": "",
+   "got": "violation",
+   "quote": "| Interest rate | 12.75% yearly, floating | Annual Percentage Rate | 19.52% |",
+   "evidence": [
+    "Annual Percentage Rate | 19.52%"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_292",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 5 working days (last day: 18 Feb 2026)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_292",
+   "rule_id": "R03",
+   "note": "",
+   "got": "violation",
+   "quote": "| Interest rate | 32.75% yearly, does not change during the loan | Annual Percentage Rate | 49.58% |",
+   "evidence": [
+    "Annual Percentage Rate | 49.58%"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_294",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 3 working days (last day: 04 Apr 2025)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_294",
+   "rule_id": "R03",
+   "note": "",
+   "got": "violation",
+   "quote": "| Interest rate | 24.75% yearly, does not change during the loan | Annual Percentage Rate | 29.98% |",
+   "evidence": [
+    "Annual Percentage Rate | 29.98%"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_295",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_297",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 30 working days (last day: 22 Sep 2025)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_297",
+   "rule_id": "R03",
+   "note": "",
+   "got": "violation",
+   "quote": "| Interest rate | 30.00% yearly, floating | Annual Percentage Rate | 68.55% |",
+   "evidence": [
+    "Annual Percentage Rate | 68.55%"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_299",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_299",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "| Instalment no. | Due date | Principal component | Interest component | EPI |",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 28/10/2026 | 2,836 | 2,415 | 5,252"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_300",
+   "rule_id": "R01",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Offer open for 30 working days (last day: 29 Sep 2026)"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_300",
+   "rule_id": "R03",
+   "note": "",
+   "got": "violation",
+   "quote": "| Interest rate | 29.25% yearly, does not change during the loan | Annual Percentage Rate | 60.91% |",
+   "evidence": [
+    "Annual Percentage Rate | 60.91%"
+   ],
+   "reason": "",
+   "error": null
+  }
+ ],
+ "false_negatives": [
+  {
+   "doc_id": "syn_096",
+   "rule_id": "R06",
+   "note": "extra_charge",
+   "got": "compliant",
+   "quote": "| Processing fee | INR 999 | Lender |",
+   "evidence": [
+    "Verification charges | INR 99 | Lender"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_100",
+   "rule_id": "R06",
+   "note": "extra_charge",
+   "got": "compliant",
+   "quote": "| Processing fee | INR 3,211 | Lender |",
+   "evidence": [
+    "Verification charges | INR 499 | Lender"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_131",
+   "rule_id": "R09",
+   "note": "website",
+   "got": "compliant",
+   "quote": "The company named above is called \"the Company\" from here on Article 1. Amount and purpose The Company lends the Borrower ₹ 13,000. The money is meant for the personal needs of the Borrower and not for a business The amount is transferred in one payment. Fees and taxes that were told to the Borrower at the time of sanction are taken out of it Article 2. Interest The Borrower pays interest of 26.50% p.a. on a floating basis. It is worked out every month on the principal that is still open Article 3. Instalments The loan runs for 2 months. The Borrower pays 2 EMIs of ₹ 6,716.10, due on day 2 of every month and starting on 02 October 2026 The Company collects the EMI through NACH. If a debit fails, a return charge of ₹ 590 is payable Article 4. Delay Late payment of an EMI attracts penal charges as decided by the Company from time to time The Company reminds the Borrower by SMS before and after a due date. Not receiving a reminder is no excuse for a delay Article 5. Closing the loan Early closure of the loan is allowed. The foreclosure charge is 4% of the principal then outstanding After the last payment the Company issues a no dues certificate within 30 days Article 6. Change of terms The Company may change the rate of interest and other charges. A change takes effect from a future date only and is told to the Borrower in advance Other terms can only be changed in writing and with the consent of both sides Article 7. Default The Borrower is in default when two EMIs in a row are unpaid, when a statement in the application was false or when legal action against the Borrower puts the repayment at risk. In that case the Company can recall the loan. It first gives the Borrower 15 days to pay what is overdue Article 8. Data The Company uses the data of the Borrower only for this loan and shares it with credit bureaus and with service providers that are bound to secrecy. The Borrower can ask for a list of these providers",
+   "evidence": [
+    "Late payment of an EMI attracts penal charges as decided by the Company from time to time"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_138",
+   "rule_id": "R07",
+   "note": "in_own_column",
+   "got": "compliant",
+   "quote": "",
+   "evidence": [
+    "Stamp duty | INR 100 | Lender"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_142",
+   "rule_id": "R07",
+   "note": "in_own_column",
+   "got": "compliant",
+   "quote": "",
+   "evidence": [
+    "Stamp duty | INR 500 | Lender"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_152",
+   "rule_id": "R06",
+   "note": "extra_charge",
+   "got": "compliant",
+   "quote": "| Processing fee | INR 988 | Lender |",
+   "evidence": [
+    "Platform fee | INR 299 | Lender"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_157",
+   "rule_id": "R05",
+   "note": "changed_row",
+   "got": "not_enough_information",
+   "quote": "",
+   "evidence": [
+    "3 | 13/01/2027 | 33,771 | 795 | 34,316"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_160",
+   "rule_id": "R09",
+   "note": "website",
+   "got": "compliant",
+   "quote": "Agreement number APP260966981, dated 15 September 2026. Borrower: Raghav Tailor, Akola. The company named above is called \"the Company\" from here on Article 1. Amount and purpose The Company lends the Borrower ₹ 6,48,000. The money is meant for the personal needs of the Borrower and not for a business The amount is transferred in one payment. Fees and taxes that were told to the Borrower at the time of sanction are taken out of it Article 2. Interest The Borrower pays interest of 22.50% p.a. on a fixed basis. It is worked out every month on the principal that is still open Article 3. Instalments The loan runs for 48 months. The Borrower pays 48 EMIs of ₹ 20,592.24, due on day 16 of every month and starting on 16 October 2026 The Company collects the EMI through NACH. If a debit fails, a return charge of ₹ 295 is payable Article 4. Delay Late payment of an EMI attracts penal charges as decided by the Company from time to time The Company reminds the Borrower by SMS before and after a due date. Not receiving a reminder is no excuse for a delay Article 5. Closing the loan After the last payment the Company issues a no dues certificate within 30 days Article 6. Change of terms The Company may change the rate of interest and other charges. A change takes effect from a future date only and is told to the Borrower in advance Other terms can only be changed in writing and with the consent of both sides Article 7. Default The Borrower is in default when two EMIs in a row are unpaid, when a statement in the application was false or when legal action against the Borrower puts the repayment at risk. In that case the Company can recall the loan. It first gives the Borrower 15 days to pay what is overdue Article 8. Data The Company uses the data of the Borrower only for this loan and shares it with credit bureaus and with service providers that are bound to secrecy. The Borrower can ask for a list of these providers",
+   "evidence": [
+    "Late payment of an EMI attracts penal charges as decided by the Company from time to time"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_173",
+   "rule_id": "R06",
+   "note": "extra_charge",
+   "got": "compliant",
+   "quote": "| Processing fee | INR 199 | Lender |",
+   "evidence": [
+    "Platform fee | INR 199 | Lender"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_179",
+   "rule_id": "R07",
+   "note": "in_own_column",
+   "got": "compliant",
+   "quote": "",
+   "evidence": [
+    "Stamp duty | INR 100 | Lender"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_185",
+   "rule_id": "R09",
+   "note": "missing",
+   "got": "compliant",
+   "quote": "Agreement number PL250738816, dated 27 July 2025. Borrower: Guneet Vohra, Amroha. The company named above is called \"the Company\" from here on Article 1. Amount and purpose The Company lends the Borrower ₹ 72,000. The money is meant for the personal needs of the Borrower and not for a business The amount is transferred in one payment. Fees and taxes that were told to the Borrower at the time of sanction are taken out of it Article 2. Interest The Borrower pays interest of 16.25% p.a. on a floating basis. It is worked out every month on the principal that is still open Article 3. Instalments The loan runs for 30 months. The Borrower pays 30 EMIs of ₹ 2,936.41, due on day 28 of every month and starting on 28 August 2025 The Company collects the EMI through NACH. If a debit fails, a return charge of ₹ 590 is payable Article 4. Delay The Company reminds the Borrower by SMS before and after a due date. Not receiving a reminder is no excuse for a delay Article 5. Closing the loan Early closure of the loan is allowed. The foreclosure charge is 2% of the principal then outstanding After the last payment the Company issues a no dues certificate within 30 days Article 6. Change of terms The Company may change the rate of interest and other charges. A change takes effect from a future date only and is told to the Borrower in advance Other terms can only be changed in writing and with the consent of both sides Article 7. Default The Borrower is in default when two EMIs in a row are unpaid, when a statement in the application was false or when legal action against the Borrower puts the repayment at risk. In that case the Company can recall the loan. It first gives the Borrower 15 days to pay what is overdue Article 8. Data The Company uses the data of the Borrower only for this loan and shares it with credit bureaus and with service providers that are bound to secrecy. The Borrower can ask for a list of these providers",
+   "evidence": [],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_203",
+   "rule_id": "R09",
+   "note": "website",
+   "got": "compliant",
+   "quote": "company named above is called \"the Company\" from here on Article 1. Amount and purpose The Company lends the Borrower ₹ 42,000. The money is meant for the personal needs of the Borrower and not for a business The amount is transferred in one payment. Fees and taxes that were told to the Borrower at the time of sanction are taken out of it Article 2. Interest The Borrower pays interest of 29.25% p.a. on a floating basis. It is worked out every month on the principal that is still open Article 3. Instalments The loan runs for 12 months. The Borrower pays 12 EMIs of ₹ 4,078.98, due on day 12 of every month and starting on 12 April 2025 The Company collects the EMI through NACH. If a debit fails, a return charge of ₹ 400 is payable Article 4. Delay Late payment of an EMI attracts penal charges as decided by the Company from time to time The Company reminds the Borrower by SMS before and after a due date. Not receiving a reminder is no excuse for a delay Article 5. Closing the loan Early closure of the loan is allowed. The foreclosure charge is 2% of the principal then outstanding After the last payment the Company issues a no dues certificate within 30 days Article 6. Change of terms The Company may change the rate of interest and other charges. A change may also cover months that are already over and the difference is then added to the next EMI Other terms can only be changed in writing and with the consent of both sides Article 7. Default The Borrower is in default when two EMIs in a row are unpaid, when a statement in the application was false or when legal action against the Borrower puts the repayment at risk. In that case the Company can recall the loan. It first gives the Borrower 15 days to pay what is overdue Article 8. Data The Company uses the data of the Borrower only for this loan and shares it with credit bureaus and",
+   "evidence": [
+    "Late payment of an EMI attracts penal charges as decided by the Company from time to time"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_209",
+   "rule_id": "R09",
+   "note": "website",
+   "got": "compliant",
+   "quote": "Agreement number PL260626276, dated 09 June 2026. Borrower: Dayita Gaba, Singrauli. The company named above is called \"the Company\" from here on Article 1. Amount and purpose The Company lends the Borrower ₹ 38,000. The money is meant for the personal needs of the Borrower and not for a business The amount is transferred in one payment. Fees and taxes that were told to the Borrower at the time of sanction are taken out of it Article 2. Interest The Borrower pays interest of 24.50% p.a. on a fixed basis. It is worked out every month on the principal that is still open Article 3. Instalments The loan runs for 6 months. The Borrower pays 6 EMIs of ₹ 6,793.52, due on day 9 of every month and starting on 09 July 2026 The Company collects the EMI through NACH. If a debit fails, a return charge of ₹ 295 is payable Article 4. Delay Late payment of an EMI attracts penal charges as decided by the Company from time to time The Company reminds the Borrower by SMS before and after a due date. Not receiving a reminder is no excuse for a delay Article 5. Closing the loan After the last payment the Company issues a no dues certificate within 30 days Article 6. Change of terms The Company may change the rate of interest and other charges. A change takes effect from a future date only and is told to the Borrower in advance Other terms can only be changed in writing and with the consent of both sides Article 7. Default The Borrower is in default when two EMIs in a row are unpaid, when a statement in the application was false or when legal action against the Borrower puts the repayment at risk. In that case the Company can recall the loan. It first gives the Borrower 15 days to pay what is overdue Article 8. Data The Company uses the data of the Borrower only for this loan and shares it with credit bureaus and with service providers that are bound to secrecy. The Borrower can ask for a list of these providers",
+   "evidence": [
+    "Late payment of an EMI attracts penal charges as decided by the Company from time to time"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_216",
+   "rule_id": "R06",
+   "note": "extra_charge",
+   "got": "compliant",
+   "quote": "| Processing fee | INR 3,029 | Lender |",
+   "evidence": [
+    "Platform fee | INR 199 | Lender"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_249",
+   "rule_id": "R06",
+   "note": "extra_charge",
+   "got": "compliant",
+   "quote": "| Processing fee | INR 2,323 | Lender |",
+   "evidence": [
+    "Account handling charges | INR 499 | Lender"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_272",
+   "rule_id": "R05",
+   "note": "changed_row",
+   "got": "not_enough_information",
+   "quote": "",
+   "evidence": [
+    "2 | 07/10/2025 | 14,647 | 299 | 14,446"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_284",
+   "rule_id": "R06",
+   "note": "extra_charge",
+   "got": "compliant",
+   "quote": "| Processing fee | INR 1,123 | Lender |",
+   "evidence": [
+    "Platform fee | INR 99 | Lender"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_289",
+   "rule_id": "R06",
+   "note": "extra_charge",
+   "got": "compliant",
+   "quote": "| Processing fee | INR 499 | Lender |",
+   "evidence": [
+    "Account handling charges | INR 99 | Lender"
+   ],
+   "reason": "",
+   "error": null
+  },
+  {
+   "doc_id": "syn_297",
+   "rule_id": "R07",
+   "note": "in_own_column",
+   "got": "compliant",
+   "quote": "",
+   "evidence": [
+    "Stamp duty | INR 100 | Lender"
+   ],
+   "reason": "",
+   "error": null
+  }
+ ],
+ "model": "",
+ "version": "5dcbd705f629",
+ "when": "2026-12-28"
+}

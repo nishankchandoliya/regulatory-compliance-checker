@@ -213,6 +213,18 @@ def test_bad_json_gets_one_second_try(fake):
         llm.call("judge", "q2", data="public", schema=Answer)
 
 
+def test_cut_answer_is_asked_again_once(fake):
+    sent, answers = fake
+    answers += [reply("{", finish="length"), reply('{"ok": true, "days": 3}')]
+    out = llm.call("judge", "q", data="public", schema=Answer, shorter="One line only")
+    assert out["parsed"].days == 3 and len(sent) == 2
+    assert sent[1]["prompt"].startswith("q\n") and sent[1]["prompt"].endswith("too long. One line only")
+    answers += [reply("{", finish="length"), reply("{", finish="MAX_TOKENS")]
+    with pytest.raises(llm.CutError):
+        llm.call("judge", "other", data="public", schema=Answer, shorter="One line only")
+    assert len(sent) == 4
+
+
 def test_cut_answer_is_an_error_and_not_cached(fake):
     sent, answers = fake
     answers += [reply("half an ans", finish="MAX_TOKENS"), reply("full")]

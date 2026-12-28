@@ -34,6 +34,7 @@ RETRY_CODES = {429, 500, 502, 503, 504}
 
 _log_lock = threading.Lock()
 _limiter_lock = threading.Lock()
+_tokenizer_lock = threading.Lock()
 _limiters = {}
 _tokenizer = None
 
@@ -44,6 +45,9 @@ class LLMError(RuntimeError):
 
 class GuardError(LLMError):
     """a call we refuse to make: paid model, data that may not leave the mac, prompt too long"""
+
+class CutError(LLMError):
+    pass      # the answer was longer than max_tokens
 
 
 # ---- guards
@@ -148,10 +152,11 @@ def limiter_for(provider, model):
 
 def get_tokenizer():
     global _tokenizer
-    if _tokenizer is None:
-        from transformers import AutoTokenizer
-        o = cfg["ollama"]
-        _tokenizer = AutoTokenizer.from_pretrained(o["tokenizer"], revision=o["tokenizer_revision"])
+    with _tokenizer_lock:       # two threads that import transformers at once can get an ImportError
+        if _tokenizer is None:
+            from transformers import AutoTokenizer
+            o = cfg["ollama"]
+            _tokenizer = AutoTokenizer.from_pretrained(o["tokenizer"], revision=o["tokenizer_revision"])
     return _tokenizer
 
 
@@ -323,7 +328,7 @@ def answer(req, role, data, use_cache):
     else:
         out = send(req)
         if out["finish"].lower() in ("length", "max_tokens"):
-            raise LLMError(f"answer was cut at {req['max_tokens']} tokens, raise max_tokens")
+            raise CutError(f"answer was cut at {req['max_tokens']} tokens, raise max_tokens")
         if use_cache:
             path.parent.mkdir(parents=True, exist_ok=True)
             tmp = path.with_suffix(f".{threading.get_ident()}.tmp")
@@ -346,9 +351,11 @@ def parse_json(text, schema):
     return schema.model_validate_json(text)
 
 
-def call(role, prompt, data, system=None, schema=None, max_tokens=None, temperature=0.0, use_cache=True):
+def call(role, prompt, data, system=None, schema=None, max_tokens=None, temperature=0.0, use_cache=True,
+         shorter=None):
     """data: synthetic | public | private, says what is inside the prompt
-    schema: a pydantic class. then out["parsed"] is an object of that class"""
+    schema: a pydantic class. then out["parsed"] is an object of that class
+    shorter: what to say to the model when its answer was cut. without it a cut answer is an error"""
     r = cfg["roles"][role]
     provider, model = r["provider"], r["model"]
     check_free(model)
@@ -362,7 +369,13 @@ def call(role, prompt, data, system=None, schema=None, max_tokens=None, temperat
         if k in p:
             req[k] = p[k]
 
-    out = run_request(req, role, data, use_cache)
+    try:
+        out = run_request(req, role, data, use_cache)
+    except CutError:
+        if not shorter:
+            raise
+        req["prompt"] = prompt = f"{prompt}\n\nYour last answer was too long. {shorter}"
+        out = run_request(req, role, data, use_cache)
     if schema is None:
         return out
     try:

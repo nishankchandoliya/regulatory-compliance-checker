@@ -34,6 +34,13 @@ def months(text):
     return n if re.search("month", text, re.I) else None    # days or no unit: we can not tell
 
 
+def yearly(text):
+    #"1.5% per month" next to a yearly rate says nothing, a monthly rate is the business of R22
+    if re.search(r"month|\bp\.? ?m\b", text, re.I) and not re.search(r"year|annu|\bp\.? ?a\b", text, re.I):
+        return None
+    return number(text)
+
+
 def days(text):
     n = number(text)
     if n is None:
@@ -72,7 +79,7 @@ STORED = {
     "lender_name": (lambda f: f["lender"]["name"], plain),
     "lsp_name": (lambda f: f["product"]["lsp_name"], plain),
     "loan_amount": (lambda f: f["principal"], number),
-    "interest_rate": (lambda f: f["annual_rate"], number),
+    "interest_rate": (lambda f: f["annual_rate"], yearly),
     "tenure": (lambda f: f"{f['tenure_months']} months", months),
     "sanction_date": (lambda f: f["sanction_date"], read_date),
     "disbursal_date": (lambda f: f["disbursal_date"], read_date),
@@ -87,6 +94,10 @@ def value_of(ext, field):
     hit = ext["fields"].get(field)
     return hit["value"] if hit else None
 
+
+def fits(gap, allowed):
+    # the model once read "difference 2, allowed difference 0" as the same, so the code says that too
+    return "fine" if gap <= allowed else "too big"
 
 def compare_fields(rule, ext, facts):
     limits = rule.tolerance.fields if rule.tolerance else {}
@@ -104,9 +115,8 @@ def compare_fields(rule, ext, facts):
             if a is None:
                 line += ", can not be compared"
             elif isinstance(a, Decimal):
-                line += f", difference {abs(a - b)}"
-                if f in limits:
-                    line += f", allowed {limits[f]:g}"
+                allowed = limits.get(f, rule.tolerance.value if rule.tolerance else 0)
+                line += f", difference {abs(a - b)}, allowed {allowed:g}: {fits(abs(a - b), allowed)}"
             else:
                 line += ", same: " + ("yes" if a == b else "no")
         out.append(line)
@@ -123,10 +133,10 @@ def compare_apr(rule, ext, facts):
     doc = number(value_of(ext, "apr"))
     if doc is None:
         return out + ["APR in the document: not found"]
-    #compare what is printed: both sides with 2 decimals
-    gap = abs(float(doc) - round(real, 2))
-    return out + [f"APR in the document: {doc}%",
-                  f"difference {gap:.2f} percentage points, allowed difference {allowed:.2f}"]
+    #compare what is printed: everything with 2 decimals
+    gap, allowed = round(abs(float(doc) - round(real, 2)), 2), round(allowed, 2)
+    return out + [f"APR in the document: {doc}%", f"difference {gap:.2f} percentage points, "
+                  f"allowed difference {allowed:.2f}: {fits(gap, allowed)}"]
 
 def match_fees(doc_fees, stored):
     """pairs of (document fee, stored fee), one side is None when nothing fits"""
@@ -249,6 +259,4 @@ def facts_for(rule, ext, facts):
             out += TOOLS[t](rule, ext, facts)
     if facts and rule.tools == ["loan_facts"]:      # no special tool, compare field by field
         out += compare_fields(rule, ext, facts)
-        if rule.tolerance and rule.tolerance.kind in ("days", "inr", "apr_pp"):
-            out.append(f"allowed difference: {rule.tolerance.value:g}")
     return out

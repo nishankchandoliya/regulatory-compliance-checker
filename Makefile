@@ -83,4 +83,9 @@ extract-synth:
 	$(PY) -m src.agent.extract --count data/synth/pdf/*.pdf
 	$(PY) -m src.agent.extract --data synthetic data/synth/pdf/*.pdf
 
-.PHONY: synth-setup synth extract-synth check setup lint test db-up db-down ingest ingest-fixed embed seed-db eval-retrieval eval-sql real-docs extract-real
+# scores of all saved runs, writes reports/checker_*.json and results.md
+# a run itself: eval/run_bg.sh dev python -m eval.eval_checker --system full --set dev
+eval:
+	$(PY) -m eval.eval_checker
+
+.PHONY: synth-setup synth extract-synth eval check setup lint test db-up db-down ingest ingest-fixed embed seed-db eval-retrieval eval-sql real-docs extract-real

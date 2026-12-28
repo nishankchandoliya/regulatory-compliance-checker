@@ -11,7 +11,7 @@ from pydantic import Field
 
 from src.agent import extract as ex
 from src.agent import llm, tracing
-from src.agent.compare import facts_for, read_date, value_of
+from src.agent.compare import LATER, facts_for, read_date, value_of
 from src.agent.report import CATALOG, build_report
 from src.agent.rules import DOC_TYPES, load_paragraphs, rules_for
 from src.agent.schemas import Quote, Strict
@@ -20,6 +20,7 @@ from src.db.loan_facts import load_loan
 
 cfg = settings["agent"]
 JUDGE = (ROOT / "src" / "agent" / "prompts" / "judge.txt").read_text()
+SHORTER = "Quote one line only and keep the reason short"    # for an answer that was cut
 
 NOTHING = "- not needed, this rule is only about the text of the document"
 
@@ -104,6 +105,17 @@ def tidy(line):
         return line
     return " | ".join(c.strip() or "(empty)" for c in line.strip("| \n").split("|"))
 
+def number_rows(doc):
+    """table rows with a number in every cell but one, like the instalments of a repayment schedule"""
+    out = []
+    for b in doc["blocks"]:
+        for line in b["text"].split("\n"):
+            cells = line.strip("| \n").split("|")
+            if len(cells) > 3 and sum(any(c.isdigit() for c in x) for x in cells) >= len(cells) - 1:
+                out.append(line)
+    return out
+
+
 def lines_about(rule, doc, ext):
     """the part of the document this rule needs: quotes of its fields, then every line with one of its
     words. When there are too many, lines with the first words of look_for win: "default" is all over a loan
@@ -138,6 +150,13 @@ def lines_about(rule, doc, ext):
     out = [tidy(line) for i, (_, line) in enumerate(lines) if i in keep]    # in document order
     if len(keep) < len(lines):
         out.append("(more lines with these words are left out here)")
+
+    rows = ext.get("schedule") if "schedule" in rule.tools else None
+    if rows:
+        #a header alone looks like an empty table. the code compares every row, so one of them is enough here
+        out += [tidy(x) for x in number_rows(doc) if rows[0]["amount"] in x][:1]
+        if len(rows) > 1:
+            out.append(f"({len(rows) - 1} more rows like this one)")
     return out
 
 def judge_prompt(rule, para, state):
@@ -163,9 +182,20 @@ Compared by our code:
 {chr(10).join('- ' + n for n in numbers) or NOTHING}"""
     return text, numbers
 
+#our own words between the lines of the document, a model copies them into its quote
+NOTES = re.compile(r"\((empty|\d+ more rows like this one|more lines with these words are left out here)\)")
+
 def clean_quote(q):
-    #some answers put the quote in quotes, even "". the word (empty) comes from tidy()
-    return q.replace("(empty)", "").strip().strip('"').strip()
+    # some answers put the quote in quotes, even ""
+    return NOTES.sub("", q).strip('" \n').removeprefix("... ").removesuffix(" ...")
+
+def compared_lines(rule, ext):
+    """the words of the document that our code compared, all of them were found in the document before"""
+    if "fees" in rule.tools:
+        quotes = [f["quote"] for f in ext["fees"] if not LATER.search(f["name"])]
+    else:
+        quotes = [ext["fields"][f]["quote"] for f in rule.doc_fields if ext["fields"].get(f)]
+    return "\n".join(dict.fromkeys(quotes))
 
 def problem_with(v, rule, source):
     if v.para_id != rule.source.para_id:
@@ -208,12 +238,15 @@ def check_rule(state):
     try:
         for _ in range(2):
             r = llm.call(state["judge"], ask, data=state["data"], system=JUDGE, schema=Verdict,
-                         max_tokens=cfg["judge_max_tokens"], use_cache=state["use_cache"])
+                         max_tokens=cfg["judge_max_tokens"], use_cache=state["use_cache"], shorter=SHORTER)
             out["model"] = llm.cfg["roles"][state["judge"]]["model"]
             for k in ("tokens_in", "tokens_out", "wait_s", "model_s"):
                 out[k] += r[k]
             v = r["parsed"]
             v.quote = clean_quote(v.quote)
+            if v.decision == "compliant" and not v.quote and rule.check_type == "cross_check":
+                # when all values fit the model often finds nothing to quote. then the values are the proof
+                v.quote = compared_lines(rule, state["ext"])
             bad = problem_with(v, rule, source)
             if not bad:
                 break
