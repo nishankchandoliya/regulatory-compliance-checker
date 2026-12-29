@@ -74,6 +74,7 @@ Other templates and other lenders than in dev. Nothing was changed because of th
 | System | model | documents | items | violations | precision | recall | F1 | citation | evidence | documents all right | not enough info | no decision |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | B0: rules by code only | none | 210 | 2669 | 375 | 0.61 | 0.95 | 0.74 (0.71 to 0.77) | 1.00 (586/586) | 0.62 (162/261) | 0.33 (69/210) | 0.03 (74/2669) | 0 |
+| B1: one big prompt | gemma-4-26b-a4b-it | 210 | 2669 | 375 | 0.87 | 0.71 | 0.78 (0.74 to 0.81) | 0.77 (235/306) | 0.88 (169/191) | 0.53 (112/210) | 0.02 (61/2669) | 42 |
 
 #### B0: rules by code only, test
 
@@ -122,6 +123,53 @@ Model: none, run on 2026-12-28
 | compliant | 230 | 1987 | 10 | 0 |
 | not_enough_information | 0 | 5 | 62 | 0 |
 
+#### B1: one big prompt, test
+
+Model: gemma-4-26b-a4b-it, run on 2026-12-28 to 2026-12-29
+
+| Part | documents | items | violations | precision | recall | F1 |
+|---|---|---|---|---|---|---|
+| kfs | 138 | 2342 | 255 | 0.84 | 0.61 | 0.70 (0.66 to 0.75) |
+| sanction_letter | 34 | 119 | 50 | 0.98 | 0.92 | 0.95 (0.90 to 0.99) |
+| loan_agreement | 38 | 208 | 70 | 0.88 | 0.93 | 0.90 (0.85 to 0.95) |
+| text | 210 | 1345 | 195 | 0.92 | 0.76 | 0.83 (0.78 to 0.87) |
+| number | 135 | 215 | 30 | 1.00 | 0.90 | 0.95 (0.87 to 1.00) |
+| cross_check | 169 | 1109 | 150 | 0.77 | 0.61 | 0.68 (0.62 to 0.73) |
+
+| Rule | items | violations | found | false alarms | recall |
+|---|---|---|---|---|---|
+| R01 kfs_validity_period | 129 | 15 | 14 | 0 | 0.93 (0.70 to 0.99) |
+| R02 kfs_apr_shown | 129 | 15 | 6 | 0 | 0.40 (0.20 to 0.64) |
+| R03 apr_matches_computed | 129 | 15 | 0 | 1 | 0.00 (0.00 to 0.20) |
+| R04 kfs_schedule_shown | 129 | 15 | 8 | 2 | 0.53 (0.30 to 0.75) |
+| R05 schedule_matches_db | 129 | 15 | 6 | 5 | 0.40 (0.20 to 0.64) |
+| R06 fees_match_db | 129 | 15 | 12 | 10 | 0.80 (0.55 to 0.93) |
+| R07 third_party_charges_separate | 129 | 15 | 6 | 0 | 0.40 (0.20 to 0.64) |
+| R08 no_charge_outside_kfs | 129 | 15 | 14 | 3 | 0.93 (0.70 to 0.99) |
+| R09 penal_charges_disclosed | 173 | 15 | 10 | 7 | 0.67 (0.42 to 0.85) |
+| R10 no_penal_interest | 173 | 15 | 15 | 2 | 1.00 (0.80 to 1.00) |
+| R11 cooling_off_stated | 86 | 15 | 13 | 0 | 0.87 (0.62 to 0.96) |
+| R12 cooling_off_matches_db | 86 | 15 | 13 | 1 | 0.87 (0.62 to 0.96) |
+| R13 grievance_officer_in_kfs | 86 | 15 | 10 | 0 | 0.67 (0.42 to 0.85) |
+| R14 grievance_contact_matches_db | 129 | 15 | 10 | 6 | 0.67 (0.42 to 0.85) |
+| R15 lender_named_on_kfs | 86 | 15 | 13 | 0 | 0.87 (0.62 to 0.96) |
+| R16 kfs_proposal_number | 129 | 15 | 12 | 0 | 0.80 (0.55 to 0.93) |
+| R17 kfs_acknowledgement | 129 | 15 | 2 | 2 | 0.13 (0.04 to 0.38) |
+| R18 prepayment_charges_stated | 78 | 15 | 13 | 0 | 0.87 (0.62 to 0.96) |
+| R19 no_prepayment_charge_floating | 78 | 15 | 15 | 0 | 1.00 (0.80 to 1.00) |
+| R20 no_prepayment_charge_floating_old | 132 | 15 | 13 | 0 | 0.87 (0.62 to 0.96) |
+| R21 loan_terms_match_db | 129 | 15 | 6 | 0 | 0.40 (0.20 to 0.64) |
+| R22 sanction_amount_and_rate | 34 | 15 | 15 | 0 | 1.00 (0.80 to 1.00) |
+| R23 sanction_terms_match_db | 34 | 15 | 11 | 1 | 0.73 (0.48 to 0.89) |
+| R24 kfs_in_agreement | 37 | 15 | 14 | 0 | 0.93 (0.70 to 0.99) |
+| R25 changes_only_prospective | 38 | 15 | 15 | 0 | 1.00 (0.80 to 1.00) |
+
+| Label \ answer | violation | compliant | not_enough_information | no decision |
+|---|---|---|---|---|
+| violation | 266 | 85 | 15 | 9 |
+| compliant | 28 | 2165 | 3 | 31 |
+| not_enough_information | 12 | 10 | 43 | 2 |
+
 ### Dev documents
 
 There is one template for each kind of document. Prompts, search words and the patterns of B0 were written while looking at them, so these scores are too good. Dev is for finding mistakes, the test documents show how well a system works
@@ -131,6 +179,8 @@ There is one template for each kind of document. Prompts, search words and the p
 | full system | gemma-4-26b-a4b-it | 90 | 1154 | 150 | 1.00 | 1.00 | 1.00 (1.00 to 1.00) | 1.00 (150/150) | 0.82 (93/113) | 0.93 (84/90) | 0.02 (20/1154) | 2 |
 | full system, local 4B model | qwen3.5:4b-q4_K_M | 30 | 360 | 50 | 0.76 | 0.90 | 0.83 (0.77 to 0.89) | 1.00 (59/59) | 0.75 (24/32) | 0.37 (11/30) | 0.04 (14/360) | 3 |
 | B0: rules by code only | none | 90 | 1154 | 150 | 1.00 | 1.00 | 1.00 (1.00 to 1.00) | 1.00 (150/150) | 0.65 (74/113) | 1.00 (90/90) | 0.02 (24/1154) | 0 |
+| B1: one big prompt | gemma-4-26b-a4b-it | 30 | 360 | 50 | 0.89 | 0.66 | 0.76 (0.61 to 0.88) | 0.73 (27/37) | 0.95 (21/22) | 0.60 (18/30) | 0.02 (6/360) | 1 |
+| B2: RAG without tools | gemma-4-26b-a4b-it | 30 | 360 | 50 | 0.78 | 0.90 | 0.83 (0.74 to 0.90) | 0.71 (41/58) | 0.81 (26/32) | 0.57 (17/30) | 0.01 (2/360) | 0 |
 
 - full system: no violation is wrong here, so new samples can only give 1.00 again. The Wilson interval of the recall is 0.98 to 1.00
 
@@ -139,6 +189,10 @@ There is one template for each kind of document. Prompts, search words and the p
 - full system minus B0: rules by code only, F1: +0.00 (+0.00 to +0.00), 90 documents. Right only with the first: 0, only with the second: 0, McNemar p = 1
 
 - full system, local 4B model minus B0: rules by code only, F1: -0.17 (-0.23 to -0.11), 30 documents. Right only with the first: 0, only with the second: 19, McNemar p = 3.8e-06
+
+- full system minus B1: one big prompt, F1: +0.24 (+0.12 to +0.39), 30 documents. Right only with the first: 21, only with the second: 0, McNemar p = 9.5e-07
+
+- full system minus B2: RAG without tools, F1: +0.17 (+0.10 to +0.26), 30 documents. Right only with the first: 18, only with the second: 0, McNemar p = 7.6e-06
 
 #### full system, dev
 
@@ -283,6 +337,102 @@ Model: none, run on 2026-12-28
 | violation | 150 | 0 | 0 | 0 |
 | compliant | 0 | 980 | 0 | 0 |
 | not_enough_information | 0 | 0 | 24 | 0 |
+
+#### B1: one big prompt, dev
+
+Model: gemma-4-26b-a4b-it, run on 2026-12-28
+
+| Part | documents | items | violations | precision | recall | F1 |
+|---|---|---|---|---|---|---|
+| kfs | 19 | 312 | 33 | 0.94 | 0.52 | 0.67 (0.44 to 0.84) |
+| sanction_letter | 5 | 17 | 5 | 1.00 | 0.80 | 0.89 (0.00 to 1.00) |
+| loan_agreement | 6 | 31 | 12 | 0.80 | 1.00 | 0.89 (0.81 to 0.97) |
+| text | 30 | 184 | 30 | 0.87 | 0.67 | 0.75 (0.54 to 0.89) |
+| number | 18 | 27 | 2 | 1.00 | 1.00 | 1.00 (0.00 to 1.00) |
+| cross_check | 23 | 149 | 18 | 0.92 | 0.61 | 0.73 (0.56 to 0.88) |
+| the 30 used for fixes | 30 | 360 | 50 | 0.89 | 0.66 | 0.76 (0.61 to 0.88) |
+
+| Rule | items | violations | found | false alarms | recall |
+|---|---|---|---|---|---|
+| R01 kfs_validity_period | 18 | 1 | 1 | 0 | 1.00 (0.21 to 1.00) |
+| R02 kfs_apr_shown | 18 | 4 | 0 | 0 | 0.00 (0.00 to 0.49) |
+| R03 apr_matches_computed | 18 | 2 | 0 | 0 | 0.00 (0.00 to 0.66) |
+| R04 kfs_schedule_shown | 18 | 2 | 0 | 0 | 0.00 (0.00 to 0.66) |
+| R05 schedule_matches_db | 18 | 2 | 0 | 0 | 0.00 (0.00 to 0.66) |
+| R06 fees_match_db | 18 | 1 | 1 | 1 | 1.00 (0.21 to 1.00) |
+| R07 third_party_charges_separate | 18 | 2 | 0 | 0 | 0.00 (0.00 to 0.66) |
+| R08 no_charge_outside_kfs | 18 | 3 | 3 | 0 | 1.00 (0.44 to 1.00) |
+| R09 penal_charges_disclosed | 24 | 2 | 2 | 2 | 1.00 (0.34 to 1.00) |
+| R10 no_penal_interest | 24 | 2 | 2 | 1 | 1.00 (0.34 to 1.00) |
+| R11 cooling_off_stated | 9 | 1 | 1 | 0 | 1.00 (0.21 to 1.00) |
+| R12 cooling_off_matches_db | 9 | 1 | 1 | 0 | 1.00 (0.21 to 1.00) |
+| R13 grievance_officer_in_kfs | 9 | 2 | 1 | 0 | 0.50 (0.09 to 0.91) |
+| R14 grievance_contact_matches_db | 18 | 2 | 2 | 0 | 1.00 (0.34 to 1.00) |
+| R15 lender_named_on_kfs | 9 | 2 | 2 | 0 | 1.00 (0.34 to 1.00) |
+| R16 kfs_proposal_number | 18 | 3 | 3 | 0 | 1.00 (0.44 to 1.00) |
+| R17 kfs_acknowledgement | 18 | 3 | 1 | 0 | 0.33 (0.06 to 0.79) |
+| R18 prepayment_charges_stated | 8 | 0 | 0 | 0 | 0.00 |
+| R19 no_prepayment_charge_floating | 8 | 3 | 2 | 0 | 0.67 (0.21 to 0.94) |
+| R20 no_prepayment_charge_floating_old | 22 | 2 | 2 | 0 | 1.00 (0.34 to 1.00) |
+| R21 loan_terms_match_db | 18 | 1 | 1 | 0 | 1.00 (0.21 to 1.00) |
+| R22 sanction_amount_and_rate | 5 | 1 | 1 | 0 | 1.00 (0.21 to 1.00) |
+| R23 sanction_terms_match_db | 5 | 2 | 1 | 0 | 0.50 (0.09 to 0.91) |
+| R24 kfs_in_agreement | 6 | 2 | 2 | 0 | 1.00 (0.34 to 1.00) |
+| R25 changes_only_prospective | 6 | 4 | 4 | 0 | 1.00 (0.51 to 1.00) |
+
+| Label \ answer | violation | compliant | not_enough_information | no decision |
+|---|---|---|---|---|
+| violation | 33 | 16 | 1 | 0 |
+| compliant | 3 | 299 | 0 | 1 |
+| not_enough_information | 1 | 1 | 5 | 0 |
+
+#### B2: RAG without tools, dev
+
+Model: gemma-4-26b-a4b-it, run on 2026-12-29
+
+| Part | documents | items | violations | precision | recall | F1 |
+|---|---|---|---|---|---|---|
+| kfs | 19 | 312 | 33 | 0.76 | 0.85 | 0.80 (0.68 to 0.89) |
+| sanction_letter | 5 | 17 | 5 | 1.00 | 1.00 | 1.00 (0.00 to 1.00) |
+| loan_agreement | 6 | 31 | 12 | 0.75 | 1.00 | 0.86 (0.81 to 0.92) |
+| text | 30 | 184 | 30 | 0.88 | 0.97 | 0.92 (0.87 to 0.97) |
+| number | 18 | 27 | 2 | 1.00 | 1.00 | 1.00 (0.00 to 1.00) |
+| cross_check | 23 | 149 | 18 | 0.61 | 0.78 | 0.68 (0.51 to 0.82) |
+| the 30 used for fixes | 30 | 360 | 50 | 0.78 | 0.90 | 0.83 (0.74 to 0.90) |
+
+| Rule | items | violations | found | false alarms | recall |
+|---|---|---|---|---|---|
+| R01 kfs_validity_period | 18 | 1 | 1 | 0 | 1.00 (0.21 to 1.00) |
+| R02 kfs_apr_shown | 18 | 4 | 4 | 0 | 1.00 (0.51 to 1.00) |
+| R03 apr_matches_computed | 18 | 2 | 0 | 2 | 0.00 (0.00 to 0.66) |
+| R04 kfs_schedule_shown | 18 | 2 | 2 | 0 | 1.00 (0.34 to 1.00) |
+| R05 schedule_matches_db | 18 | 2 | 1 | 0 | 0.50 (0.09 to 0.91) |
+| R06 fees_match_db | 18 | 1 | 0 | 2 | 0.00 (0.00 to 0.79) |
+| R07 third_party_charges_separate | 18 | 2 | 2 | 3 | 1.00 (0.34 to 1.00) |
+| R08 no_charge_outside_kfs | 18 | 3 | 3 | 0 | 1.00 (0.44 to 1.00) |
+| R09 penal_charges_disclosed | 24 | 2 | 2 | 2 | 1.00 (0.34 to 1.00) |
+| R10 no_penal_interest | 24 | 2 | 2 | 2 | 1.00 (0.34 to 1.00) |
+| R11 cooling_off_stated | 9 | 1 | 1 | 0 | 1.00 (0.21 to 1.00) |
+| R12 cooling_off_matches_db | 9 | 1 | 1 | 1 | 1.00 (0.21 to 1.00) |
+| R13 grievance_officer_in_kfs | 9 | 2 | 2 | 0 | 1.00 (0.34 to 1.00) |
+| R14 grievance_contact_matches_db | 18 | 2 | 2 | 1 | 1.00 (0.34 to 1.00) |
+| R15 lender_named_on_kfs | 9 | 2 | 2 | 0 | 1.00 (0.34 to 1.00) |
+| R16 kfs_proposal_number | 18 | 3 | 3 | 0 | 1.00 (0.44 to 1.00) |
+| R17 kfs_acknowledgement | 18 | 3 | 2 | 0 | 0.67 (0.21 to 0.94) |
+| R18 prepayment_charges_stated | 8 | 0 | 0 | 0 | 0.00 |
+| R19 no_prepayment_charge_floating | 8 | 3 | 3 | 0 | 1.00 (0.44 to 1.00) |
+| R20 no_prepayment_charge_floating_old | 22 | 2 | 2 | 0 | 1.00 (0.34 to 1.00) |
+| R21 loan_terms_match_db | 18 | 1 | 1 | 0 | 1.00 (0.21 to 1.00) |
+| R22 sanction_amount_and_rate | 5 | 1 | 1 | 0 | 1.00 (0.21 to 1.00) |
+| R23 sanction_terms_match_db | 5 | 2 | 2 | 0 | 1.00 (0.34 to 1.00) |
+| R24 kfs_in_agreement | 6 | 2 | 2 | 0 | 1.00 (0.34 to 1.00) |
+| R25 changes_only_prospective | 6 | 4 | 4 | 0 | 1.00 (0.51 to 1.00) |
+
+| Label \ answer | violation | compliant | not_enough_information | no decision |
+|---|---|---|---|---|
+| violation | 45 | 5 | 0 | 0 |
+| compliant | 9 | 294 | 0 | 0 |
+| not_enough_information | 4 | 1 | 2 | 0 |
 
 The full system and B0 take the cited paragraph from the rule catalog, so it is always the right one. B1 and B2 pick it themselves
 <!-- checker end -->

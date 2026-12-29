@@ -367,7 +367,7 @@ def score_all(write=True):
         labels = load_labels(set(kind_of))
         for name in [s + x for s in SYSTEMS for x in ("", "_small")]:
             saved = load_run(name, split)
-            if not saved:
+            if set(saved) not in (set(kind_of), quick):  # not run or not finished yet
                 continue
             rows[split, name] = x = join(saved, labels)
             done[split, name] = m = measure(x, rules, paras, kind_of)
