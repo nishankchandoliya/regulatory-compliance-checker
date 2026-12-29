@@ -7,11 +7,15 @@ are made again (the cache looks at the loan record itself)
 import logging
 import threading
 import uuid
+from contextlib import contextmanager
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import psycopg
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 
+from src.agent import extract
 from src.agent.graph import check
 from src.api import cache
 from src.config import ROOT, database_url, settings
@@ -59,10 +63,11 @@ def setup():
         for f in UPLOADS.glob("*.pdf"):
             f.unlink()
 
-def create(doc_hash, key, file_name, loan_id, data, trace_id):
-    """returns (job id, is it new). an open job or a finished report for the same thing is used again"""
+def create(doc_hash, key, file_name, loan_id, data, trace_id, fresh=False):
+    """returns (job id, is it new). an open job or a finished report for the same thing is used again,
+    with fresh only an open one"""
     with connect() as conn:
-        old = cache.find(conn, key)
+        old = None if fresh else cache.find(conn, key)
         if old:
             return old["job_id"], False
         new = conn.execute("""INSERT INTO jobs (job_id, trace_id, doc_hash, cache_key,
@@ -90,14 +95,31 @@ def finish(job_id, status, result=None, error=None):
                      "job_id = %s",
                      (status, Jsonb(result) if result else None, error, job_id))
 
-def run(job_id, path, loan_id, data, doc_type, judge, trace_id):
+@contextmanager
+def nothing_saved(fresh):
+    """for a fair time the document is also read again, into a folder that is thrown away"""
+    if not fresh:
+        yield
+        return
+    old = extract.PARSED
+    with TemporaryDirectory() as d:
+        extract.PARSED = Path(d)
+        try:
+            yield
+        finally:
+            extract.PARSED = old
+
+
+def run(job_id, path, loan_id, data, doc_type, judge, trace_id, fresh=False):
     """the background work. it must never raise, nobody would see it"""
     try:
         with _one_at_a_time:
             with connect() as conn:
                 conn.execute("UPDATE jobs SET status = 'running', started_at = now() WHERE job_id = %s",
                              (job_id,))
-            report, _ = check(path, loan_id, data=data, doc_type=doc_type, judge=judge, trace_id=trace_id)
+            with nothing_saved(fresh):
+                report, _ = check(path, loan_id, data=data, doc_type=doc_type, judge=judge, trace_id=trace_id,
+                                  use_cache=not fresh)
         finish(job_id, "done", report)
     except Exception as e:
         log.error("trace=%s job=%s failed: %s", trace_id, job_id, type(e).__name__)

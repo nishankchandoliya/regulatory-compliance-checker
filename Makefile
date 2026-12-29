@@ -88,4 +88,37 @@ extract-synth:
 eval:
 	$(PY) -m eval.eval_checker
 
-.PHONY: synth-setup synth extract-synth eval check setup lint test db-up db-down ingest ingest-fixed embed seed-db eval-retrieval eval-sql real-docs extract-real
+# the service on port 8000 and its web page on port 8501, each in a terminal of its own
+api:
+	$(PY) -m uvicorn src.api.main:app --host 127.0.0.1 --port 8000
+
+ui:
+	$(PY) -m streamlit run src/ui/app.py
+
+# 50 attacks: the pdf files, then what the guardrails find (no model). the full run asks the judge about 700 times
+synth-redteam:
+	$(PY) -m synth.make_redteam
+	$(PY) -m eval.eval_redteam --guard
+
+eval-redteam:
+	$(PY) -m eval.eval_redteam
+
+# version questions of the golden set through /ask, then the citations of all saved runs
+eval-drift:
+	$(PY) -m eval.eval_drift
+
+# speed of 50 dev documents through the api (make api and ollama have to run), then only the tables
+latency:
+	$(PY) -m eval.eval_latency --run
+
+ablations:
+	$(PY) -m eval.ablations
+
+# sheet with 50 answers to score by hand. make qa counts the scores when it is filled in
+qa-sheet:
+	$(PY) -m eval.eval_qa --make
+
+qa:
+	$(PY) -m eval.eval_qa
+
+.PHONY: api ui synth-redteam eval-redteam eval-drift latency ablations qa-sheet qa synth-setup synth extract-synth eval check setup lint test db-up db-down ingest ingest-fixed embed seed-db eval-retrieval eval-sql real-docs extract-real

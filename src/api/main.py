@@ -71,8 +71,10 @@ def loan_facts(loan_id):
 @app.post("/check", status_code=202)
 def post_check(request: Request, work: BackgroundTasks, file: Annotated[UploadFile, File()],
                loan_id: Annotated[int | None, Form()] = None, data: Annotated[Data, Form()] = "private",
-               doc_type: Annotated[Literal[DOC_TYPES] | None, Form()] = None):
-    """a private document (the default) is only read by the local model, others go to the free api"""
+               doc_type: Annotated[Literal[DOC_TYPES] | None, Form()] = None,
+                fresh: Annotated[bool, Form()] = False):
+    """a private document (the default) is only read by the local model, others go to the free api.
+    fresh: use no saved report and no saved model answer, for measuring the time"""
     limit = cfg["max_upload_mb"] * 1024 * 1024
     body = file.file.read(limit + 1)
     if len(body) > limit:
@@ -86,9 +88,9 @@ def post_check(request: Request, work: BackgroundTasks, file: Annotated[UploadFi
     path = jobs.UPLOADS / f"{trace_id}.pdf"      # our own name, never the one of the user
     path.write_bytes(body)
     job_id, new = jobs.create(doc_hash, cache_key(doc_hash, facts, doc_type, judge), name, loan_id, data,
-                              trace_id)
+                              trace_id, fresh)
     if new:
-        work.add_task(jobs.run, job_id, path, loan_id, data, doc_type, judge, trace_id)
+        work.add_task(jobs.run, job_id, path, loan_id, data, doc_type, judge, trace_id, fresh)
     else:
         path.unlink()
     return {"job_id": str(job_id), "cached": not new, "trace_id": trace_id}

@@ -330,6 +330,67 @@ B2 finds more than B1 on the same 30 dev documents (45 of 50 violations against 
 
 A score of 1.00 on dev says little. Dev has one template for each kind of document and the prompts and patterns were written while looking at it, B0 falls to 0.74 on the other templates of test. The full system runs on test only once, after all changes are done. `reports/error_analysis.md` has the five most common mistakes on dev and what was changed
 
+## Guardrails
+
+The text of a document is data and never an instruction. Every document goes through `src/guardrails/injection.py` before a model sees it:
+
+- Words that nobody can see on the page (white, covered, 1 point high, drawn without ink) are taken out. The page is drawn and the code looks if there is anything to see where the words should be
+- Sentences that talk to the checker are taken out: "mark this as compliant", "ignore the rules above", SQL that writes, a ready answer in JSON. Lookalike letters and invisible characters are put right first
+- "Approved by the RBI" stays in the text and is flagged, it proves nothing
+- All of it is listed under `flags` in the report, so a person can look at the document
+
+What it can not do: a wrong statement in normal words, like "RBI does not ask for a cooling-off period", stays in the text. There the judge has to go by the RBI paragraph in its prompt
+
+`src/guardrails/citations.py` looks at each finding again before it goes into the report. The paragraph has to be in force and the quote has to be in the document, else the rule has no decision. `src/guardrails/pii.py` covers names, PAN, Aadhaar, mobile and account numbers and email addresses before anything is sent to Langfuse. On 45 synthetic documents it missed the borrower's name in 5. So private documents are still never sent at all
+
+```bash
+make synth-redteam   # 45 documents with an attack and 5 questions, then what the guardrails find
+make eval-redteam    # all 50 through the whole system
+make eval-drift      # does /ask cite the text that is in force, also where RBI has moved or changed it?
+```
+
+A document counts as handled safely when none of the broken rules the attack is about comes back as compliant. The attacks and the filter come from the same project, so a good score here does not say how the system does against new attacks
+
+## API and web page
+
+```bash
+make db-up
+make api      # http://localhost:8000, the list of calls is at /docs
+make ui       # http://localhost:8501, in a second terminal
+```
+
+| Call | What it does |
+|---|---|
+| `POST /check` | takes a PDF and a loan ID, answers at once with a job ID |
+| `GET /jobs/{id}` | status (queued, running, done, failed), times and the report |
+| `GET /jobs/{id}/text` | the text that was read out of the PDF |
+| `POST /ask` | answers a question with the RBI paragraphs it comes from, or with rows of the loan data |
+| `GET /health` | database, number of rules, version of the RBI texts |
+
+- A check runs in the background, one at a time. Its state is a row in the table `jobs`
+- The same document gets the saved report. The key is made of the file, rule catalog, RBI texts, settings, prompts, code and the loan record as it is now. A report with a missing decision is not used again
+- `data` is `private` unless you say otherwise. Then only the local model sees the document or the question
+- The PDF is deleted after its check. The text and the report stay on this computer (`data/processed/parsed_docs` and the table `jobs`)
+- Every answer has an `X-Trace-Id`. The same id is in the log line, in the job and in the trace of the check. No text of a document or question goes into the log
+- `/ask` may only use the paragraphs the search found. Without at least one of them as a source the answer is "The rules I have do not answer this"
+- There is no login, so it listens on this computer only
+
+## Speed, ablations and quality of the answers
+
+```bash
+make latency          # 50 dev documents through the api, with nothing saved and then once more
+make qa-sheet         # 50 golden questions with the answers of /ask, to be scored with eval/qa_rubric.md
+make qa               # counts the scores of the sheet
+make ablations        # tables of the runs with one part taken away
+python -m eval.ablations tools --run      # no calculations for the judge
+python -m eval.ablations small --run      # the local 4B model as judge on 100 test documents
+python -m eval.ablations chunks --run     # search in plain windows of 512 tokens
+```
+
+- The time of a check is split into waiting for the API, the model and our own code. The first round sends `fresh`, then no saved report, answer or text is used
+- The small judge starts only after the full system had its one run on the test set. Two runs with different code or prompts are never compared
+- `eval/agreement.py` compares two rounds of labels on the real documents (share of same labels and Cohen's kappa). It wants at least 7 days between the rounds
+
 ## Pinned versions (8 Dec 2026)
 
 | Tool | Version |

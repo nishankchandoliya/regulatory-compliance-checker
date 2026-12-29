@@ -83,6 +83,15 @@ def test_key_changes_with_loan_rules_and_code(monkeypatch):
             assert key != cache.cache_key("abc", facts, None, "judge")
 
 
+def test_fresh_check_uses_nothing_saved(api):
+    """for measuring the time: no saved report, no saved answers and no saved text"""
+    usual = extract.PARSED
+    send(api)
+    r = send(api, fresh="true").json()
+    assert not r["cached"] and len(api.calls) == 2
+    assert [c["use_cache"] for c in api.calls] == [True, False] and usual == extract.PARSED
+
+
 def test_incomplete_report_is_not_used_again(api, monkeypatch):
     monkeypatch.setattr(jobs, "check", lambda *a, **k: ({"complete": False}, []))
     send(api)
