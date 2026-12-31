@@ -306,6 +306,8 @@ Every saved answer keeps the model and a hash of the code, prompts and rules it 
 
 A right paragraph id does not prove that the paragraph supports the finding. `eval/draw_findings.py` takes 50 random findings and puts the paragraph text next to them, with an empty column for the answer
 
+The question for the 50 findings of the test run was: does the cited paragraph fit the rule of the finding? The answer was yes for all 50, but 24 of them are borderline. There the paragraph supports the rule and does not say one part of it, for example that the instalments must match the record of the lender. The 50 findings belong to only 18 rules and each rule has one fixed paragraph, so this says more about the catalog than about the model. It also does not say that the findings are right: 13 of the 50 are false alarms
+
 The baselines in `eval/baselines.py`:
 
 - B0: regular expressions and SQL, no model. Its patterns were written for wording like that of the templates, so its score on synthetic documents says little about real ones
