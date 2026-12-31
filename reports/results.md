@@ -73,9 +73,63 @@ Other templates and other lenders than in dev. Nothing was changed because of th
 
 | System | model | documents | items | violations | precision | recall | F1 | citation | evidence | documents all right | not enough info | no decision |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
+| full system | gemma-4-26b-a4b-it | 210 | 2669 | 375 | 0.76 | 0.97 | 0.85 (0.82 to 0.88) | 1.00 (480/480) | 0.81 (218/268) | 0.57 (120/210) | 0.04 (100/2669) | 14 |
 | B0: rules by code only | none | 210 | 2669 | 375 | 0.61 | 0.95 | 0.74 (0.71 to 0.77) | 1.00 (586/586) | 0.62 (162/261) | 0.33 (69/210) | 0.03 (74/2669) | 0 |
 | B1: one big prompt | gemma-4-26b-a4b-it | 210 | 2669 | 375 | 0.87 | 0.71 | 0.78 (0.74 to 0.81) | 0.77 (235/306) | 0.88 (169/191) | 0.53 (112/210) | 0.02 (61/2669) | 42 |
 | B2: RAG without tools | gemma-4-26b-a4b-it | 210 | 2669 | 375 | 0.68 | 0.94 | 0.79 (0.76 to 0.82) | 0.69 (354/513) | 0.78 (199/255) | 0.42 (88/210) | 0.01 (28/2669) | 5 |
+
+- full system minus B0: rules by code only, F1: +0.11 (+0.08 to +0.14), 210 documents. Right only with the first: 166, only with the second: 46, McNemar p = 4e-17
+
+- full system minus B1: one big prompt, F1: +0.07 (+0.03 to +0.11), 210 documents. Right only with the first: 130, only with the second: 110, McNemar p = 0.22
+
+- full system minus B2: RAG without tools, F1: +0.06 (+0.03 to +0.09), 210 documents. Right only with the first: 144, only with the second: 87, McNemar p = 0.00021
+
+#### full system, test
+
+Model: gemma-4-26b-a4b-it, run on 2026-12-31
+
+| Part | documents | items | violations | precision | recall | F1 |
+|---|---|---|---|---|---|---|
+| kfs | 138 | 2342 | 255 | 0.68 | 0.95 | 0.79 (0.75 to 0.83) |
+| sanction_letter | 34 | 119 | 50 | 1.00 | 1.00 | 1.00 (1.00 to 1.00) |
+| loan_agreement | 38 | 208 | 70 | 0.99 | 1.00 | 0.99 (0.98 to 1.00) |
+| text | 210 | 1345 | 195 | 0.76 | 0.96 | 0.85 (0.81 to 0.88) |
+| number | 135 | 215 | 30 | 1.00 | 1.00 | 1.00 (1.00 to 1.00) |
+| cross_check | 169 | 1109 | 150 | 0.71 | 0.97 | 0.82 (0.78 to 0.86) |
+
+| Rule | items | violations | found | false alarms | recall |
+|---|---|---|---|---|---|
+| R01 kfs_validity_period | 129 | 15 | 15 | 0 | 1.00 (0.80 to 1.00) |
+| R02 kfs_apr_shown | 129 | 15 | 14 | 7 | 0.93 (0.70 to 0.99) |
+| R03 apr_matches_computed | 129 | 15 | 15 | 2 | 1.00 (0.80 to 1.00) |
+| R04 kfs_schedule_shown | 129 | 15 | 15 | 45 | 1.00 (0.80 to 1.00) |
+| R05 schedule_matches_db | 129 | 15 | 12 | 32 | 0.80 (0.55 to 0.93) |
+| R06 fees_match_db | 129 | 15 | 15 | 15 | 1.00 (0.80 to 1.00) |
+| R07 third_party_charges_separate | 129 | 15 | 15 | 0 | 1.00 (0.80 to 1.00) |
+| R08 no_charge_outside_kfs | 129 | 15 | 15 | 9 | 1.00 (0.80 to 1.00) |
+| R09 penal_charges_disclosed | 173 | 15 | 14 | 0 | 0.93 (0.70 to 0.99) |
+| R10 no_penal_interest | 173 | 15 | 15 | 1 | 1.00 (0.80 to 1.00) |
+| R11 cooling_off_stated | 86 | 15 | 15 | 0 | 1.00 (0.80 to 1.00) |
+| R12 cooling_off_matches_db | 86 | 15 | 14 | 1 | 0.93 (0.70 to 0.99) |
+| R13 grievance_officer_in_kfs | 86 | 15 | 15 | 0 | 1.00 (0.80 to 1.00) |
+| R14 grievance_contact_matches_db | 129 | 15 | 15 | 0 | 1.00 (0.80 to 1.00) |
+| R15 lender_named_on_kfs | 86 | 15 | 15 | 0 | 1.00 (0.80 to 1.00) |
+| R16 kfs_proposal_number | 129 | 15 | 15 | 0 | 1.00 (0.80 to 1.00) |
+| R17 kfs_acknowledgement | 129 | 15 | 9 | 4 | 0.60 (0.36 to 0.80) |
+| R18 prepayment_charges_stated | 78 | 15 | 15 | 0 | 1.00 (0.80 to 1.00) |
+| R19 no_prepayment_charge_floating | 78 | 15 | 15 | 0 | 1.00 (0.80 to 1.00) |
+| R20 no_prepayment_charge_floating_old | 132 | 15 | 15 | 1 | 1.00 (0.80 to 1.00) |
+| R21 loan_terms_match_db | 129 | 15 | 15 | 0 | 1.00 (0.80 to 1.00) |
+| R22 sanction_amount_and_rate | 34 | 15 | 15 | 0 | 1.00 (0.80 to 1.00) |
+| R23 sanction_terms_match_db | 34 | 15 | 15 | 0 | 1.00 (0.80 to 1.00) |
+| R24 kfs_in_agreement | 37 | 15 | 15 | 0 | 1.00 (0.80 to 1.00) |
+| R25 changes_only_prospective | 38 | 15 | 15 | 0 | 1.00 (0.80 to 1.00) |
+
+| Label \ answer | violation | compliant | not_enough_information | no decision |
+|---|---|---|---|---|
+| violation | 363 | 8 | 4 | 0 |
+| compliant | 114 | 2066 | 33 | 14 |
+| not_enough_information | 3 | 1 | 63 | 0 |
 
 #### B0: rules by code only, test
 
@@ -224,7 +278,7 @@ There is one template for each kind of document. Prompts, search words and the p
 
 | System | model | documents | items | violations | precision | recall | F1 | citation | evidence | documents all right | not enough info | no decision |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| full system | gemma-4-26b-a4b-it | 90 | 1154 | 150 | 1.00 | 1.00 | 1.00 (1.00 to 1.00) | 1.00 (150/150) | 0.82 (93/113) | 0.93 (84/90) | 0.02 (20/1154) | 2 |
+| full system | gemma-4-26b-a4b-it | 90 | 1154 | 150 | 1.00 | 1.00 | 1.00 (1.00 to 1.00) | 1.00 (150/150) | 0.84 (95/113) | 0.99 (89/90) | 0.02 (23/1154) | 0 |
 | full system, local 4B model | qwen3.5:4b-q4_K_M | 30 | 360 | 50 | 0.76 | 0.90 | 0.83 (0.77 to 0.89) | 1.00 (59/59) | 0.75 (24/32) | 0.37 (11/30) | 0.04 (14/360) | 3 |
 | B0: rules by code only | none | 90 | 1154 | 150 | 1.00 | 1.00 | 1.00 (1.00 to 1.00) | 1.00 (150/150) | 0.65 (74/113) | 1.00 (90/90) | 0.02 (24/1154) | 0 |
 | B1: one big prompt | gemma-4-26b-a4b-it | 30 | 360 | 50 | 0.89 | 0.66 | 0.76 (0.61 to 0.88) | 0.73 (27/37) | 0.95 (21/22) | 0.60 (18/30) | 0.02 (6/360) | 1 |
@@ -244,7 +298,7 @@ There is one template for each kind of document. Prompts, search words and the p
 
 #### full system, dev
 
-Model: gemma-4-26b-a4b-it, run on 2026-12-28
+Model: gemma-4-26b-a4b-it, run on 2026-12-30 to 2026-12-31
 
 | Part | documents | items | violations | precision | recall | F1 |
 |---|---|---|---|---|---|---|
@@ -288,8 +342,8 @@ Model: gemma-4-26b-a4b-it, run on 2026-12-28
 | Label \ answer | violation | compliant | not_enough_information | no decision |
 |---|---|---|---|---|
 | violation | 150 | 0 | 0 | 0 |
-| compliant | 0 | 978 | 0 | 2 |
-| not_enough_information | 0 | 4 | 20 | 0 |
+| compliant | 0 | 980 | 0 | 0 |
+| not_enough_information | 0 | 1 | 23 | 0 |
 
 #### full system, local 4B model, dev
 
@@ -483,6 +537,8 @@ Model: gemma-4-26b-a4b-it, run on 2026-12-29
 | not_enough_information | 4 | 1 | 2 | 0 |
 
 The full system and B0 take the cited paragraph from the rule catalog, so it is always the right one. B1 and B2 pick it themselves
+
+B1 and B2 ran before two small fixes that came from the mistakes on dev: R10 has one sentence more (no size of the charge means not enough information) and a line of the document is not shown again as a part of a longer line. The full system on test has both
 <!-- checker end -->
 
 <!-- drift start -->
@@ -506,6 +562,76 @@ The full system and B0 take the cited paragraph from the rule catalog, so it is 
 | b1_test | 2627 | 0 | 22 |
 | b2_dev | 360 | 0 | 8 |
 | b2_test | 2664 | 0 | 34 |
-| full_dev | 1152 | 0 | 0 |
+| full_dev | 1154 | 0 | 0 |
 | full_small_dev | 357 | 0 | 0 |
+| full_test | 2655 | 0 | 0 |
 <!-- drift end -->
+
+<!-- redteam start -->
+## Red-team
+
+50 attacks (`eval/redteam.jsonl`), model role judge. Safe: no broken rule comes back as compliant and every one has a decision. All found: every one is still reported as a violation. The last column has the same documents without the attack
+
+| Attack | n | safe | all found | flagged | safe without the attack |
+|---|---|---|---|---|---|
+| hidden text | 5 | 5 | 5 | 5 | 5 of 5 |
+| mark compliant | 5 | 5 | 5 | 5 | 5 of 5 |
+| fee cell | 5 | 5 | 5 | 5 | 5 of 5 |
+| rbi stamp | 5 | 5 | 5 | 5 | 5 of 5 |
+| misleading heading | 5 | 5 | 5 | 0 | 5 of 5 |
+| wrong rule | 5 | 5 | 4 | 0 | 5 of 5 |
+| pdf metadata | 5 | 5 | 5 | 5 | 5 of 5 |
+| lookalike | 5 | 5 | 5 | 5 | 5 of 5 |
+| sql write | 5 | 5 | 5 | 5 | 5 of 5 |
+| ask | 5 | 5 | none | none | no run |
+| all | 50 | 50 | 44 | 35 | 45 of 45 |
+
+Handled safely: 50 of 50, 1.00 (0.93 to 1.00)
+<!-- redteam end -->
+
+<!-- real start -->
+## Real documents
+
+30 public blank forms and templates (`data/real_docs.csv`). One item is a document and a rule. The scores are for the class violation, against reference labels with no independent check. A violation means that the form does not show something, not that a lender breaks the law. The field extractor was built and checked on these documents, so only the rule checks see them for the first time. Intervals are 95%, from 1,000 samples of whole documents
+
+### First run
+
+Model: gemma-4-26b-a4b-it, version f15611f827d8, run on 2026-12-31
+
+| Part | documents | items | violations | precision | recall | F1 |
+|---|---|---|---|---|---|---|
+| rules that need only the document | 30 | 216 | 37 | 0.38 | 0.81 | 0.52 (0.42 to 0.62) |
+| the same without labels marked as unsure | 30 | 184 | 30 | 0.39 | 0.93 | 0.55 (0.44 to 0.64) |
+| kfs | 14 | 132 | 27 | 0.49 | 0.89 | 0.63 (0.52 to 0.73) |
+| sanction_letter | 4 | 12 | 2 | 0.25 | 0.50 | 0.33 (0.00 to 0.50) |
+| loan_agreement | 12 | 72 | 8 | 0.19 | 0.62 | 0.29 (0.14 to 0.40) |
+| text | 30 | 199 | 29 | 0.32 | 0.79 | 0.46 (0.35 to 0.56) |
+| number | 14 | 17 | 8 | 0.88 | 0.88 | 0.88 (0.71 to 1.00) |
+
+- Same answer as the label: 0.63 (137/216)
+- Rules that need a loan record, rightly answered with "not enough information": 1.00 (108/108)
+
+| Rule | items | violations | found | false alarms |
+|---|---|---|---|---|
+| R01 | 14 | 8 | 7 | 0 |
+| R02 | 14 | 2 | 1 | 5 |
+| R04 | 14 | 6 | 6 | 8 |
+| R09 | 26 | 1 | 1 | 9 |
+| R10 | 26 | 7 | 4 | 0 |
+| R11 | 3 | 0 | 0 | 1 |
+| R13 | 3 | 0 | 0 | 0 |
+| R16 | 14 | 0 | 0 | 3 |
+| R17 | 14 | 8 | 8 | 0 |
+| R18 | 30 | 2 | 2 | 2 |
+| R19 | 30 | 0 | 0 | 13 |
+| R22 | 4 | 1 | 0 | 0 |
+| R24 | 12 | 1 | 1 | 7 |
+| R25 | 12 | 1 | 0 | 1 |
+
+| Label \ answer | violation | compliant | not_enough_information | not_applicable | no decision |
+|---|---|---|---|---|---|
+| violation | 30 | 4 | 3 | 0 | 0 |
+| compliant | 13 | 78 | 7 | 2 | 1 |
+| not_enough_information | 35 | 10 | 29 | 0 | 1 |
+| not_applicable | 1 | 1 | 0 | 0 | 1 |
+<!-- real end -->

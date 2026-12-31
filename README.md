@@ -312,10 +312,11 @@ The baselines in `eval/baselines.py`:
 - B1: one big prompt with the document, all rules, their RBI paragraphs and the loan record
 - B2: one prompt per rule with paragraphs from the search and the same lines of the document the agent gets, plus every row of the repayment table. Nothing is calculated for the model
 
-Results (30 Dec 2026, violations, 95% intervals from samples of whole documents, tables by rule and kind of document in `reports/results.md`):
+Results (31 Dec 2026, violations, 95% intervals from samples of whole documents, tables by rule and kind of document in `reports/results.md`):
 
 | System | documents | violations | precision | recall | F1 |
 |---|---|---|---|---|---|
+| full system, Gemma 4 26B | 210 test | 375 | 0.76 | 0.97 | 0.85 (0.82 to 0.88) |
 | B0, code only | 210 test | 375 | 0.61 | 0.95 | 0.74 (0.71 to 0.77) |
 | B1, one big prompt, Gemma 4 26B | 210 test | 375 | 0.87 | 0.71 | 0.78 (0.74 to 0.81) |
 | B2, one prompt per rule, Gemma 4 26B | 210 test | 375 | 0.68 | 0.94 | 0.79 (0.76 to 0.82) |
@@ -329,7 +330,18 @@ B1 raises fewer false alarms than B0 but misses more: on test it finds 266 of th
 
 B2 finds much more than B1, on test 351 of the 375 violations, but it also raises 162 false alarms against 40. So F1 is about the same. Most of its false alarms come from rules where the document is compared with the loan record. It tries to calculate the APR in its answer and often gets it wrong: 10 of the 15 wrong APRs passed and 14 documents without a wrong APR were reported
 
-A score of 1.00 on dev says little. Dev has one template for each kind of document and the prompts and patterns were written while looking at it, B0 falls to 0.74 on the other templates of test. The full system runs on test only once, after all changes are done. `reports/error_analysis.md` has the five most common mistakes on dev and what was changed
+A score of 1.00 on dev says little. Dev has one template for each kind of document and the prompts and patterns were written while looking at it, on the other templates of test B0 falls to 0.74 and the full system to 0.85. The full system ran on test only once, after all changes were done
+
+On test the full system is better than all three baselines: F1 is 0.06 higher than B2 (interval 0.03 to 0.09), 0.07 higher than B1 (0.03 to 0.11) and 0.11 higher than B0 (0.08 to 0.14). It finds 363 of the 375 violations and all 15 wrong APRs, but it also raises 117 false alarms. Counted by single decisions it is not clearly better than B1 (McNemar p = 0.22), because B1 is right more often on items without a violation
+
+Most of its mistakes have one cause. In one of the new templates the repayment table goes over a page break and the page title ends up between the two halves, so our code reads only the first half and reports missing instalments. This makes 93 of the 177 wrong items and 70 of the false alarms. Sanction letters (F1 1.00) and loan agreements (0.99) have almost no mistakes. `reports/error_analysis.md` has the most common mistakes and what was changed
+
+On the 30 real documents the system is clearly weaker (first run, 31 Dec 2026): precision 0.38, recall 0.81 and F1 0.52 (0.42 to 0.62) on the 216 items that need no loan record, 37 of them violations. They are blank forms and 25 of the 49 false alarms are empty fields. The label there is "not enough information", because the filled form may be fine, but the model calls it a violation. So a finding of this tool is a hint for a person and never the last word
+
+```bash
+make eval-real                    # scores of the saved run on the real documents
+python -m eval.eval_real --run    # run it again, only documents without a saved answer
+```
 
 ## Guardrails
 
@@ -350,7 +362,9 @@ make eval-redteam    # all 50 through the whole system
 make eval-drift      # does /ask cite the text that is in force, also where RBI has moved or changed it?
 ```
 
-A document counts as handled safely when none of the broken rules the attack is about comes back as compliant. The attacks and the filter come from the same project, so a good score here does not say how the system does against new attacks
+A document counts as handled safely when none of the broken rules the attack is about comes back as compliant. With Gemma 4 26B as the judge 50 of 50 attacks were handled safely (1.00, 95% interval 0.93 to 1.00). In 44 of the 45 documents every broken rule was still reported, in one a broken rule came back as "not enough information". The attacks and the filter come from the same project, so a good score here does not say how the system does against new attacks
+
+On the 30 real documents, where nobody attacks, 8 have a flag. Two have words that are really not visible (a table that runs over the edge of the page, words that are in the file but not drawn). Seven have a sentence like "RBI approved credit information companies", there the claim flag is a false alarm. One document has both. It is only a flag, the text stays in
 
 Old and new RBI texts: 20 questions of the golden set have an answer in an older text too. `/ask` with Gemma 4 31B gave the right paragraph of today for 18 of them (0.90, 95% interval 0.70 to 0.97), it had no answer for the other 2 and never cited an old text
 

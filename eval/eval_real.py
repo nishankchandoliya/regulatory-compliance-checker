@@ -109,6 +109,8 @@ def results_text(done):
              "30 public blank forms and templates (`data/real_docs.csv`). One item is a document and a rule. "
              "The scores are for the class violation, against reference labels with no independent check. "
              "A violation means that the form does not show something, not that a lender breaks the law. "
+             "The field extractor was built and checked on these documents, so only the rule checks see them "
+             "for the first time. "
              "Intervals are 95%, from 1,000 samples of whole documents"]
     for m in done:
         lines += ["", f"### {m['name']}", "",
