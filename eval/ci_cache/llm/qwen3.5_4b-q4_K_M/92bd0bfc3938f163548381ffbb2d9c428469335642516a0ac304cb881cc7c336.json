@@ -1,0 +1,81 @@
+{
+ "request": {
+  "provider": "ollama",
+  "model": "qwen3.5:4b-q4_K_M",
+  "system": null,
+  "prompt": "Below is one part of an Indian loan document (key facts statement, sanction letter or loan agreement)\n\n<<<\nLOAN AGREEMENT\n\nThis agreement No. APP251252517 is made on 08-12-2025 between Parijat Credit Limited (the \"Lender\") and Rajata Rattan of Tenali (the \"Borrower\")\n\n1. Definitions\n\n\"Loan\" is the amount in clause 2. \"Due Date\" is the day on which an instalment has to be paid. \"Outstanding Dues\" are the principal, the interest and all charges that are not paid yet. \"Event of Default\" has the meaning given in clause 9\n\n2. The Loan\n\nThe Lender grants the Borrower a personal loan of Rs 86,000 for personal use\n\nThe term of the Loan is 54 months\n\nThe Loan is paid into the bank account of the Borrower after the fees and charges agreed at sanction are deducted\n\n3. Interest\n\nThe Loan carries interest at 16.00% per annum, fixed for the whole term, calculated on the reducing balance\n\nInterest is counted from the day of disbursal, on a year of 365 days\n\n4. Repayment\n\nThe Borrower repays the Loan in 54 monthly instalments of Rs 2,244.29, the first one on 11-01-2026\n\nPayments are used first for charges, then for interest and then for principal\n\n5. Late payment\n\nWhen an instalment is not paid on its Due Date the Borrower pays a penal charge of Rs 300 for each instalment that is not paid on its due date\n\nA payment that is returned by the bank costs Rs 295 each time\n\n6. Early repayment\n\nThe Borrower may prepay the Loan in full or in part at any time. No foreclosure or pre-payment charge is payable\n\n7. Changes\n\nThe Borrower tells the Lender about a new address, employer or phone number within 15 days\n\n8. Promises of the Borrower\n\nThe information in the application is true and complete. The Borrower will not use the Loan for speculation, for buying land or for any purpose that is not legal\n\nThe Borrower keeps enough balance in the account from which the instalments are collected\n\n9. Events of Default\n\n9.1 It is an Event of Default when an instalment stays unpaid for more than 30 days, when information given by\n\nthe Borrower is wrong in a material way or when the Borrower becomes insolvent\n\n9.2 After an Event of Default the Lender may ask for all Outstanding Dues at once, after a notice of 21 days\n\n10. Credit information\n\nThe Lender reports the Loan and its repayment to credit information companies. An account that is overdue for more than 90 days is classified as a non performing asset\n\n11. Recovery\n\nThe Lender may appoint recovery agents. The Borrower is told the name of the agent before the first contact. Agents call only between 8 in the morning and 7 in the evening\n\n12. Transfer\n\nThe Lender may transfer its rights from this agreement to another regulated entity. The Borrower may not transfer the Loan\n\n13. Complaints\n\nComplaints go to the nodal grievance redressal officer Gayathri Chaudry, phone 1800-975-4814, email grievance@parijat.example\n\n14. Law\n\nIndian law applies. The courts at the registered office of the Lender have jurisdiction\n\nSigned for the Lender:\n\n________________\n\nSigned by the Borrower:\n\n________________\n>>>\n\nList every fee or charge in the text above that has an amount or a percentage printed next to it: processing fee, insurance, valuation, stamp duty, foreclosure or prepayment charge, bounce charge and so on. For each one write\n- name: the name of the fee as printed\n- quote: the exact words from the text with the name and the amount, copied letter by letter, 40 words at most. In a table go across the | up to the amount\n- amount: the amount or percentage, copied from inside the quote\n- payee: \"lender\" if it is payable to the lender or RE (column A), \"third_party\" if it is payable to a third party (column B), \"not_stated\" if the text does not say\n\nCareful:\n- Write no entry for a fee whose amount is empty, NA, nil, ____ or only a unit. Many documents are blank forms, then the list is empty\n- Interest rates, the APR and the charge for late payment are not fees\n- Sample calculations (under \"Illustration\", \"Illustrative\" or \"Annex B\") use made up numbers. Take nothing from them\n- In tables, cells are separated by |.\n",
+  "schema": {
+   "$defs": {
+    "Fee": {
+     "additionalProperties": false,
+     "properties": {
+      "name": {
+       "maxLength": 200,
+       "title": "Name",
+       "type": "string"
+      },
+      "quote": {
+       "maxLength": 400,
+       "title": "Quote",
+       "type": "string"
+      },
+      "amount": {
+       "maxLength": 200,
+       "title": "Amount",
+       "type": "string"
+      },
+      "payee": {
+       "enum": [
+        "lender",
+        "third_party",
+        "not_stated"
+       ],
+       "title": "Payee",
+       "type": "string"
+      }
+     },
+     "required": [
+      "name",
+      "quote",
+      "amount",
+      "payee"
+     ],
+     "title": "Fee",
+     "type": "object"
+    }
+   },
+   "additionalProperties": false,
+   "properties": {
+    "fees": {
+     "items": {
+      "$ref": "#/$defs/Fee"
+     },
+     "maxItems": 25,
+     "title": "Fees",
+     "type": "array"
+    }
+   },
+   "required": [
+    "fees"
+   ],
+   "title": "Fees",
+   "type": "object"
+  },
+  "max_tokens": 2500,
+  "temperature": 0.0,
+  "seed": 42,
+  "num_ctx": 11264,
+  "think": false
+ },
+ "data": "synthetic",
+ "reply": {
+  "text": "{\"fees\": [{\"name\": \"processing fee\", \"quote\": \"after the fees and charges agreed at sanction are deducted\", \"amount\": \"not_stated\", \"payee\": \"lender\"}, {\"name\": \"bounce charge\", \"quote\": \"A payment that is returned by the bank costs Rs 295 each time\", \"amount\": \"295\", \"payee\": \"lender\"}]}",
+  "tokens_in": 1055,
+  "tokens_out": 88,
+  "finish": "stop",
+  "counted": 1055,
+  "model_s": 6.902620875014691,
+  "wait_s": 0.0,
+  "tries": 1
+ }
+}

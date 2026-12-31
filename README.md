@@ -408,6 +408,36 @@ python -m eval.ablations chunks --run     # search in plain windows of 512 token
 - The small judge starts only after the full system had its one run on the test set. Two runs with different code or prompts are never compared
 - `eval/agreement.py` compares two rounds of labels on the real documents (share of same labels and Cohen's kappa). It wants at least 7 days between the rounds
 
+## All of it in Docker
+
+```bash
+cp .env.example .env     # the Gemini key goes in here, without it only saved answers work
+.venv/bin/python -m eval.export_cache --unpack cache.tar.gz    # after make setup, the file is on the release page
+make up                  # database, api and web page, then open http://localhost:8501
+make down
+```
+
+- The saved files have to be unpacked first. A few RBI annexes can only be saved by hand from the website, so a new copy of the project can not build the texts alone
+- The first start downloads the search model and makes the vectors. When it stops, `docker compose logs app` says why
+- Ollama runs outside of Docker, because Docker on a Mac has no GPU
+- `make up` starts the containers with your own user id, so the files in `data/` stay yours. With plain `docker compose up` on Linux set `HOST_UID` and `HOST_GID` when your id is not 1000
+
+## Same scores without any model
+
+```bash
+make setup
+make db-up
+make reproduce       # needs cache.tar.gz from the release page in this folder
+```
+
+- The archive has the saved model answers, the synthetic documents and the RBI texts. `make reproduce` unpacks it, fills the database and sends every synthetic document through the code again. A missing answer is an error, no model is called and no key is needed
+- Answers that were cut at the token limit are never saved. `eval/cut_answers.json` lists them, `python -m eval.reproduce --find-cut` makes that list after a test run
+- B1 and B2 ran before three rules got a clearer text. Their prompts are not the same today, so their scores are counted again from the saved decisions and not from the answers
+- The hash of the archive is in `eval/release.sha256`, another file is refused
+- The loan forms of real lenders are not in it. `make reproduce-real` downloads them from the lenders and reads them with the local model
+- `make ci-gate` is the small version of it: 20 dev documents with their saved answers in `eval/ci_cache/`. It runs on GitHub on every push and fails when F1 drops by more than 3 points or when a prompt has no saved answer
+- After a change of a prompt or rule: run the dev set again, then `python -m eval.ci_gate --build` and `make export-cache`
+
 ## Pinned versions (8 Dec 2026)
 
 | Tool | Version |
@@ -430,6 +460,24 @@ Measured with `eval/bench_local_llm.py`, other apps closed, Ollama 0.40.21, flas
 | qwen3.5:4b (MLX nvfp4) | 11.1-11.6 / 8.6-11.6 | 150-220 | 116 s | 4.1-4.3 GB | read in full, num_ctx ignored |
 
 We use the GGUF build: a little slower, but about 1.2 GB less memory and it respects `num_ctx`
+
+## Licences
+
+Checked on 30 Dec 2026 on the pages of the models and packages
+
+| What | Licence | Used for |
+|---|---|---|
+| Qwen3.5 4B | Apache 2.0 | reads the fields, small judge |
+| Gemma 4 26B and 31B | Apache 2.0, called through the free Gemini API | judge, text-to-SQL, questions about the rules |
+| BAAI/bge-base-en-v1.5, bge-reranker-base | MIT | search |
+| docling layout and table models | Apache 2.0 and CDLA-Permissive 2.0 | reading a PDF |
+| RBI texts | RBI allows to reproduce them without changes when it is named as the source | rule texts |
+| Loan forms of real lenders | belong to the lenders: only links, hashes and labels are in this repo | test on real documents |
+| Synthetic loans and documents | made by this project | everything else |
+
+RBI texts are from the website of the Reserve Bank of India, https://www.rbi.org.in. This project has no connection to RBI
+
+Python packages have MIT, BSD or Apache licences, psycopg has LGPL 3.0. They are installed from PyPI and not copied into this repo
 
 ## Repo layout
 

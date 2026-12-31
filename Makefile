@@ -111,6 +111,13 @@ eval-drift:
 eval-real:
 	$(PY) -m eval.eval_real
 
+# everything in docker: database, api and web page on http://localhost:8501. the first start takes long
+up:
+	HOST_UID=$$(id -u) HOST_GID=$$(id -g) docker compose up -d --build --wait
+
+down:
+	docker compose down
+
 # speed of 50 dev documents through the api (make api and ollama have to run), then only the tables
 latency:
 	$(PY) -m eval.eval_latency --run
@@ -125,4 +132,26 @@ qa-sheet:
 qa:
 	$(PY) -m eval.eval_qa
 
-.PHONY: eval-real api ui synth-redteam eval-redteam eval-drift latency ablations qa-sheet qa synth-setup synth extract-synth eval check setup lint test db-up db-down ingest ingest-fixed embed seed-db eval-retrieval eval-sql real-docs extract-real
+# saved answers for a release, looks through all of them for text of real documents first
+export-cache:
+	$(PY) -m eval.export_cache
+
+# the check that also runs on github
+ci-gate:
+	$(PY) -m eval.ci_gate
+
+demo:
+	$(PY) -m src.ui.demo_page
+
+# scores of the rule checks again from the saved answers of the release, no model and no key needed
+# needs make setup, make db-up and the file cache.tar.gz from the release page
+reproduce:
+	$(PY) -m eval.export_cache --unpack cache.tar.gz
+	$(PY) -m src.db.fill_if_empty
+	$(PY) -m eval.reproduce
+
+# the 30 public loan forms are not in the archive. this loads them from the lenders and reads them again
+reproduce-real: extract-real
+	$(PY) -m eval.eval_extract
+
+.PHONY: up down export-cache ci-gate demo reproduce reproduce-real eval-real api ui synth-redteam eval-redteam eval-drift latency ablations qa-sheet qa synth-setup synth extract-synth eval check setup lint test db-up db-down ingest ingest-fixed embed seed-db eval-retrieval eval-sql real-docs extract-real

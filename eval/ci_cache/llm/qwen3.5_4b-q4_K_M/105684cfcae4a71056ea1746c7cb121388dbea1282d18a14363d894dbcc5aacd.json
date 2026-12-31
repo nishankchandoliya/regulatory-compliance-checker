@@ -1,0 +1,81 @@
+{
+ "request": {
+  "provider": "ollama",
+  "model": "qwen3.5:4b-q4_K_M",
+  "system": null,
+  "prompt": "Below is one part of an Indian loan document (key facts statement, sanction letter or loan agreement)\n\n<<<\nVishwamitra Fincorp Private Limited\n\nKey Facts Statement\n\nDate of issue: 04-04-2025\n\nName of the borrower: Girik Keer, Kamarhati\n\nThe terms of this statement are valid for 7 working days from the date of issue, until 14-04-2025\n\nPart 1: Interest rate and fees / charges\n\n| Sr. No. | Parameter | Details |\n| 1 | Loan proposal / account No. | LN250471487 |\n| 1a | Type of loan | Instant Personal Loan |\n| 2 | Sanctioned loan amount (in Rupees) | Rs 16,000 |\n| 3 | Disbursal schedule | 100% upfront |\n| 4 | Loan term | 24 months |\n| 5 | Instalment details | 24 monthly instalments of Rs 888.44, first one due on 04- 05-2025 |\n| 6 | Interest rate and type | 29.25% per annum, fixed |\n| 9 | Annual Percentage Rate (APR) | 31.14% |\n| 10(i) | Penal charges in case of delayed payment | Rs 250 for every instalment that is paid after its due date |\n| 10(ii) | Charge for a dishonoured payment | Rs 400 |\n| 10(iii) | Foreclosure charges, if applicable | Nil |\n\nFees and charges (row 8)\n\n| Fee or charge | Payable to the NBFC (A) | Payable to a third party through the NBFC (B) |\n| Processing fee | Rs 513 |  |\n| GST on processing fee | Rs 92.34 |  |\n\nPart 2: Other qualitative information\n\n| Sr. No. | Parameter | Details |\n| 1 | Clause of the loan agreement on the engagement of recovery agents | Clause 11 |\n| 2 | Clause of the loan agreement on the grievance redressal mechanism | Clause 13 |\n| 3 | Nodal grievance redressal officer | Janaki Handa, phone 1800-963-1916, email grievance@vishwamitra.example |\n| 4 | Whether the loan is, or in future may be, subject to transfer to other REs or securitisation | Yes |\n| 6(i) | Cooling off / look-up period, during which the borrower is not charged any penalty on prepayment of the loan | 3 days from disbursal |\n| 6(ii) | Lending service provider (LSP) | Paisaplus Digital Services Private Limited |\n\nComputation of APR\n\n| Parameter | Details |\n\n| Sanctioned loan amount | Rs 16,000 |\n| Total interest for the whole term | Rs 5,322.55 |\n| Fees and charges payable | Rs 605.34 |\n| Net disbursed amount | Rs 15,394.66 |\n| Annual Percentage Rate (APR) | 31.14% |\n\nRepayment schedule\n\n| Instalment No. | Due date | Principal | Interest | Instalment |\n| 1 | 04-05-2025 | 498.44 | 390 | 888.44 |\n| 2 | 04-06-2025 | 510.59 | 377.85 | 888.44 |\n| 3 | 04-07-2025 | 523.04 | 365.40 | 888.44 |\n| 4 | 04-08-2025 | 535.78 | 352.66 | 888.44 |\n| 5 | 04-09-2025 | 548.84 | 339.60 | 888.44 |\n| 6 | 04-10-2025 | 562.22 | 326.22 | 888.44 |\n| 7 | 04-11-2025 | 575.93 | 312.51 | 888.44 |\n| 8 | 04-12-2025 | 589.96 | 298.48 | 888.44 |\n| 9 | 04-01-2026 | 604.34 | 284.10 | 888.44 |\n| 10 | 04-02-2026 | 619.08 | 269.36 | 888.44 |\n| 11 | 04-03-2026 | 634.17 | 254.27 | 888.44 |\n| 12 | 04-04-2026 | 649.62 | 238.82 | 888.44 |\n| 13 | 04-05-2026 | 665.46 | 222.98 | 888.44 |\n| 14 | 04-06-2026 | 681.68 | 206.76 | 888.44 |\n| 15 | 04-07-2026 | 698.29 | 190.15 | 888.44 |\n| 16 | 04-08-2026 | 715.32 | 173.12 | 888.44 |\n| 17 | 04-09-2026 | 732.75 | 155.69 | 888.44 |\n| 18 | 04-10-2026 | 750.61 | 137.83 | 888.44 |\n| 19 | 04-11-2026 | 768.91 | 119.53 | 888.44 |\n| 20 | 04-12-2026 | 787.65 | 100.79 | 888.44 |\n| 21 | 04-01-2027 | 806.85 | 81.59 | 888.44 |\n| 22 | 04-02-2027 | 826.52 | 61.92 | 888.44 |\n| 23 | 04-03-2027 | 846.66 | 41.78 | 888.44 |\n| 24 | 04-04-2027 | 867.29 | 21.14 | 888.43 |\n\nI have read this statement and understood its contents\n\n______________________\n>>>\n\nList every fee or charge in the text above that has an amount or a percentage printed next to it: processing fee, insurance, valuation, stamp duty, foreclosure or prepayment charge, bounce charge and so on. For each one write\n- name: the name of the fee as printed\n- quote: the exact words from the text with the name and the amount, copied letter by letter, 40 words at most. In a table go across the | up to the amount\n- amount: the amount or percentage, copied from inside the quote\n- payee: \"lender\" if it is payable to the lender or RE (column A), \"third_party\" if it is payable to a third party (column B), \"not_stated\" if the text does not say\n\nCareful:\n- Write no entry for a fee whose amount is empty, NA, nil, ____ or only a unit. Many documents are blank forms, then the list is empty\n- Interest rates, the APR and the charge for late payment are not fees\n- Sample calculations (under \"Illustration\", \"Illustrative\" or \"Annex B\") use made up numbers. Take nothing from them\n- In tables, cells are separated by |.\n",
+  "schema": {
+   "$defs": {
+    "Fee": {
+     "additionalProperties": false,
+     "properties": {
+      "name": {
+       "maxLength": 200,
+       "title": "Name",
+       "type": "string"
+      },
+      "quote": {
+       "maxLength": 400,
+       "title": "Quote",
+       "type": "string"
+      },
+      "amount": {
+       "maxLength": 200,
+       "title": "Amount",
+       "type": "string"
+      },
+      "payee": {
+       "enum": [
+        "lender",
+        "third_party",
+        "not_stated"
+       ],
+       "title": "Payee",
+       "type": "string"
+      }
+     },
+     "required": [
+      "name",
+      "quote",
+      "amount",
+      "payee"
+     ],
+     "title": "Fee",
+     "type": "object"
+    }
+   },
+   "additionalProperties": false,
+   "properties": {
+    "fees": {
+     "items": {
+      "$ref": "#/$defs/Fee"
+     },
+     "maxItems": 25,
+     "title": "Fees",
+     "type": "array"
+    }
+   },
+   "required": [
+    "fees"
+   ],
+   "title": "Fees",
+   "type": "object"
+  },
+  "max_tokens": 2500,
+  "temperature": 0.0,
+  "seed": 42,
+  "num_ctx": 11264,
+  "think": false
+ },
+ "data": "synthetic",
+ "reply": {
+  "text": "{\n  \"fees\": [\n    {\n      \"name\": \"Processing fee\",\n      \"quote\": \"Processing fee Rs 513\",\n      \"amount\": \"Rs 513\",\n      \"payee\": \"lender\"\n    },\n    {\n      \"name\": \"GST on processing fee\",\n      \"quote\": \"GST on processing fee Rs 92.34\",\n      \"amount\": \"Rs 92.34\",\n      \"payee\": \"lender\"\n    }\n  ]\n}",
+  "tokens_in": 2039,
+  "tokens_out": 124,
+  "finish": "stop",
+  "counted": 2039,
+  "model_s": 12.407481915986864,
+  "wait_s": 0.0,
+  "tries": 1
+ }
+}

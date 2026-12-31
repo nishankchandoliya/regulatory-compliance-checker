@@ -1,0 +1,8 @@
+# only what the image needs, above all no .env and no data
+*
+!requirements.txt
+!requirements-lock.txt
+!src
+!synth
+!configs
+**/__pycache__

@@ -16,7 +16,11 @@ for name in ("LANGSMITH_TRACING", "LANGSMITH_TRACING_V2", "LANGCHAIN_TRACING_V2"
 
 def load_settings(path=SETTINGS_PATH):
     with open(path) as f:
-        return yaml.safe_load(f)
+        out = yaml.safe_load(f)
+    # inside docker the local model is not on localhost
+    if os.environ.get("OLLAMA_URL"):
+        out["llm"]["ollama"]["base_url"] = os.environ["OLLAMA_URL"]
+    return out
 
 
 settings = load_settings()

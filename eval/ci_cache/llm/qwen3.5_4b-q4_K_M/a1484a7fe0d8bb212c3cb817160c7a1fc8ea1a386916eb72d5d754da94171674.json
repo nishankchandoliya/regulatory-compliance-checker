@@ -1,0 +1,81 @@
+{
+ "request": {
+  "provider": "ollama",
+  "model": "qwen3.5:4b-q4_K_M",
+  "system": null,
+  "prompt": "Below is one part of an Indian loan document (key facts statement, sanction letter or loan agreement)\n\n<<<\nVayuveg Fincorp Private Limited\n\nKey Facts Statement\n\nDate of issue: 07-08-2026\n\nName of the borrower: Zilmil Johal, Morena\n\nThe terms of this statement are valid for 10 working days from the date of issue, until 21-08-2026\n\nPart 1: Interest rate and fees / charges\n\n| Sr. No. | Parameter | Details |\n| 1 | Loan proposal / account No. | LN260875444 |\n| 1a | Type of loan | Salary Advance |\n| 2 | Sanctioned loan amount (in Rupees) | Rs 26,000 |\n| 3 | Disbursal schedule | 100% upfront |\n| 4 | Loan term | 3 months |\n| 5 | Instalment details | 3 monthly instalments of Rs 10,076.30, first one due on 07- 09-2026 |\n| 6 | Interest rate and type | 25.25% per annum, floating |\n| 9 | Annual Percentage Rate (APR) | 44.40% |\n| 10(i) | Penal charges in case of delayed payment | 3% per month on the overdue instalment, charged for the days of delay |\n| 10(ii) | Charge for a dishonoured payment | Rs 400 |\n| 10(iii) | Foreclosure charges, if applicable | 5% of the principal outstanding on the date of foreclosure |\n\nFees and charges (row 8)\n\n| Fee or charge | Payable to the NBFC (A) | Payable to a third party through the NBFC (B) |\n| Processing fee | Rs 701 |  |\n| Credit report fee | Rs 50 |  |\n| GST on processing fee |  | Rs 126.18 |\n\nPart 2: Other qualitative information\n\n| Sr. No. | Parameter | Details |\n| 1 | Clause of the loan agreement on the engagement of recovery agents | Clause 11 |\n| 2 | Clause of the loan agreement on the grievance redressal mechanism | Clause 13 |\n| 3 | Nodal grievance redressal officer | Kritika Brar, phone 1800-488-5422, email grievance@vayuveg.example |\n| 4 | Whether the loan is, or in future may be, subject to transfer to other REs or securitisation | Yes |\n| 6(i) | Cooling off / look-up period, during which the borrower is not charged any penalty on prepayment of the loan | 3 days from disbursal |\n| 6(ii) | Lending service provider (LSP) | Chakra Digital Services Private Limited |\n\n| Parameter | Details |\n| Sanctioned loan amount | Rs 26,000 |\n| Total interest for the whole term | Rs 1,228.89 |\n| Fees and charges payable | Rs 877.18 |\n| Net disbursed amount | Rs 25,122.82 |\n| Annual Percentage Rate (APR) | 44.40% |\n\nRepayment schedule\n\n| Instalment No. | Due date | Principal | Interest | Instalment |\n| 1 | 07-09-2026 | 9,466.09 | 610.21 | 10,076.30 |\n| 2 | 07-10-2026 | 9,665.27 | 411.03 | 10,076.30 |\n| 3 | 07-11-2026 | 9,868.64 | 207.65 | 10,076.29 |\n\nI have read this statement and understood its contents\n\n______________________\n>>>\n\nList every fee or charge in the text above that has an amount or a percentage printed next to it: processing fee, insurance, valuation, stamp duty, foreclosure or prepayment charge, bounce charge and so on. For each one write\n- name: the name of the fee as printed\n- quote: the exact words from the text with the name and the amount, copied letter by letter, 40 words at most. In a table go across the | up to the amount\n- amount: the amount or percentage, copied from inside the quote\n- payee: \"lender\" if it is payable to the lender or RE (column A), \"third_party\" if it is payable to a third party (column B), \"not_stated\" if the text does not say\n\nCareful:\n- Write no entry for a fee whose amount is empty, NA, nil, ____ or only a unit. Many documents are blank forms, then the list is empty\n- Interest rates, the APR and the charge for late payment are not fees\n- Sample calculations (under \"Illustration\", \"Illustrative\" or \"Annex B\") use made up numbers. Take nothing from them\n- In tables, cells are separated by |.\n",
+  "schema": {
+   "$defs": {
+    "Fee": {
+     "additionalProperties": false,
+     "properties": {
+      "name": {
+       "maxLength": 200,
+       "title": "Name",
+       "type": "string"
+      },
+      "quote": {
+       "maxLength": 400,
+       "title": "Quote",
+       "type": "string"
+      },
+      "amount": {
+       "maxLength": 200,
+       "title": "Amount",
+       "type": "string"
+      },
+      "payee": {
+       "enum": [
+        "lender",
+        "third_party",
+        "not_stated"
+       ],
+       "title": "Payee",
+       "type": "string"
+      }
+     },
+     "required": [
+      "name",
+      "quote",
+      "amount",
+      "payee"
+     ],
+     "title": "Fee",
+     "type": "object"
+    }
+   },
+   "additionalProperties": false,
+   "properties": {
+    "fees": {
+     "items": {
+      "$ref": "#/$defs/Fee"
+     },
+     "maxItems": 25,
+     "title": "Fees",
+     "type": "array"
+    }
+   },
+   "required": [
+    "fees"
+   ],
+   "title": "Fees",
+   "type": "object"
+  },
+  "max_tokens": 2500,
+  "temperature": 0.0,
+  "seed": 42,
+  "num_ctx": 11264,
+  "think": false
+ },
+ "data": "synthetic",
+ "reply": {
+  "text": "{\n  \"fees\": [\n    {\n      \"name\": \"Processing fee\",\n      \"quote\": \"Processing fee Rs 701\",\n      \"amount\": \"Rs 701\",\n      \"payee\": \"lender\"\n    },\n    {\n      \"name\": \"GST on processing fee\",\n      \"quote\": \"GST on processing fee Rs 126.18\",\n      \"amount\": \"Rs 126.18\",\n      \"payee\": \"third_party\"\n    },\n    {\n      \"name\": \"Credit report fee\",\n      \"quote\": \"Credit report fee Rs 50\",\n      \"amount\": \"Rs 50\",\n      \"payee\": \"lender\"\n    },\n    {\n      \"name\": \"Charge for a dishonoured payment\",\n      \"quote\": \"Charge for a dishonoured payment Rs 400\",\n      \"amount\": \"Rs 400\",\n      \"payee\": \"lender\"\n    },\n    {\n      \"name\": \"Foreclosure charges\",\n      \"quote\": \"Foreclosure charges, if applicable 5% of the principal outstanding on the date of foreclosure\",\n      \"amount\": \"5%\",\n      \"payee\": \"lender\"\n    }\n  ]\n}",
+  "tokens_in": 1205,
+  "tokens_out": 297,
+  "finish": "stop",
+  "counted": 1205,
+  "model_s": 18.57330758299213,
+  "wait_s": 0.0,
+  "tries": 1
+ }
+}

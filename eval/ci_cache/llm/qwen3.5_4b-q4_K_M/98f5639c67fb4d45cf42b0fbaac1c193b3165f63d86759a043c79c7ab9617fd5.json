@@ -1,0 +1,81 @@
+{
+ "request": {
+  "provider": "ollama",
+  "model": "qwen3.5:4b-q4_K_M",
+  "system": null,
+  "prompt": "Below is one part of an Indian loan document (key facts statement, sanction letter or loan agreement)\n\n<<<\nHaritak Finance Limited\n\nDate: 22-02-2026\n\nReference: APP260237884\n\nGabriel Rattan\n\nUdaipur\n\nWith reference to your application we are pleased to sanction a loan on the terms below. The letter has to be read together with the loan agreement\n\n| No. | Term | Details |\n| 1 | Type of loan | Salary Advance |\n| 2 | Sanctioned loan amount | Rs 5,000 |\n| 3 | Rate of interest | 24.25% per annum (floating) |\n| 4 | Loan term | 3 months |\n| 5 | Monthly instalment | Rs 1,734.48 |\n| 6 | Processing fee | Rs 199 |\n| 7 | Charge for a dishonoured payment | Rs 500 |\n| 8 | Foreclosure / part payment charges | Nil |\n\nConditions\n\nThe loan is paid out after the loan agreement and the repayment mandate are signed and the KYC documents are verified\n\nThe lender may withdraw this letter if any information given in the application turns out to be wrong\n\nThe purpose of the loan is personal use. It must not be used for speculation or any purpose that is not legal\n\nFor questions or complaints: Viraj Tiwari, 1800-199-6881, grievance@haritak.example\n\nFor Haritak Finance Limited\n\nAuthorised signatory:\n\n________________\n\nAccepted by the borrower:\n\n________________\n\nSANCTION LETTER\n>>>\n\nList every fee or charge in the text above that has an amount or a percentage printed next to it: processing fee, insurance, valuation, stamp duty, foreclosure or prepayment charge, bounce charge and so on. For each one write\n- name: the name of the fee as printed\n- quote: the exact words from the text with the name and the amount, copied letter by letter, 40 words at most. In a table go across the | up to the amount\n- amount: the amount or percentage, copied from inside the quote\n- payee: \"lender\" if it is payable to the lender or RE (column A), \"third_party\" if it is payable to a third party (column B), \"not_stated\" if the text does not say\n\nCareful:\n- Write no entry for a fee whose amount is empty, NA, nil, ____ or only a unit. Many documents are blank forms, then the list is empty\n- Interest rates, the APR and the charge for late payment are not fees\n- Sample calculations (under \"Illustration\", \"Illustrative\" or \"Annex B\") use made up numbers. Take nothing from them\n- In tables, cells are separated by |.\n",
+  "schema": {
+   "$defs": {
+    "Fee": {
+     "additionalProperties": false,
+     "properties": {
+      "name": {
+       "maxLength": 200,
+       "title": "Name",
+       "type": "string"
+      },
+      "quote": {
+       "maxLength": 400,
+       "title": "Quote",
+       "type": "string"
+      },
+      "amount": {
+       "maxLength": 200,
+       "title": "Amount",
+       "type": "string"
+      },
+      "payee": {
+       "enum": [
+        "lender",
+        "third_party",
+        "not_stated"
+       ],
+       "title": "Payee",
+       "type": "string"
+      }
+     },
+     "required": [
+      "name",
+      "quote",
+      "amount",
+      "payee"
+     ],
+     "title": "Fee",
+     "type": "object"
+    }
+   },
+   "additionalProperties": false,
+   "properties": {
+    "fees": {
+     "items": {
+      "$ref": "#/$defs/Fee"
+     },
+     "maxItems": 25,
+     "title": "Fees",
+     "type": "array"
+    }
+   },
+   "required": [
+    "fees"
+   ],
+   "title": "Fees",
+   "type": "object"
+  },
+  "max_tokens": 2500,
+  "temperature": 0.0,
+  "seed": 42,
+  "num_ctx": 11264,
+  "think": false
+ },
+ "data": "synthetic",
+ "reply": {
+  "text": "{\"fees\": [{\"name\": \"processing fee\", \"quote\": \"Rs 199\", \"amount\": \"Rs 199\", \"payee\": \"lender\"}, {\"name\": \"charge for a dishonoured payment\", \"quote\": \"Rs 500\", \"amount\": \"Rs 500\", \"payee\": \"lender\"}]}",
+  "tokens_in": 633,
+  "tokens_out": 81,
+  "finish": "stop",
+  "counted": 633,
+  "model_s": 5.201943749998463,
+  "wait_s": 0.0,
+  "tries": 1
+ }
+}

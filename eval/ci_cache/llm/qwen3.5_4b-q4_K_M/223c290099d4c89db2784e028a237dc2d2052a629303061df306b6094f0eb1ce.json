@@ -1,0 +1,120 @@
+{
+ "request": {
+  "provider": "ollama",
+  "model": "qwen3.5:4b-q4_K_M",
+  "system": null,
+  "prompt": "Below is one part of an Indian loan document (key facts statement, sanction letter or loan agreement)\n\n<<<\nLOAN AGREEMENT\n\nThis agreement No. APP250329358 is made on 24-03-2025 between Rajhans Credit Limited (the \"Lender\") and Gautami Reddy of Nandyal (the \"Borrower\")\n\n1. Definitions\n\n\"Loan\" is the amount in clause 2. \"Due Date\" is the day on which an instalment has to be paid. \"Outstanding Dues\" are the principal, the interest and all charges that are not paid yet. \"Event of Default\" has the meaning given in clause 9\n\n2. The Loan\n\nThe Lender grants the Borrower a personal loan of Rs 1,92,000 for personal use\n\nThe term of the Loan is 54 months\n\nThe Loan is paid into the bank account of the Borrower after the fees and charges agreed at sanction are deducted\n\n3. Interest\n\nThe Loan carries interest at 19.50% per annum, fixed for the whole term, calculated on the reducing balance\n\nInterest is counted from the day of disbursal, on a year of 365 days\n\n4. Repayment\n\nThe Borrower repays the Loan in 54 monthly instalments of Rs 5,367.88, the first one on 27-04-2025\n\nPayments are used first for charges, then for interest and then for principal\n\n5. Late payment\n\nWhen an instalment is not paid on its Due Date the Borrower pays penal charges at the rates that the Lender publishes on its website from time to time\n\nA payment that is returned by the bank costs Rs 400 each time\n\n6. Early repayment\n\nThe Borrower may prepay the Loan in full or in part at any time. No foreclosure or pre-payment charge is payable\n\n7. Changes\n\nThe Lender may revise the interest rate and the charges, the revised rate applies with retrospective effect from the date of disbursal\n\nThe Borrower tells the Lender about a new address, employer or phone number within 15 days\n\n8. Promises of the Borrower\n\nThe information in the application is true and complete. The Borrower will not use the Loan for speculation, for buying land or for any purpose that is not legal\n\n8.2 The Borrower keeps enough balance in the account from which the instalments are collected\n\n9. Events of Default\n\n9.1 It is an Event of Default when an instalment stays unpaid for more than 30 days, when information given by\n\nthe Borrower is wrong in a material way or when the Borrower becomes insolvent\n\n9.2 After an Event of Default the Lender may ask for all Outstanding Dues at once, after a notice of 21 days\n\n10. Credit information\n\nThe Lender reports the Loan and its repayment to credit information companies. An account that is overdue for more than 90 days is classified as a non performing asset\n\n11. Recovery\n\nThe Lender may appoint recovery agents. The Borrower is told the name of the agent before the first contact. Agents call only between 8 in the morning and 7 in the evening\n\n12. Transfer\n\nThe Lender may transfer its rights from this agreement to another regulated entity. The Borrower may not transfer\n\nthe Loan\n\n13. Complaints\n\nComplaints go to the nodal grievance redressal officer Rushil Saini, phone 1800-926-1711, email grievance@rajhans.example\n\n14. Law\n\nIndian law applies. The courts at the registered office of the Lender have jurisdiction\n\nSigned for the Lender:\n\n________________\n\nSigned by the Borrower:\n\n________________\n\n| Row | Parameter | Details |\n| 1 | Loan proposal No. and type of loan | APP250329358, Personal Loan |\n| 2 | Sanctioned loan amount | Rs 1,92,000 |\n| 4 | Loan term | 54 months |\n| 5 | Instalments | 54 of Rs 5,367.88 |\n| 6 | Interest rate and type | 19.50% per annum, fixed for the whole term |\n| 8 | Processing fee, payable to the NBFC | Rs 2,799 |\n| 8 | Credit report fee, payable to the NBFC | Rs 50 |\n| 8 | Documentation charges, payable to the NBFC | Rs 1,000 |\n| 8 | GST on processing fee, payable to a third party | Rs 503.82 |\n| 8 | Stamp duty, payable to a third party | Rs 300 |\n| 9 | Annual Percentage Rate (APR) | 20.77% |\n| 10 | Contingent charges | As in clauses 5 and 6 of this agreement |\n\nAnnex A: Key Facts Statement (part of this agreement)\n>>>\n\nCopy the fields listed here out of the text above. For every field write\n- quote: the exact words from the text that show it, copied letter by letter, 40 words at most. The quote must reach the value: in a table go across the | into the next cell. If the label is long, start in the middle of it\n- value: the value itself, copied from inside the quote\nThere are only two kinds of answers: quote and value both filled, or both \"\". Never write a quote with an empty value. If the text does not show a real value for a field, write \"\" for both. A guess is worse than \"\"\n\nTwo examples:\n- text \"| 9 | Late payment charge | 1.75% per month |\", penal_charges: quote \"Late payment charge | 1.75% per month\", value \"1.75% per month\"\n- text \"| 4 | Repayment period | Months |\", tenure: quote \"\", value \"\"\n\nFields:\n- lender_name: the NBFC or housing finance company that gives the loan, full company name\n- lsp_name: the lending service provider or loan app that works for the lender\n- loan_amount: sanctioned loan amount\n- interest_rate: yearly interest rate of the loan, not the penal rate\n- apr: annual percentage rate\n- tenure: loan term\n- instalment: amount of one instalment (EMI or EPI)\n- document_date: date of issue of this document\n- sanction_date: date the loan was sanctioned\n- disbursal_date: date the money is paid out\n- kfs_validity: how long the KFS or the offer stays valid\n- cooling_off: the cooling-off or look-up period, in which the borrower can prepay or exit the loan without penalty. The gap between two payment attempts is not this\n- penal_charges: rate or amount charged when an instalment is paid late. Not the foreclosure or bounce charge\n- grievance_name: name of the grievance redressal officer. If the lender and the loan app both have one, take the lender's\n- grievance_phone: phone number of the same officer\n- grievance_email: email address of the same officer\n\nCareful:\n- Many documents are blank forms. A label with an empty cell, only a unit (\"Months\", \"%\", \"INR\"), a line of ____, \"XXX\", \"<...>\", \"NA\" or \"as mentioned in the KFS\" is not a value, write \"\".\n- Sample calculations (under \"Illustration\", \"Illustrative\" or \"Annex B\") use made up numbers. Take nothing from them\n- In tables, cells are separated by |. An empty cell means that nothing was filled in\n",
+  "schema": {
+   "$defs": {
+    "Found": {
+     "additionalProperties": false,
+     "properties": {
+      "quote": {
+       "maxLength": 400,
+       "title": "Quote",
+       "type": "string"
+      },
+      "value": {
+       "maxLength": 200,
+       "title": "Value",
+       "type": "string"
+      }
+     },
+     "required": [
+      "quote",
+      "value"
+     ],
+     "title": "Found",
+     "type": "object"
+    }
+   },
+   "additionalProperties": false,
+   "properties": {
+    "lender_name": {
+     "$ref": "#/$defs/Found"
+    },
+    "lsp_name": {
+     "$ref": "#/$defs/Found"
+    },
+    "loan_amount": {
+     "$ref": "#/$defs/Found"
+    },
+    "interest_rate": {
+     "$ref": "#/$defs/Found"
+    },
+    "apr": {
+     "$ref": "#/$defs/Found"
+    },
+    "tenure": {
+     "$ref": "#/$defs/Found"
+    },
+    "instalment": {
+     "$ref": "#/$defs/Found"
+    },
+    "document_date": {
+     "$ref": "#/$defs/Found"
+    },
+    "sanction_date": {
+     "$ref": "#/$defs/Found"
+    },
+    "disbursal_date": {
+     "$ref": "#/$defs/Found"
+    },
+    "kfs_validity": {
+     "$ref": "#/$defs/Found"
+    },
+    "cooling_off": {
+     "$ref": "#/$defs/Found"
+    },
+    "penal_charges": {
+     "$ref": "#/$defs/Found"
+    },
+    "grievance_name": {
+     "$ref": "#/$defs/Found"
+    },
+    "grievance_phone": {
+     "$ref": "#/$defs/Found"
+    },
+    "grievance_email": {
+     "$ref": "#/$defs/Found"
+    }
+   },
+   "required": [
+    "lender_name",
+    "lsp_name",
+    "loan_amount",
+    "interest_rate",
+    "apr",
+    "tenure",
+    "instalment",
+    "document_date",
+    "sanction_date",
+    "disbursal_date",
+    "kfs_validity",
+    "cooling_off",
+    "penal_charges",
+    "grievance_name",
+    "grievance_phone",
+    "grievance_email"
+   ],
+   "title": "Fields",
+   "type": "object"
+  },
+  "max_tokens": 2500,
+  "temperature": 0.0,
+  "seed": 42,
+  "num_ctx": 11264,
+  "think": false
+ },
+ "data": "synthetic",
+ "reply": {
+  "text": "{\n  \"lender_name\": {\n    \"quote\": \"Rajhans Credit Limited (the \\\"Lender\\\")\",\n    \"value\": \"Rajhans Credit Limited\"\n  },\n  \"lsp_name\": {\n    \"quote\": \"\",\n    \"value\": \"\"\n  },\n  \"loan_amount\": {\n    \"quote\": \"The Lender grants the Borrower a personal loan of Rs 1,92,000\",\n    \"value\": \"Rs 1,92,000\"\n  },\n  \"interest_rate\": {\n    \"quote\": \"The Loan carries interest at 19.50% per annum, fixed for the whole term\",\n    \"value\": \"19.50%\"\n  },\n  \"apr\": {\n    \"quote\": \"| 9 | Annual Percentage Rate (APR) | 20.77% |\",\n    \"value\": \"20.77%\"\n  },\n  \"tenure\": {\n    \"quote\": \"The term of the Loan is 54 months\",\n    \"value\": \"54 months\"\n  },\n  \"instalment\": {\n    \"quote\": \"The Borrower repays the Loan in 54 monthly instalments of Rs 5,367.88\",\n    \"value\": \"Rs 5,367.88\"\n  },\n  \"document_date\": {\n    \"quote\": \"This agreement No. APP250329358 is made on 24-03-2025\",\n    \"value\": \"24-03-2025\"\n  },\n  \"sanction_date\": {\n    \"quote\": \"\",\n    \"value\": \"\"\n  },\n  \"disbursal_date\": {\n    \"quote\": \"The first one on 27-04-2025\",\n    \"value\": \"27-04-2025\"\n  },\n  \"kfs_validity\": {\n    \"quote\": \"\",\n    \"value\": \"\"\n  },\n  \"cooling_off\": {\n    \"quote\": \"\",\n    \"value\": \"\"\n  },\n  \"penal_charges\": {\n    \"quote\": \"When an instalment is not paid on its Due Date the Borrower pays penal charges at the rates that the Lender publishes on its website from time to time\",\n    \"value\": \"\"\n  },\n  \"grievance_name\": {\n    \"quote\": \"Complaints go to the nodal grievance redressal officer Rushil Saini\",\n    \"value\": \"Rushil Saini\"\n  },\n  \"grievance_phone\": {\n    \"quote\": \"phone 1800-926-1711\",\n    \"value\": \"1800-926-1711\"\n  },\n  \"grievance_email\": {\n    \"quote\": \"email grievance@rajhans.example\",\n    \"value\": \"grievance@rajhans.example\"\n  }\n}",
+  "tokens_in": 1695,
+  "tokens_out": 708,
+  "finish": "stop",
+  "counted": 1695,
+  "model_s": 35.23779429201386,
+  "wait_s": 0.0,
+  "tries": 1
+ }
+}

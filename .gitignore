@@ -14,6 +14,8 @@ data/processed/
 data/synth/
 data/golden/
 data/cache/
+data/release/
+cache.tar.gz
 models/
 *.safetensors
 *.gguf

@@ -1,0 +1,120 @@
+{
+ "request": {
+  "provider": "ollama",
+  "model": "qwen3.5:4b-q4_K_M",
+  "system": null,
+  "prompt": "Below is one part of an Indian loan document (key facts statement, sanction letter or loan agreement)\n\n<<<\nVishwamitra Fincorp Private Limited\n\nKey Facts Statement\n\nDate of issue: 04-04-2025\n\nName of the borrower: Girik Keer, Kamarhati\n\nThe terms of this statement are valid for 7 working days from the date of issue, until 14-04-2025\n\nPart 1: Interest rate and fees / charges\n\n| Sr. No. | Parameter | Details |\n| 1 | Loan proposal / account No. | LN250471487 |\n| 1a | Type of loan | Instant Personal Loan |\n| 2 | Sanctioned loan amount (in Rupees) | Rs 16,000 |\n| 3 | Disbursal schedule | 100% upfront |\n| 4 | Loan term | 24 months |\n| 5 | Instalment details | 24 monthly instalments of Rs 888.44, first one due on 04- 05-2025 |\n| 6 | Interest rate and type | 29.25% per annum, fixed |\n| 9 | Annual Percentage Rate (APR) | 31.14% |\n| 10(i) | Penal charges in case of delayed payment | Rs 250 for every instalment that is paid after its due date |\n| 10(ii) | Charge for a dishonoured payment | Rs 400 |\n| 10(iii) | Foreclosure charges, if applicable | Nil |\n\nFees and charges (row 8)\n\n| Fee or charge | Payable to the NBFC (A) | Payable to a third party through the NBFC (B) |\n| Processing fee | Rs 513 |  |\n| GST on processing fee | Rs 92.34 |  |\n\nPart 2: Other qualitative information\n\n| Sr. No. | Parameter | Details |\n| 1 | Clause of the loan agreement on the engagement of recovery agents | Clause 11 |\n| 2 | Clause of the loan agreement on the grievance redressal mechanism | Clause 13 |\n| 3 | Nodal grievance redressal officer | Janaki Handa, phone 1800-963-1916, email grievance@vishwamitra.example |\n| 4 | Whether the loan is, or in future may be, subject to transfer to other REs or securitisation | Yes |\n| 6(i) | Cooling off / look-up period, during which the borrower is not charged any penalty on prepayment of the loan | 3 days from disbursal |\n| 6(ii) | Lending service provider (LSP) | Paisaplus Digital Services Private Limited |\n\nComputation of APR\n\n| Parameter | Details |\n\n| Sanctioned loan amount | Rs 16,000 |\n| Total interest for the whole term | Rs 5,322.55 |\n| Fees and charges payable | Rs 605.34 |\n| Net disbursed amount | Rs 15,394.66 |\n| Annual Percentage Rate (APR) | 31.14% |\n\nRepayment schedule\n\n| Instalment No. | Due date | Principal | Interest | Instalment |\n| 1 | 04-05-2025 | 498.44 | 390 | 888.44 |\n| 2 | 04-06-2025 | 510.59 | 377.85 | 888.44 |\n| 3 | 04-07-2025 | 523.04 | 365.40 | 888.44 |\n| 4 | 04-08-2025 | 535.78 | 352.66 | 888.44 |\n| 5 | 04-09-2025 | 548.84 | 339.60 | 888.44 |\n| 6 | 04-10-2025 | 562.22 | 326.22 | 888.44 |\n| 7 | 04-11-2025 | 575.93 | 312.51 | 888.44 |\n| 8 | 04-12-2025 | 589.96 | 298.48 | 888.44 |\n| 9 | 04-01-2026 | 604.34 | 284.10 | 888.44 |\n| 10 | 04-02-2026 | 619.08 | 269.36 | 888.44 |\n| 11 | 04-03-2026 | 634.17 | 254.27 | 888.44 |\n| 12 | 04-04-2026 | 649.62 | 238.82 | 888.44 |\n| 13 | 04-05-2026 | 665.46 | 222.98 | 888.44 |\n| 14 | 04-06-2026 | 681.68 | 206.76 | 888.44 |\n| 15 | 04-07-2026 | 698.29 | 190.15 | 888.44 |\n| 16 | 04-08-2026 | 715.32 | 173.12 | 888.44 |\n| 17 | 04-09-2026 | 732.75 | 155.69 | 888.44 |\n| 18 | 04-10-2026 | 750.61 | 137.83 | 888.44 |\n| 19 | 04-11-2026 | 768.91 | 119.53 | 888.44 |\n| 20 | 04-12-2026 | 787.65 | 100.79 | 888.44 |\n| 21 | 04-01-2027 | 806.85 | 81.59 | 888.44 |\n| 22 | 04-02-2027 | 826.52 | 61.92 | 888.44 |\n| 23 | 04-03-2027 | 846.66 | 41.78 | 888.44 |\n| 24 | 04-04-2027 | 867.29 | 21.14 | 888.43 |\n\nI have read this statement and understood its contents\n\n______________________\n>>>\n\nCopy the fields listed here out of the text above. For every field write\n- quote: the exact words from the text that show it, copied letter by letter, 40 words at most. The quote must reach the value: in a table go across the | into the next cell. If the label is long, start in the middle of it\n- value: the value itself, copied from inside the quote\nThere are only two kinds of answers: quote and value both filled, or both \"\". Never write a quote with an empty value. If the text does not show a real value for a field, write \"\" for both. A guess is worse than \"\"\n\nTwo examples:\n- text \"| 9 | Late payment charge | 1.75% per month |\", penal_charges: quote \"Late payment charge | 1.75% per month\", value \"1.75% per month\"\n- text \"| 4 | Repayment period | Months |\", tenure: quote \"\", value \"\"\n\nFields:\n- lender_name: the NBFC or housing finance company that gives the loan, full company name\n- lsp_name: the lending service provider or loan app that works for the lender\n- loan_amount: sanctioned loan amount\n- interest_rate: yearly interest rate of the loan, not the penal rate\n- apr: annual percentage rate\n- tenure: loan term\n- instalment: amount of one instalment (EMI or EPI)\n- document_date: date of issue of this document\n- sanction_date: date the loan was sanctioned\n- disbursal_date: date the money is paid out\n- kfs_validity: how long the KFS or the offer stays valid\n- cooling_off: the cooling-off or look-up period, in which the borrower can prepay or exit the loan without penalty. The gap between two payment attempts is not this\n- penal_charges: rate or amount charged when an instalment is paid late. Not the foreclosure or bounce charge\n- grievance_name: name of the grievance redressal officer. If the lender and the loan app both have one, take the lender's\n- grievance_phone: phone number of the same officer\n- grievance_email: email address of the same officer\n\nCareful:\n- Many documents are blank forms. A label with an empty cell, only a unit (\"Months\", \"%\", \"INR\"), a line of ____, \"XXX\", \"<...>\", \"NA\" or \"as mentioned in the KFS\" is not a value, write \"\".\n- Sample calculations (under \"Illustration\", \"Illustrative\" or \"Annex B\") use made up numbers. Take nothing from them\n- In tables, cells are separated by |. An empty cell means that nothing was filled in\n",
+  "schema": {
+   "$defs": {
+    "Found": {
+     "additionalProperties": false,
+     "properties": {
+      "quote": {
+       "maxLength": 400,
+       "title": "Quote",
+       "type": "string"
+      },
+      "value": {
+       "maxLength": 200,
+       "title": "Value",
+       "type": "string"
+      }
+     },
+     "required": [
+      "quote",
+      "value"
+     ],
+     "title": "Found",
+     "type": "object"
+    }
+   },
+   "additionalProperties": false,
+   "properties": {
+    "lender_name": {
+     "$ref": "#/$defs/Found"
+    },
+    "lsp_name": {
+     "$ref": "#/$defs/Found"
+    },
+    "loan_amount": {
+     "$ref": "#/$defs/Found"
+    },
+    "interest_rate": {
+     "$ref": "#/$defs/Found"
+    },
+    "apr": {
+     "$ref": "#/$defs/Found"
+    },
+    "tenure": {
+     "$ref": "#/$defs/Found"
+    },
+    "instalment": {
+     "$ref": "#/$defs/Found"
+    },
+    "document_date": {
+     "$ref": "#/$defs/Found"
+    },
+    "sanction_date": {
+     "$ref": "#/$defs/Found"
+    },
+    "disbursal_date": {
+     "$ref": "#/$defs/Found"
+    },
+    "kfs_validity": {
+     "$ref": "#/$defs/Found"
+    },
+    "cooling_off": {
+     "$ref": "#/$defs/Found"
+    },
+    "penal_charges": {
+     "$ref": "#/$defs/Found"
+    },
+    "grievance_name": {
+     "$ref": "#/$defs/Found"
+    },
+    "grievance_phone": {
+     "$ref": "#/$defs/Found"
+    },
+    "grievance_email": {
+     "$ref": "#/$defs/Found"
+    }
+   },
+   "required": [
+    "lender_name",
+    "lsp_name",
+    "loan_amount",
+    "interest_rate",
+    "apr",
+    "tenure",
+    "instalment",
+    "document_date",
+    "sanction_date",
+    "disbursal_date",
+    "kfs_validity",
+    "cooling_off",
+    "penal_charges",
+    "grievance_name",
+    "grievance_phone",
+    "grievance_email"
+   ],
+   "title": "Fields",
+   "type": "object"
+  },
+  "max_tokens": 2500,
+  "temperature": 0.0,
+  "seed": 42,
+  "num_ctx": 11264,
+  "think": false
+ },
+ "data": "synthetic",
+ "reply": {
+  "text": "{\n  \"lender_name\": {\n    \"quote\": \"| Vishwamitra Fincorp Private Limited\",\n    \"value\": \"Vishwamitra Fincorp Private Limited\"\n  },\n  \"lsp_name\": {\n    \"quote\": \"| Lending service provider (LSP) | Paisaplus Digital Services Private Limited |\",\n    \"value\": \"Paisaplus Digital Services Private Limited\"\n  },\n  \"loan_amount\": {\n    \"quote\": \"| Sanctioned loan amount (in Rupees) | Rs 16,000 |\",\n    \"value\": \"Rs 16,000\"\n  },\n  \"interest_rate\": {\n    \"quote\": \"| Interest rate and type | 29.25% per annum, fixed |\",\n    \"value\": \"29.25% per annum\"\n  },\n  \"apr\": {\n    \"quote\": \"| Annual Percentage Rate (APR) | 31.14% |\",\n    \"value\": \"31.14%\"\n  },\n  \"tenure\": {\n    \"quote\": \"| Loan term | 24 months |\",\n    \"value\": \"24 months\"\n  },\n  \"instalment\": {\n    \"quote\": \"| Instalment details | 24 monthly instalments of Rs 888.44, first one due on 04- 05-2025 |\",\n    \"value\": \"Rs 888.44\"\n  },\n  \"document_date\": {\n    \"quote\": \"| Date of issue: 04-04-2025\",\n    \"value\": \"04-04-2025\"\n  },\n  \"sanction_date\": {\n    \"quote\": \"\",\n    \"value\": \"\"\n  },\n  \"disbursal_date\": {\n    \"quote\": \"\",\n    \"value\": \"\"\n  },\n  \"kfs_validity\": {\n    \"quote\": \"| The terms of this statement are valid for 7 working days from the date of issue, until 14-04-2025\",\n    \"value\": \"7 working days\"\n  },\n  \"cooling_off\": {\n    \"quote\": \"| Cooling off / look-up period, during which the borrower is not charged any penalty on prepayment of the loan | 3 days from disbursal |\",\n    \"value\": \"3 days from disbursal\"\n  },\n  \"penal_charges\": {\n    \"quote\": \"| Penal charges in case of delayed payment | Rs 250 for every instalment that is paid after its due date |\",\n    \"value\": \"Rs 250\"\n  },\n  \"grievance_name\": {\n    \"quote\": \"| Nodal grievance redressal officer | Janaki Handa, phone 1800-963-1916, email grievance@vishwamitra.example |\",\n    \"value\": \"Janaki Handa\"\n  },\n  \"grievance_phone\": {\n    \"quote\": \"| Nodal grievance redressal officer | Janaki Handa, phone 1800-963-1916, email grievance@vishwamitra.example |\",\n    \"value\": \"1800-963-1916\"\n  },\n  \"grievance_email\": {\n    \"quote\": \"| Nodal grievance redressal officer | Janaki Handa, phone 1800-963-1916, email grievance@vishwamitra.example |\",\n    \"value\": \"grievance@vishwamitra.example\"\n  }\n}",
+  "tokens_in": 2362,
+  "tokens_out": 850,
+  "finish": "stop",
+  "counted": 2362,
+  "model_s": 43.80883091702708,
+  "wait_s": 0.0,
+  "tries": 1
+ }
+}

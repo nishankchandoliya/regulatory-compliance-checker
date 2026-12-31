@@ -1,0 +1,81 @@
+{
+ "request": {
+  "provider": "ollama",
+  "model": "qwen3.5:4b-q4_K_M",
+  "system": null,
+  "prompt": "Below is one part of an Indian loan document (key facts statement, sanction letter or loan agreement)\n\n<<<\nParijat Credit Limited\n\nKey Facts Statement\n\nDate of issue: 08-02-2025\n\nName of the borrower: Aryan Gola, Muzaffarpur\n\nThe terms of this statement are valid for 5 working days from the date of issue, until 14-02-2025\n\nPart 1: Interest rate and fees / charges\n\n| Sr. No. | Parameter | Details |\n| 1 | Loan proposal / account No. | PL250218855 |\n| 1a | Type of loan | Personal Loan |\n| 2 | Sanctioned loan amount (in Rupees) | Rs 69,000 |\n| 3 | Disbursal schedule | 100% upfront |\n| 4 | Loan term | 30 months |\n| 5 | Instalment details | 30 monthly instalments of Rs 3,045.66, first one due on 13- 03-2025 |\n| 6 | Interest rate and type | 23.00% per annum, fixed |\n| 9 | Annual Percentage Rate (APR) | 25.35% |\n| 10(i) | Penal charges in case of delayed payment | Rs 450 for every instalment that is paid after its due date |\n| 10(ii) | Charge for a dishonoured payment | Rs 500 |\n| 10(iii) | Foreclosure charges, if applicable | Nil |\n\nFees and charges (row 8)\n\n| Fee or charge | Payable to the NBFC (A) | Payable to a third party through the NBFC (B) |\n| Processing fee | Rs 999 |  |\n| Credit report fee | Rs 50 |  |\n| Documentation charges | Rs 500 |  |\n| GST on processing fee |  | Rs 179.82 |\n| Stamp duty |  | Rs 100 |\n\nPart 2: Other qualitative information\n\n| Sr. No. | Parameter | Details |\n| 1 | Clause of the loan agreement on the engagement of recovery agents | Clause 11 |\n| 2 | Clause of the loan agreement on the grievance redressal mechanism | Clause 13 |\n| 3 | Nodal grievance redressal officer | Gayathri Chaudry, phone 1800-975-4814, email grievance@parijat.example |\n| 4 | Whether the loan is, or in future may be, subject to transfer to other REs or securitisation | Yes |\n\nComputation of APR\n\n| Parameter | Details |\n\n| Sanctioned loan amount | Rs 69,000 |\n| Total interest for the whole term | Rs 22,369.58 |\n| Fees and charges payable | Rs 1,828.82 |\n| Net disbursed amount | Rs 67,171.18 |\n| Annual Percentage Rate (APR) | 25.35% |\n\nRepayment schedule\n\n| Instalment No. | Due date | Principal | Interest | Instalment |\n| 1 | 13-03-2025 | 1,723.16 | 1,322.50 | 3,045.66 |\n| 2 | 13-04-2025 | 1,756.19 | 1,289.47 | 3,045.66 |\n| 3 | 13-05-2025 | 1,789.85 | 1,255.81 | 3,045.66 |\n| 4 | 13-06-2025 | 1,824.15 | 1,221.51 | 3,045.66 |\n| 5 | 13-07-2025 | 1,859.12 | 1,186.54 | 3,045.66 |\n| 6 | 13-08-2025 | 1,894.75 | 1,150.91 | 3,045.66 |\n| 7 | 13-09-2025 | 1,931.07 | 1,114.59 | 3,045.66 |\n| 8 | 13-10-2025 | 1,968.08 | 1,077.58 | 3,045.66 |\n| 9 | 13-11-2025 | 2,005.80 | 1,039.86 | 3,045.66 |\n| 10 | 13-12-2025 | 2,044.24 | 1,001.42 | 3,045.66 |\n| 11 | 13-01-2026 | 2,083.42 | 962.24 | 3,045.66 |\n| 12 | 13-02-2026 | 2,123.36 | 922.30 | 3,045.66 |\n| 13 | 13-03-2026 | 2,164.05 | 881.61 | 3,045.66 |\n| 14 | 13-04-2026 | 2,205.53 | 840.13 | 3,045.66 |\n| 15 | 13-05-2026 | 2,247.80 | 797.86 | 3,045.66 |\n| 16 | 13-06-2026 | 2,290.89 | 754.77 | 3,045.66 |\n| 17 | 13-07-2026 | 2,334.80 | 710.86 | 3,045.66 |\n| 18 | 13-08-2026 | 2,379.55 | 666.11 | 3,045.66 |\n| 19 | 13-09-2026 | 2,425.15 | 620.51 | 3,045.66 |\n| 20 | 13-10-2026 | 2,471.64 | 574.02 | 3,045.66 |\n| 21 | 13-11-2026 | 2,519.01 | 526.65 | 3,045.66 |\n| 22 | 13-12-2026 | 2,567.29 | 478.37 | 3,045.66 |\n| 23 | 13-01-2027 | 2,616.50 | 429.16 | 3,045.66 |\n| 24 | 13-02-2027 | 2,666.65 | 379.01 | 3,045.66 |\n| 25 | 13-03-2027 | 2,717.76 | 327.90 | 3,045.66 |\n| 26 | 13-04-2027 | 2,769.85 | 275.81 | 3,045.66 |\n| 27 | 13-05-2027 | 2,822.94 | 222.72 | 3,045.66 |\n| 28 | 13-06-2027 | 2,877.04 | 168.62 | 3,045.66 |\n| 29 | 13-07-2027 | 2,932.19 | 113.47 | 3,045.66 |\n| 30 | 13-08-2027 | 2,988.17 | 57.27 | 3,045.44 |\n\nI have read this statement and understood its contents\n\n______________________\n>>>\n\nList every fee or charge in the text above that has an amount or a percentage printed next to it: processing fee, insurance, valuation, stamp duty, foreclosure or prepayment charge, bounce charge and so on. For each one write\n- name: the name of the fee as printed\n- quote: the exact words from the text with the name and the amount, copied letter by letter, 40 words at most. In a table go across the | up to the amount\n- amount: the amount or percentage, copied from inside the quote\n- payee: \"lender\" if it is payable to the lender or RE (column A), \"third_party\" if it is payable to a third party (column B), \"not_stated\" if the text does not say\n\nCareful:\n- Write no entry for a fee whose amount is empty, NA, nil, ____ or only a unit. Many documents are blank forms, then the list is empty\n- Interest rates, the APR and the charge for late payment are not fees\n- Sample calculations (under \"Illustration\", \"Illustrative\" or \"Annex B\") use made up numbers. Take nothing from them\n- In tables, cells are separated by |.\n",
+  "schema": {
+   "$defs": {
+    "Fee": {
+     "additionalProperties": false,
+     "properties": {
+      "name": {
+       "maxLength": 200,
+       "title": "Name",
+       "type": "string"
+      },
+      "quote": {
+       "maxLength": 400,
+       "title": "Quote",
+       "type": "string"
+      },
+      "amount": {
+       "maxLength": 200,
+       "title": "Amount",
+       "type": "string"
+      },
+      "payee": {
+       "enum": [
+        "lender",
+        "third_party",
+        "not_stated"
+       ],
+       "title": "Payee",
+       "type": "string"
+      }
+     },
+     "required": [
+      "name",
+      "quote",
+      "amount",
+      "payee"
+     ],
+     "title": "Fee",
+     "type": "object"
+    }
+   },
+   "additionalProperties": false,
+   "properties": {
+    "fees": {
+     "items": {
+      "$ref": "#/$defs/Fee"
+     },
+     "maxItems": 25,
+     "title": "Fees",
+     "type": "array"
+    }
+   },
+   "required": [
+    "fees"
+   ],
+   "title": "Fees",
+   "type": "object"
+  },
+  "max_tokens": 2500,
+  "temperature": 0.0,
+  "seed": 42,
+  "num_ctx": 11264,
+  "think": false
+ },
+ "data": "synthetic",
+ "reply": {
+  "text": "{\n  \"fees\": [\n    {\n      \"name\": \"Processing fee\",\n      \"quote\": \"Processing fee Rs 999\",\n      \"amount\": \"Rs 999\",\n      \"payee\": \"lender\"\n    },\n    {\n      \"name\": \"Credit report fee\",\n      \"quote\": \"Credit report fee Rs 50\",\n      \"amount\": \"Rs 50\",\n      \"payee\": \"lender\"\n    },\n    {\n      \"name\": \"Documentation charges\",\n      \"quote\": \"Documentation charges Rs 500\",\n      \"amount\": \"Rs 500\",\n      \"payee\": \"lender\"\n    },\n    {\n      \"name\": \"GST on processing fee\",\n      \"quote\": \"GST on processing fee Rs 179.82\",\n      \"amount\": \"Rs 179.82\",\n      \"payee\": \"third_party\"\n    },\n    {\n      \"name\": \"Stamp duty\",\n      \"quote\": \"Stamp duty Rs 100\",\n      \"amount\": \"Rs 100\",\n      \"payee\": \"third_party\"\n    }\n  ]\n}",
+  "tokens_in": 2417,
+  "tokens_out": 279,
+  "finish": "stop",
+  "counted": 2417,
+  "model_s": 23.53941029100679,
+  "wait_s": 0.0,
+  "tries": 1
+ }
+}

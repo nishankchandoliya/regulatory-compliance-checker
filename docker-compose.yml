@@ -16,5 +16,52 @@ services:
       timeout: 3s
       retries: 20
 
+  app:
+    build: .
+    image: compliance-checker
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"   # ./data is your folder, so the files in it stay yours
+    env_file:
+      - path: .env          # the key of the judge model, without it only saved answers work
+        required: false
+    environment:
+      DATABASE_URL: postgresql://checker:checker@db:5432/compliance
+      DATABASE_RO_URL: postgresql://checker_ro:checker_ro@db:5432/compliance
+      OLLAMA_URL: http://host.docker.internal:11434    # ollama runs outside, docker on a mac has no gpu
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./data:/app/data      # models, RBI texts and saved answers stay on this computer
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import httpx; httpx.get('http://localhost:8000/health').raise_for_status()"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 40m       # the first start loads the models, the RBI texts and makes the vectors
+
+  ui:
+    image: compliance-checker
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    command: ["streamlit", "run", "src/ui/app.py", "--server.address=0.0.0.0", "--server.port=8501",
+              "--server.headless=true", "--browser.gatherUsageStats=false"]
+    environment:
+      API_URL: http://app:8000
+    ports:
+      - "127.0.0.1:8501:8501"
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      app:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import httpx; httpx.get('http://localhost:8501/_stcore/health').raise_for_status()"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
 volumes:
   pgdata:

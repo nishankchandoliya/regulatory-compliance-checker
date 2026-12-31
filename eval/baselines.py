@@ -249,6 +249,7 @@ def found():
     if not path.exists():
         from src.retrieval.hybrid import retrieve
         hits = {r.id: retrieve("", rule=r)["hits"] for r in RULES}
+        path.parent.mkdir(parents=True, exist_ok=True)     #not there on a fresh clone
         path.write_text(json.dumps({i: [(h["para_id"], h["text"]) for h in x] for i, x in hits.items()}))
     return json.loads(path.read_text())
 

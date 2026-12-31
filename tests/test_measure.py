@@ -1,8 +1,11 @@
 """The scripts that measure speed, ablations, answers and agreement, on small made up cases"""
+import json
+
 import pytest
 
-from eval import ablations, agreement, eval_latency, eval_qa
+from eval import ablations, agreement, ci_gate, eval_latency, eval_qa
 from eval.eval_checker import load_docs
+from src.agent import llm
 
 
 def step(id_, parent, name, start, seconds, kind="span", **more):
@@ -126,3 +129,51 @@ def test_answer_sheet_scores():
     assert "none" in eval_qa.table(r, "m").splitlines()[-2]
     wrong = [row("4", "unanswerable", "correct", "yes", gold=""), row("5", "lookup", "good", "")]
     assert len(eval_qa.problems(wrong)) == 3
+
+
+
+def test_gate_never_calls_a_model():
+    with ci_gate.no_model(), pytest.raises(ci_gate.NotSaved, match="no saved answer"):
+        llm.call("judge", "a prompt nobody saved", data="synthetic")
+    assert llm.send.__module__ == "src.agent.llm" and llm.send.__qualname__ == "send"
+
+
+def test_gate_limit(capsys):
+    want = {"docs": 20, "pairs": 200, "f1": 0.90}
+    assert ci_gate.passed({**want, "f1": 0.87}, want) and not ci_gate.passed({**want, "f1": 0.86}, want)
+    assert not ci_gate.passed({**want, "pairs": 199}, want)
+    docs = ci_gate.pick()
+    assert len(docs) == 20 and {d["split"] for d in docs} == {"dev"}
+
+def test_gate_from_build_to_replay(monkeypatch, tmp_path):
+    """all of it with a made up model that never finds anything"""
+    from src.agent import extract as ex
+    n = [0]
+
+    def fake(req, sleep=None):
+        n[0] += 1
+        empty = {"quote": "", "value": ""}
+        answer = {"decision": "not_enough_information", "quote": "", "reason": "made up"}
+        if "decision" not in req["schema"]["properties"]:
+            answer = {k: [] if k == "fees" else empty for k in req["schema"]["properties"]}
+        return dict(text=json.dumps(answer), tokens_in=1, tokens_out=1, finish="stop", tries=1, wait_s=0,
+                    model_s=0)
+    docs = ci_gate.pick()[:2]
+    for d in docs:
+        if not (ex.PARSED / f"{d['sha256']}.json").exists():
+            pytest.skip("needs the parsed documents")
+    monkeypatch.setattr(ci_gate, "pick", lambda: docs)
+    monkeypatch.setattr(ci_gate, "DIR", tmp_path / "ci")
+    monkeypatch.setattr(llm, "CACHE_DIR", tmp_path / "cache")
+    monkeypatch.setattr(ex, "PARSED", ex.PARSED)
+    monkeypatch.setattr(llm, "write_log", llm.write_log)
+    with monkeypatch.context() as m:
+        m.setattr(llm, "send", fake)
+        ci_gate.check_all(docs)
+    assert n[0] > 0
+    ci_gate.build()
+    assert ci_gate.gate()
+    # one answer less has to be noticed
+    next((tmp_path / "ci" / "llm").rglob("*.json")).unlink()
+    with pytest.raises(ci_gate.NotSaved, match="no saved answer"):
+        ci_gate.gate()

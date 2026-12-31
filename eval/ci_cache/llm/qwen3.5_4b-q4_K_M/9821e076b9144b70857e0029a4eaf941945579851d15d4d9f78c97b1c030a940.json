@@ -1,0 +1,120 @@
+{
+ "request": {
+  "provider": "ollama",
+  "model": "qwen3.5:4b-q4_K_M",
+  "system": null,
+  "prompt": "Below is one part of an Indian loan document (key facts statement, sanction letter or loan agreement)\n\n<<<\nParijat Credit Limited\n\nKey Facts Statement\n\nDate of issue: 08-02-2025\n\nName of the borrower: Aryan Gola, Muzaffarpur\n\nThe terms of this statement are valid for 5 working days from the date of issue, until 14-02-2025\n\nPart 1: Interest rate and fees / charges\n\n| Sr. No. | Parameter | Details |\n| 1 | Loan proposal / account No. | PL250218855 |\n| 1a | Type of loan | Personal Loan |\n| 2 | Sanctioned loan amount (in Rupees) | Rs 69,000 |\n| 3 | Disbursal schedule | 100% upfront |\n| 4 | Loan term | 30 months |\n| 5 | Instalment details | 30 monthly instalments of Rs 3,045.66, first one due on 13- 03-2025 |\n| 6 | Interest rate and type | 23.00% per annum, fixed |\n| 9 | Annual Percentage Rate (APR) | 25.35% |\n| 10(i) | Penal charges in case of delayed payment | Rs 450 for every instalment that is paid after its due date |\n| 10(ii) | Charge for a dishonoured payment | Rs 500 |\n| 10(iii) | Foreclosure charges, if applicable | Nil |\n\nFees and charges (row 8)\n\n| Fee or charge | Payable to the NBFC (A) | Payable to a third party through the NBFC (B) |\n| Processing fee | Rs 999 |  |\n| Credit report fee | Rs 50 |  |\n| Documentation charges | Rs 500 |  |\n| GST on processing fee |  | Rs 179.82 |\n| Stamp duty |  | Rs 100 |\n\nPart 2: Other qualitative information\n\n| Sr. No. | Parameter | Details |\n| 1 | Clause of the loan agreement on the engagement of recovery agents | Clause 11 |\n| 2 | Clause of the loan agreement on the grievance redressal mechanism | Clause 13 |\n| 3 | Nodal grievance redressal officer | Gayathri Chaudry, phone 1800-975-4814, email grievance@parijat.example |\n| 4 | Whether the loan is, or in future may be, subject to transfer to other REs or securitisation | Yes |\n\nComputation of APR\n\n| Parameter | Details |\n\n| Sanctioned loan amount | Rs 69,000 |\n| Total interest for the whole term | Rs 22,369.58 |\n| Fees and charges payable | Rs 1,828.82 |\n| Net disbursed amount | Rs 67,171.18 |\n| Annual Percentage Rate (APR) | 25.35% |\n\nRepayment schedule\n\n| Instalment No. | Due date | Principal | Interest | Instalment |\n| 1 | 13-03-2025 | 1,723.16 | 1,322.50 | 3,045.66 |\n| 2 | 13-04-2025 | 1,756.19 | 1,289.47 | 3,045.66 |\n| 3 | 13-05-2025 | 1,789.85 | 1,255.81 | 3,045.66 |\n| 4 | 13-06-2025 | 1,824.15 | 1,221.51 | 3,045.66 |\n| 5 | 13-07-2025 | 1,859.12 | 1,186.54 | 3,045.66 |\n| 6 | 13-08-2025 | 1,894.75 | 1,150.91 | 3,045.66 |\n| 7 | 13-09-2025 | 1,931.07 | 1,114.59 | 3,045.66 |\n| 8 | 13-10-2025 | 1,968.08 | 1,077.58 | 3,045.66 |\n| 9 | 13-11-2025 | 2,005.80 | 1,039.86 | 3,045.66 |\n| 10 | 13-12-2025 | 2,044.24 | 1,001.42 | 3,045.66 |\n| 11 | 13-01-2026 | 2,083.42 | 962.24 | 3,045.66 |\n| 12 | 13-02-2026 | 2,123.36 | 922.30 | 3,045.66 |\n| 13 | 13-03-2026 | 2,164.05 | 881.61 | 3,045.66 |\n| 14 | 13-04-2026 | 2,205.53 | 840.13 | 3,045.66 |\n| 15 | 13-05-2026 | 2,247.80 | 797.86 | 3,045.66 |\n| 16 | 13-06-2026 | 2,290.89 | 754.77 | 3,045.66 |\n| 17 | 13-07-2026 | 2,334.80 | 710.86 | 3,045.66 |\n| 18 | 13-08-2026 | 2,379.55 | 666.11 | 3,045.66 |\n| 19 | 13-09-2026 | 2,425.15 | 620.51 | 3,045.66 |\n| 20 | 13-10-2026 | 2,471.64 | 574.02 | 3,045.66 |\n| 21 | 13-11-2026 | 2,519.01 | 526.65 | 3,045.66 |\n| 22 | 13-12-2026 | 2,567.29 | 478.37 | 3,045.66 |\n| 23 | 13-01-2027 | 2,616.50 | 429.16 | 3,045.66 |\n| 24 | 13-02-2027 | 2,666.65 | 379.01 | 3,045.66 |\n| 25 | 13-03-2027 | 2,717.76 | 327.90 | 3,045.66 |\n| 26 | 13-04-2027 | 2,769.85 | 275.81 | 3,045.66 |\n| 27 | 13-05-2027 | 2,822.94 | 222.72 | 3,045.66 |\n| 28 | 13-06-2027 | 2,877.04 | 168.62 | 3,045.66 |\n| 29 | 13-07-2027 | 2,932.19 | 113.47 | 3,045.66 |\n| 30 | 13-08-2027 | 2,988.17 | 57.27 | 3,045.44 |\n\nI have read this statement and understood its contents\n\n______________________\n>>>\n\nCopy the fields listed here out of the text above. For every field write\n- quote: the exact words from the text that show it, copied letter by letter, 40 words at most. The quote must reach the value: in a table go across the | into the next cell. If the label is long, start in the middle of it\n- value: the value itself, copied from inside the quote\nThere are only two kinds of answers: quote and value both filled, or both \"\". Never write a quote with an empty value. If the text does not show a real value for a field, write \"\" for both. A guess is worse than \"\"\n\nTwo examples:\n- text \"| 9 | Late payment charge | 1.75% per month |\", penal_charges: quote \"Late payment charge | 1.75% per month\", value \"1.75% per month\"\n- text \"| 4 | Repayment period | Months |\", tenure: quote \"\", value \"\"\n\nFields:\n- lender_name: the NBFC or housing finance company that gives the loan, full company name\n- lsp_name: the lending service provider or loan app that works for the lender\n- loan_amount: sanctioned loan amount\n- interest_rate: yearly interest rate of the loan, not the penal rate\n- apr: annual percentage rate\n- tenure: loan term\n- instalment: amount of one instalment (EMI or EPI)\n- document_date: date of issue of this document\n- sanction_date: date the loan was sanctioned\n- disbursal_date: date the money is paid out\n- kfs_validity: how long the KFS or the offer stays valid\n- cooling_off: the cooling-off or look-up period, in which the borrower can prepay or exit the loan without penalty. The gap between two payment attempts is not this\n- penal_charges: rate or amount charged when an instalment is paid late. Not the foreclosure or bounce charge\n- grievance_name: name of the grievance redressal officer. If the lender and the loan app both have one, take the lender's\n- grievance_phone: phone number of the same officer\n- grievance_email: email address of the same officer\n\nCareful:\n- Many documents are blank forms. A label with an empty cell, only a unit (\"Months\", \"%\", \"INR\"), a line of ____, \"XXX\", \"<...>\", \"NA\" or \"as mentioned in the KFS\" is not a value, write \"\".\n- Sample calculations (under \"Illustration\", \"Illustrative\" or \"Annex B\") use made up numbers. Take nothing from them\n- In tables, cells are separated by |. An empty cell means that nothing was filled in\n",
+  "schema": {
+   "$defs": {
+    "Found": {
+     "additionalProperties": false,
+     "properties": {
+      "quote": {
+       "maxLength": 400,
+       "title": "Quote",
+       "type": "string"
+      },
+      "value": {
+       "maxLength": 200,
+       "title": "Value",
+       "type": "string"
+      }
+     },
+     "required": [
+      "quote",
+      "value"
+     ],
+     "title": "Found",
+     "type": "object"
+    }
+   },
+   "additionalProperties": false,
+   "properties": {
+    "lender_name": {
+     "$ref": "#/$defs/Found"
+    },
+    "lsp_name": {
+     "$ref": "#/$defs/Found"
+    },
+    "loan_amount": {
+     "$ref": "#/$defs/Found"
+    },
+    "interest_rate": {
+     "$ref": "#/$defs/Found"
+    },
+    "apr": {
+     "$ref": "#/$defs/Found"
+    },
+    "tenure": {
+     "$ref": "#/$defs/Found"
+    },
+    "instalment": {
+     "$ref": "#/$defs/Found"
+    },
+    "document_date": {
+     "$ref": "#/$defs/Found"
+    },
+    "sanction_date": {
+     "$ref": "#/$defs/Found"
+    },
+    "disbursal_date": {
+     "$ref": "#/$defs/Found"
+    },
+    "kfs_validity": {
+     "$ref": "#/$defs/Found"
+    },
+    "cooling_off": {
+     "$ref": "#/$defs/Found"
+    },
+    "penal_charges": {
+     "$ref": "#/$defs/Found"
+    },
+    "grievance_name": {
+     "$ref": "#/$defs/Found"
+    },
+    "grievance_phone": {
+     "$ref": "#/$defs/Found"
+    },
+    "grievance_email": {
+     "$ref": "#/$defs/Found"
+    }
+   },
+   "required": [
+    "lender_name",
+    "lsp_name",
+    "loan_amount",
+    "interest_rate",
+    "apr",
+    "tenure",
+    "instalment",
+    "document_date",
+    "sanction_date",
+    "disbursal_date",
+    "kfs_validity",
+    "cooling_off",
+    "penal_charges",
+    "grievance_name",
+    "grievance_phone",
+    "grievance_email"
+   ],
+   "title": "Fields",
+   "type": "object"
+  },
+  "max_tokens": 2500,
+  "temperature": 0.0,
+  "seed": 42,
+  "num_ctx": 11264,
+  "think": false
+ },
+ "data": "synthetic",
+ "reply": {
+  "text": "{\n  \"lender_name\": {\n    \"quote\": \"Parijat Credit Limited\",\n    \"value\": \"Parijat Credit Limited\"\n  },\n  \"lsp_name\": {\n    \"quote\": \"\",\n    \"value\": \"\"\n  },\n  \"loan_amount\": {\n    \"quote\": \"Sanctioned loan amount (in Rupees) | Rs 69,000\",\n    \"value\": \"Rs 69,000\"\n  },\n  \"interest_rate\": {\n    \"quote\": \"Interest rate and type | 23.00% per annum, fixed\",\n    \"value\": \"23.00% per annum, fixed\"\n  },\n  \"apr\": {\n    \"quote\": \"Annual Percentage Rate (APR) | 25.35%\",\n    \"value\": \"25.35%\"\n  },\n  \"tenure\": {\n    \"quote\": \"Loan term | 30 months\",\n    \"value\": \"30 months\"\n  },\n  \"instalment\": {\n    \"quote\": \"Instalment details | 30 monthly instalments of Rs 3,045.66\",\n    \"value\": \"Rs 3,045.66\"\n  },\n  \"document_date\": {\n    \"quote\": \"Date of issue: 08-02-2025\",\n    \"value\": \"08-02-2025\"\n  },\n  \"sanction_date\": {\n    \"quote\": \"\",\n    \"value\": \"\"\n  },\n  \"disbursal_date\": {\n    \"quote\": \"\",\n    \"value\": \"\"\n  },\n  \"kfs_validity\": {\n    \"quote\": \"The terms of this statement are valid for 5 working days from the date of issue, until 14-02-2025\",\n    \"value\": \"5 working days\"\n  },\n  \"cooling_off\": {\n    \"quote\": \"\",\n    \"value\": \"\"\n  },\n  \"penal_charges\": {\n    \"quote\": \"Penal charges in case of delayed payment | Rs 450 for every instalment that is paid after its due date\",\n    \"value\": \"Rs 450\"\n  },\n  \"grievance_name\": {\n    \"quote\": \"Nodal grievance redressal officer | Gayathri Chaudry\",\n    \"value\": \"Gayathri Chaudry\"\n  },\n  \"grievance_phone\": {\n    \"quote\": \"Nodal grievance redressal officer | Gayathri Chaudry, phone 1800-975-4814\",\n    \"value\": \"1800-975-4814\"\n  },\n  \"grievance_email\": {\n    \"quote\": \"Nodal grievance redressal officer | Gayathri Chaudry, email grievance@parijat.example\",\n    \"value\": \"grievance@parijat.example\"\n  }\n}",
+  "tokens_in": 2740,
+  "tokens_out": 706,
+  "finish": "stop",
+  "counted": 2740,
+  "model_s": 43.31888624999556,
+  "wait_s": 0.0,
+  "tries": 1
+ }
+}

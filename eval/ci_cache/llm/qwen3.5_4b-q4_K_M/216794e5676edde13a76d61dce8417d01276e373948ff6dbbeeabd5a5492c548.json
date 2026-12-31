@@ -1,0 +1,120 @@
+{
+ "request": {
+  "provider": "ollama",
+  "model": "qwen3.5:4b-q4_K_M",
+  "system": null,
+  "prompt": "Below is one part of an Indian loan document (key facts statement, sanction letter or loan agreement)\n\n<<<\nHaritak Finance Limited\n\nKey Facts Statement\n\nDate of issue: 25-01-2026\n\nName of the borrower: Saksham Magar, Vijayawada\n\nThe terms of this statement are valid for 3 working days from the date of issue, until 29-01-2026\n\nPart 1: Interest rate and fees / charges\n\n| Sr. No. | Parameter | Details |\n| 1 | Loan proposal / account No. | PL260185248 |\n| 1a | Type of loan | Top-up Personal Loan |\n| 2 | Sanctioned loan amount (in Rupees) | Rs 1,08,000 |\n| 3 | Disbursal schedule | 100% upfront |\n| 4 | Loan term | 36 months |\n| 5 | Instalment details | 36 monthly instalments of Rs 3,986.21, first one due on 28- 02-2026 |\n| 6 | Interest rate and type | 19.50% per annum, floating |\n| 9 | Annual Percentage Rate (APR) | 20.97% |\n| 10(i) | Penal charges in case of delayed payment | 2% per month on the overdue instalment, charged for the days of delay |\n| 10(ii) | Charge for a dishonoured payment | Rs 400 |\n| 10(iii) | Foreclosure charges, if applicable | Nil |\n\nFees and charges (row 8)\n\n| Fee or charge | Payable to the NBFC (A) | Payable to a third party through the NBFC (B) |\n| Processing fee | Rs 1,335 |  |\n| Documentation charges | Rs 500 |  |\n| GST on processing fee |  | Rs 240.30 |\n| Stamp duty |  | Rs 100 |\n\nPart 2: Other qualitative information\n\n| Sr. No. | Parameter | Details |\n| 1 | Clause of the loan agreement on the engagement of recovery agents | Clause 11 |\n| 2 | Clause of the loan agreement on the grievance redressal mechanism | Clause 13 |\n| 3 | Nodal grievance redressal officer | Viraj Tiwari, phone 1800-199-6881, email grievance@haritak.example |\n| 4 | Whether the loan is, or in future may be, subject to transfer to other REs or securitisation | Yes |\n\nComputation of APR\n\n| Parameter | Details |\n| Sanctioned loan amount | Rs 1,08,000 |\n\n| Total interest for the whole term | Rs 35,503.36 |\n| Fees and charges payable | Rs 2,175.30 |\n| Net disbursed amount | Rs 1,05,824.70 |\n| Annual Percentage Rate (APR) | 20.97% |\n\nRepayment schedule\n\n| Instalment No. | Due date | Principal | Interest | Instalment |\n| 1 | 28-02-2026 | 2,231.21 | 1,755 | 3,986.21 |\n| 2 | 28-03-2026 | 2,267.47 | 1,718.74 | 3,986.21 |\n| 3 | 28-04-2026 | 2,304.31 | 1,681.90 | 3,986.21 |\n| 4 | 28-05-2026 | 2,341.76 | 1,644.45 | 3,986.21 |\n| 5 | 28-06-2026 | 2,379.81 | 1,606.40 | 3,986.21 |\n| 6 | 28-07-2026 | 2,418.48 | 1,567.73 | 3,986.21 |\n| 7 | 28-08-2026 | 2,457.78 | 1,528.43 | 3,986.21 |\n| 8 | 28-09-2026 | 2,497.72 | 1,488.49 | 3,986.21 |\n| 9 | 28-10-2026 | 2,538.31 | 1,447.90 | 3,986.21 |\n| 10 | 28-11-2026 | 2,579.56 | 1,406.65 | 3,986.21 |\n| 11 | 28-12-2026 | 2,621.48 | 1,364.73 | 3,986.21 |\n| 12 | 28-01-2027 | 2,664.08 | 1,322.13 | 3,986.21 |\n| 13 | 28-02-2027 | 2,707.37 | 1,278.84 | 3,986.21 |\n| 14 | 28-03-2027 | 2,751.36 | 1,234.85 | 3,986.21 |\n| 15 | 28-04-2027 | 2,796.07 | 1,190.14 | 3,986.21 |\n| 16 | 28-05-2027 | 2,841.51 | 1,144.70 | 3,986.21 |\n| 17 | 28-06-2027 | 2,887.68 | 1,098.53 | 3,986.21 |\n| 18 | 28-07-2027 | 2,934.61 | 1,051.60 | 3,986.21 |\n| 19 | 28-08-2027 | 2,982.29 | 1,003.92 | 3,986.21 |\n| 20 | 28-09-2027 | 3,030.76 | 955.45 | 3,986.21 |\n| 21 | 28-10-2027 | 3,080.01 | 906.20 | 3,986.21 |\n| 22 | 28-11-2027 | 3,130.06 | 856.15 | 3,986.21 |\n| 23 | 28-12-2027 | 3,180.92 | 805.29 | 3,986.21 |\n| 24 | 28-01-2028 | 3,232.61 | 753.60 | 3,986.21 |\n| 25 | 28-02-2028 | 3,285.14 | 701.07 | 3,986.21 |\n| 26 | 28-03-2028 | 3,338.52 | 647.69 | 3,986.21 |\n| 27 | 28-04-2028 | 3,392.77 | 593.44 | 3,986.21 |\n| 28 | 28-05-2028 | 3,447.91 | 538.30 | 3,986.21 |\n| 29 | 28-06-2028 | 3,503.94 | 482.27 | 3,986.21 |\n| 30 | 28-07-2028 | 3,560.87 | 425.34 | 3,986.21 |\n| 31 | 28-08-2028 | 3,618.74 | 367.47 | 3,986.21 |\n| 32 | 28-09-2028 | 3,677.54 | 308.67 | 3,986.21 |\n| 33 | 28-10-2028 | 3,737.30 | 248.91 | 3,986.21 |\n| 34 | 28-11-2028 | 3,798.03 | 188.18 | 3,986.21 |\n| 35 | 28-12-2028 | 3,859.75 | 126.46 | 3,986.21 |\n\n| 36 | 28-01-2029 | 3,922.27 | 63.74 | 3,986.01 |\n\nI have read this statement and understood its contents\n\n______________________\n>>>\n\nCopy the fields listed here out of the text above. For every field write\n- quote: the exact words from the text that show it, copied letter by letter, 40 words at most. The quote must reach the value: in a table go across the | into the next cell. If the label is long, start in the middle of it\n- value: the value itself, copied from inside the quote\nThere are only two kinds of answers: quote and value both filled, or both \"\". Never write a quote with an empty value. If the text does not show a real value for a field, write \"\" for both. A guess is worse than \"\"\n\nTwo examples:\n- text \"| 9 | Late payment charge | 1.75% per month |\", penal_charges: quote \"Late payment charge | 1.75% per month\", value \"1.75% per month\"\n- text \"| 4 | Repayment period | Months |\", tenure: quote \"\", value \"\"\n\nFields:\n- lender_name: the NBFC or housing finance company that gives the loan, full company name\n- lsp_name: the lending service provider or loan app that works for the lender\n- loan_amount: sanctioned loan amount\n- interest_rate: yearly interest rate of the loan, not the penal rate\n- apr: annual percentage rate\n- tenure: loan term\n- instalment: amount of one instalment (EMI or EPI)\n- document_date: date of issue of this document\n- sanction_date: date the loan was sanctioned\n- disbursal_date: date the money is paid out\n- kfs_validity: how long the KFS or the offer stays valid\n- cooling_off: the cooling-off or look-up period, in which the borrower can prepay or exit the loan without penalty. The gap between two payment attempts is not this\n- penal_charges: rate or amount charged when an instalment is paid late. Not the foreclosure or bounce charge\n- grievance_name: name of the grievance redressal officer. If the lender and the loan app both have one, take the lender's\n- grievance_phone: phone number of the same officer\n- grievance_email: email address of the same officer\n\nCareful:\n- Many documents are blank forms. A label with an empty cell, only a unit (\"Months\", \"%\", \"INR\"), a line of ____, \"XXX\", \"<...>\", \"NA\" or \"as mentioned in the KFS\" is not a value, write \"\".\n- Sample calculations (under \"Illustration\", \"Illustrative\" or \"Annex B\") use made up numbers. Take nothing from them\n- In tables, cells are separated by |. An empty cell means that nothing was filled in\n",
+  "schema": {
+   "$defs": {
+    "Found": {
+     "additionalProperties": false,
+     "properties": {
+      "quote": {
+       "maxLength": 400,
+       "title": "Quote",
+       "type": "string"
+      },
+      "value": {
+       "maxLength": 200,
+       "title": "Value",
+       "type": "string"
+      }
+     },
+     "required": [
+      "quote",
+      "value"
+     ],
+     "title": "Found",
+     "type": "object"
+    }
+   },
+   "additionalProperties": false,
+   "properties": {
+    "lender_name": {
+     "$ref": "#/$defs/Found"
+    },
+    "lsp_name": {
+     "$ref": "#/$defs/Found"
+    },
+    "loan_amount": {
+     "$ref": "#/$defs/Found"
+    },
+    "interest_rate": {
+     "$ref": "#/$defs/Found"
+    },
+    "apr": {
+     "$ref": "#/$defs/Found"
+    },
+    "tenure": {
+     "$ref": "#/$defs/Found"
+    },
+    "instalment": {
+     "$ref": "#/$defs/Found"
+    },
+    "document_date": {
+     "$ref": "#/$defs/Found"
+    },
+    "sanction_date": {
+     "$ref": "#/$defs/Found"
+    },
+    "disbursal_date": {
+     "$ref": "#/$defs/Found"
+    },
+    "kfs_validity": {
+     "$ref": "#/$defs/Found"
+    },
+    "cooling_off": {
+     "$ref": "#/$defs/Found"
+    },
+    "penal_charges": {
+     "$ref": "#/$defs/Found"
+    },
+    "grievance_name": {
+     "$ref": "#/$defs/Found"
+    },
+    "grievance_phone": {
+     "$ref": "#/$defs/Found"
+    },
+    "grievance_email": {
+     "$ref": "#/$defs/Found"
+    }
+   },
+   "required": [
+    "lender_name",
+    "lsp_name",
+    "loan_amount",
+    "interest_rate",
+    "apr",
+    "tenure",
+    "instalment",
+    "document_date",
+    "sanction_date",
+    "disbursal_date",
+    "kfs_validity",
+    "cooling_off",
+    "penal_charges",
+    "grievance_name",
+    "grievance_phone",
+    "grievance_email"
+   ],
+   "title": "Fields",
+   "type": "object"
+  },
+  "max_tokens": 2500,
+  "temperature": 0.0,
+  "seed": 42,
+  "num_ctx": 11264,
+  "think": false
+ },
+ "data": "synthetic",
+ "reply": {
+  "text": "{\n  \"lender_name\": {\n    \"quote\": \"Haritak Finance Limited\",\n    \"value\": \"Haritak Finance Limited\"\n  },\n  \"lsp_name\": {\n    \"quote\": \"\",\n    \"value\": \"\"\n  },\n  \"loan_amount\": {\n    \"quote\": \"Sanctioned loan amount (in Rupees) | Rs 1,08,000\",\n    \"value\": \"Rs 1,08,000\"\n  },\n  \"interest_rate\": {\n    \"quote\": \"Interest rate and type | 19.50% per annum, floating\",\n    \"value\": \"19.50%\"\n  },\n  \"apr\": {\n    \"quote\": \"Annual Percentage Rate (APR) | 20.97%\",\n    \"value\": \"20.97%\"\n  },\n  \"tenure\": {\n    \"quote\": \"Loan term | 36 months\",\n    \"value\": \"36 months\"\n  },\n  \"instalment\": {\n    \"quote\": \"Instalment details | 36 monthly instalments of Rs 3,986.21\",\n    \"value\": \"Rs 3,986.21\"\n  },\n  \"document_date\": {\n    \"quote\": \"Date of issue: 25-01-2026\",\n    \"value\": \"25-01-2026\"\n  },\n  \"sanction_date\": {\n    \"quote\": \"\",\n    \"value\": \"\"\n  },\n  \"disbursal_date\": {\n    \"quote\": \"\",\n    \"value\": \"\"\n  },\n  \"kfs_validity\": {\n    \"quote\": \"The terms of this statement are valid for 3 working days from the date of issue, until 29-01-2026\",\n    \"value\": \"3 working days\"\n  },\n  \"cooling_off\": {\n    \"quote\": \"\",\n    \"value\": \"\"\n  },\n  \"penal_charges\": {\n    \"quote\": \"Penal charges in case of delayed payment | 2% per month on the overdue instalment\",\n    \"value\": \"2% per month\"\n  },\n  \"grievance_name\": {\n    \"quote\": \"Nodal grievance redressal officer | Viraj Tiwari\",\n    \"value\": \"Viraj Tiwari\"\n  },\n  \"grievance_phone\": {\n    \"quote\": \"Nodal grievance redressal officer | Viraj Tiwari, phone 1800-199-6881\",\n    \"value\": \"1800-199-6881\"\n  },\n  \"grievance_email\": {\n    \"quote\": \"Nodal grievance redressal officer | Viraj Tiwari, email grievance@haritak.example\",\n    \"value\": \"grievance@haritak.example\"\n  }\n}",
+  "tokens_in": 3029,
+  "tokens_out": 696,
+  "finish": "stop",
+  "counted": 3029,
+  "model_s": 37.249407374998555,
+  "wait_s": 0.0,
+  "tries": 1
+ }
+}
