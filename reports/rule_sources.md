@@ -1,6 +1,6 @@
 # Rule sources
 
-Every rule in `configs/rules.yaml` next to the paragraph it comes from. The anchor quote is checked by `tests/test_rules.py`. The meaning (does the paragraph really say what the rule checks) was read by hand
+Every rule in `configs/rules.yaml` next to the paragraph it comes from. The anchor quote is checked by `tests/test_rules.py`. The test does not check the meaning (does the paragraph really say what the rule checks)
 
 | Rule | Name | Type | Source | Verified |
 |---|---|---|---|---|
