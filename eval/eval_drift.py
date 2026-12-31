@@ -10,7 +10,7 @@ Part 2 looks at every finding of the saved runs: is its paragraph in force?
 import argparse
 import json
 
-from eval.eval_checker import RUNS, SYSTEMS
+from eval.eval_checker import RUNS, SYSTEMS, bare_id, load_run
 from eval.eval_retrieval import put_in_results
 from eval.make_golden import base_id, load_golden
 from eval.stats import wilson
@@ -45,12 +45,18 @@ def ask_all(items):
 
 
 def saved_findings():
-    """[run, findings, findings with a paragraph that is not in force]"""
-    now = {pid for (pid, _), c in load_paragraphs().items() if in_force(c) is None}
+    """[run, findings, cite an old text, cite something that is no paragraph (the id of the rule)]"""
+    paras = load_paragraphs()
+    now = {pid for (pid, _), c in paras.items() if in_force(c) is None}
+    old = {pid for pid, _ in paras} - now
     out = []
     for p in sorted(p for name in SYSTEMS for p in RUNS.glob(f"{name}_*.jsonl")):
-        ids = [r["para_id"] for line in open(p) for r in json.loads(line)["results"] if r["decision"]]
-        out.append([p.stem, len(ids), sum(i not in now for i in ids)])
+        name, _, split = p.stem.rpartition("_")
+        if split not in ("dev", "test"):       # the real documents have their own script
+            continue
+        saved = load_run(name, split).values()       #only the newest version of the system
+        ids = [bare_id(r["para_id"]) for x in saved for r in x["results"] if r["decision"]]
+        out.append([p.stem, len(ids), sum(i in old for i in ids), sum(i not in now | old for i in ids)])
     return out
 
 def check_catalog():
@@ -77,8 +83,9 @@ def table(rows, runs, catalog):
     n, bad = catalog
     lines.append(f"{n - len(bad)} of {n} rules point to a paragraph that is in force")
     if runs:
-        lines += ["", "| Saved run | findings | cite a text that is not in force |", "|---" * 3 + "|"]
-        lines += [f"| {a} | {b} | {c} |" for a, b, c in runs]
+        lines += ["", "| Saved run | findings | cite an old text | cite something that is no paragraph |",
+                  "|---" * 4 + "|"]
+        lines += [f"| {' | '.join(map(str, r))} |" for r in runs]
     return "\n".join([*lines, END])
 
 

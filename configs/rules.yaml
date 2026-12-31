@@ -22,7 +22,7 @@
 #look_for: words that pick the lines of the document that go into the prompt of this rule. most telling word
 #   first: a long document has more lines than fit and then the first words win
 
-catalog_version: 4
+catalog_version: 5
 corpus_snapshot: "2026-12-12"
 
 rules:
@@ -195,7 +195,9 @@ rules:
     description: >-
       Penalty for default or other breach is a penal charge (a fixed sum or a percentage of the
       overdue amount), not extra interest added to the loan rate (for example "2% p.a. additional
-      interest on overdue amount" is a violation), and no interest is charged on penal charges
+      interest on overdue amount" is a violation), and no interest is charged on penal charges.
+      When the document does not say how much the charge is (for example "as shown on our website"),
+      nobody can tell, that is not_enough_information
     tools: []
     doc_fields: [penal_charges]
     look_for: [additional interest, penal, penalty, late payment, delayed payment, overdue, default]

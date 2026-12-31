@@ -52,7 +52,17 @@ def test_drift():
     assert D.judge(item, reply(("CF-11-1-p2", True)))["right"]
     assert not D.judge(item, reply(("CF-11-1", True), ("DL-8", False)))["right"]
     assert not D.judge(item, reply(("CF-12", True)))["right"]
-    text = D.table([{**D.judge(item, reply(("CF-11-1", True))), "model": "m"}], [["full_dev", 10, 0]], (25,
-                                                                                                        {}))
+    text = D.table([{**D.judge(item, reply(("CF-11-1", True))), "model": "m"}], [["full_dev", 10, 0, 2]],
+                   (25, {}))
     assert "| citation moved | 1 | 1 |" in text and "| answer changed | 0 | 0 | none |" in text
-    assert "| full_dev | 10 | 0 |" in text
+    assert "| full_dev | 10 | 0 | 2 |" in text
+
+
+def test_old_and_made_up_ids_are_counted_apart(monkeypatch):
+    rows = [{"para_id": i, "decision": "compliant"} for i in ("CF-9-3", "[CF-9-3] (3)", "R21", "nothing")]
+    rows.append({"para_id": "R22", "decision": None})      # no decision, no finding
+    monkeypatch.setattr(D, "load_run", lambda name, split: {"d": {"results": rows}})
+    found = D.saved_findings()
+    # the run files are not in git, so on a fresh copy there is nothing to count
+    assert all(x[1:] == [4, 0, 2] for x in found)
+    assert D.bare_id("[CF-9-3] (3)") == "CF-9-3" and D.bare_id("RBC-29-2 ") == "RBC-29-2"

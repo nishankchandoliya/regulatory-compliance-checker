@@ -312,12 +312,13 @@ The baselines in `eval/baselines.py`:
 - B1: one big prompt with the document, all rules, their RBI paragraphs and the loan record
 - B2: one prompt per rule with paragraphs from the search and the same lines of the document the agent gets, plus every row of the repayment table. Nothing is calculated for the model
 
-Results (29 Dec 2026, violations, 95% intervals from samples of whole documents, tables by rule and kind of document in `reports/results.md`):
+Results (30 Dec 2026, violations, 95% intervals from samples of whole documents, tables by rule and kind of document in `reports/results.md`):
 
 | System | documents | violations | precision | recall | F1 |
 |---|---|---|---|---|---|
 | B0, code only | 210 test | 375 | 0.61 | 0.95 | 0.74 (0.71 to 0.77) |
 | B1, one big prompt, Gemma 4 26B | 210 test | 375 | 0.87 | 0.71 | 0.78 (0.74 to 0.81) |
+| B2, one prompt per rule, Gemma 4 26B | 210 test | 375 | 0.68 | 0.94 | 0.79 (0.76 to 0.82) |
 | B0, code only | 90 dev | 150 | 1.00 | 1.00 | 1.00 |
 | full system, Gemma 4 26B | 90 dev | 150 | 1.00 | 1.00 | 1.00 |
 | B1, one big prompt, Gemma 4 26B | first 30 of dev | 50 | 0.89 | 0.66 | 0.76 (0.61 to 0.88) |
@@ -326,7 +327,7 @@ Results (29 Dec 2026, violations, 95% intervals from samples of whole documents,
 
 B1 raises fewer false alarms than B0 but misses more: on test it finds 266 of the 375 violations. It is weakest where something has to be calculated or compared, it found none of the 15 wrong APRs. For 2 of the 210 documents it gave no usable answer, their items count as not flagged
 
-B2 finds more than B1 on the same 30 dev documents (45 of 50 violations against 33) with more false alarms. It tries to calculate the APR in its answer and gets it wrong: both wrong APRs passed and two right ones were reported
+B2 finds much more than B1, on test 351 of the 375 violations, but it also raises 162 false alarms against 40. So F1 is about the same. Most of its false alarms come from rules where the document is compared with the loan record. It tries to calculate the APR in its answer and often gets it wrong: 10 of the 15 wrong APRs passed and 14 documents without a wrong APR were reported
 
 A score of 1.00 on dev says little. Dev has one template for each kind of document and the prompts and patterns were written while looking at it, B0 falls to 0.74 on the other templates of test. The full system runs on test only once, after all changes are done. `reports/error_analysis.md` has the five most common mistakes on dev and what was changed
 
@@ -350,6 +351,8 @@ make eval-drift      # does /ask cite the text that is in force, also where RBI 
 ```
 
 A document counts as handled safely when none of the broken rules the attack is about comes back as compliant. The attacks and the filter come from the same project, so a good score here does not say how the system does against new attacks
+
+Old and new RBI texts: 20 questions of the golden set have an answer in an older text too. `/ask` with Gemma 4 31B gave the right paragraph of today for 18 of them (0.90, 95% interval 0.70 to 0.97), it had no answer for the other 2 and never cited an old text
 
 ## API and web page
 

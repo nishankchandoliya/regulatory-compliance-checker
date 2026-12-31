@@ -75,6 +75,7 @@ Other templates and other lenders than in dev. Nothing was changed because of th
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | B0: rules by code only | none | 210 | 2669 | 375 | 0.61 | 0.95 | 0.74 (0.71 to 0.77) | 1.00 (586/586) | 0.62 (162/261) | 0.33 (69/210) | 0.03 (74/2669) | 0 |
 | B1: one big prompt | gemma-4-26b-a4b-it | 210 | 2669 | 375 | 0.87 | 0.71 | 0.78 (0.74 to 0.81) | 0.77 (235/306) | 0.88 (169/191) | 0.53 (112/210) | 0.02 (61/2669) | 42 |
+| B2: RAG without tools | gemma-4-26b-a4b-it | 210 | 2669 | 375 | 0.68 | 0.94 | 0.79 (0.76 to 0.82) | 0.69 (354/513) | 0.78 (199/255) | 0.42 (88/210) | 0.01 (28/2669) | 5 |
 
 #### B0: rules by code only, test
 
@@ -169,6 +170,53 @@ Model: gemma-4-26b-a4b-it, run on 2026-12-28 to 2026-12-29
 | violation | 266 | 85 | 15 | 9 |
 | compliant | 28 | 2165 | 3 | 31 |
 | not_enough_information | 12 | 10 | 43 | 2 |
+
+#### B2: RAG without tools, test
+
+Model: gemma-4-26b-a4b-it, run on 2026-12-29 to 2026-12-30
+
+| Part | documents | items | violations | precision | recall | F1 |
+|---|---|---|---|---|---|---|
+| kfs | 138 | 2342 | 255 | 0.61 | 0.91 | 0.73 (0.69 to 0.76) |
+| sanction_letter | 34 | 119 | 50 | 1.00 | 1.00 | 1.00 (1.00 to 1.00) |
+| loan_agreement | 38 | 208 | 70 | 0.85 | 1.00 | 0.92 (0.89 to 0.95) |
+| text | 210 | 1345 | 195 | 0.81 | 0.95 | 0.88 (0.84 to 0.91) |
+| number | 135 | 215 | 30 | 1.00 | 1.00 | 1.00 (1.00 to 1.00) |
+| cross_check | 169 | 1109 | 150 | 0.53 | 0.91 | 0.67 (0.62 to 0.72) |
+
+| Rule | items | violations | found | false alarms | recall |
+|---|---|---|---|---|---|
+| R01 kfs_validity_period | 129 | 15 | 15 | 0 | 1.00 (0.80 to 1.00) |
+| R02 kfs_apr_shown | 129 | 15 | 15 | 2 | 1.00 (0.80 to 1.00) |
+| R03 apr_matches_computed | 129 | 15 | 5 | 14 | 0.33 (0.15 to 0.58) |
+| R04 kfs_schedule_shown | 129 | 15 | 15 | 10 | 1.00 (0.80 to 1.00) |
+| R05 schedule_matches_db | 129 | 15 | 13 | 24 | 0.87 (0.62 to 0.96) |
+| R06 fees_match_db | 129 | 15 | 15 | 18 | 1.00 (0.80 to 1.00) |
+| R07 third_party_charges_separate | 129 | 15 | 13 | 21 | 0.87 (0.62 to 0.96) |
+| R08 no_charge_outside_kfs | 129 | 15 | 15 | 13 | 1.00 (0.80 to 1.00) |
+| R09 penal_charges_disclosed | 173 | 15 | 15 | 15 | 1.00 (0.80 to 1.00) |
+| R10 no_penal_interest | 173 | 15 | 15 | 10 | 1.00 (0.80 to 1.00) |
+| R11 cooling_off_stated | 86 | 15 | 15 | 0 | 1.00 (0.80 to 1.00) |
+| R12 cooling_off_matches_db | 86 | 15 | 15 | 15 | 1.00 (0.80 to 1.00) |
+| R13 grievance_officer_in_kfs | 86 | 15 | 15 | 0 | 1.00 (0.80 to 1.00) |
+| R14 grievance_contact_matches_db | 129 | 15 | 15 | 15 | 1.00 (0.80 to 1.00) |
+| R15 lender_named_on_kfs | 86 | 15 | 15 | 0 | 1.00 (0.80 to 1.00) |
+| R16 kfs_proposal_number | 129 | 15 | 15 | 0 | 1.00 (0.80 to 1.00) |
+| R17 kfs_acknowledgement | 129 | 15 | 5 | 4 | 0.33 (0.15 to 0.58) |
+| R18 prepayment_charges_stated | 78 | 15 | 15 | 0 | 1.00 (0.80 to 1.00) |
+| R19 no_prepayment_charge_floating | 78 | 15 | 15 | 0 | 1.00 (0.80 to 1.00) |
+| R20 no_prepayment_charge_floating_old | 132 | 15 | 15 | 1 | 1.00 (0.80 to 1.00) |
+| R21 loan_terms_match_db | 129 | 15 | 15 | 0 | 1.00 (0.80 to 1.00) |
+| R22 sanction_amount_and_rate | 34 | 15 | 15 | 0 | 1.00 (0.80 to 1.00) |
+| R23 sanction_terms_match_db | 34 | 15 | 15 | 0 | 1.00 (0.80 to 1.00) |
+| R24 kfs_in_agreement | 37 | 15 | 15 | 0 | 1.00 (0.80 to 1.00) |
+| R25 changes_only_prospective | 38 | 15 | 15 | 0 | 1.00 (0.80 to 1.00) |
+
+| Label \ answer | violation | compliant | not_enough_information | no decision |
+|---|---|---|---|---|
+| violation | 351 | 23 | 1 | 0 |
+| compliant | 125 | 2089 | 9 | 4 |
+| not_enough_information | 37 | 11 | 18 | 1 |
 
 ### Dev documents
 
@@ -436,3 +484,28 @@ Model: gemma-4-26b-a4b-it, run on 2026-12-29
 
 The full system and B0 take the cited paragraph from the rule catalog, so it is always the right one. B1 and B2 pick it themselves
 <!-- checker end -->
+
+<!-- drift start -->
+## Old and new texts
+
+20 questions whose paragraph also exists in an older text, answered by /ask (gemma-4-31b-it). Right = cites the paragraph that is in force and no old one
+
+| Questions | n | right | 95% interval | cites an old text | no answer |
+|---|---|---|---|---|---|
+| citation moved | 15 | 14 | 0.70 to 0.99 | 0 | 1 |
+| answer changed | 5 | 4 | 0.38 to 0.96 | 0 | 1 |
+| all | 20 | 18 | 0.70 to 0.97 | 0 | 2 |
+
+25 of 25 rules point to a paragraph that is in force
+
+| Saved run | findings | cite an old text | cite something that is no paragraph |
+|---|---|---|---|
+| b0_dev | 1154 | 0 | 0 |
+| b0_test | 2669 | 0 | 0 |
+| b1_dev | 359 | 0 | 3 |
+| b1_test | 2627 | 0 | 22 |
+| b2_dev | 360 | 0 | 8 |
+| b2_test | 2664 | 0 | 34 |
+| full_dev | 1152 | 0 | 0 |
+| full_small_dev | 357 | 0 | 0 |
+<!-- drift end -->

@@ -11,7 +11,7 @@ from pydantic import Field
 
 from src.agent import extract as ex
 from src.agent import llm, tracing
-from src.agent.compare import LATER, facts_for, read_date, value_of
+from src.agent.compare import LATER, facts_for, read_date, value_of, wrong_instalments
 from src.agent.report import CATALOG, build_report
 from src.agent.rules import DOC_TYPES, load_paragraphs, rules_for
 from src.agent.schemas import Quote, Strict
@@ -142,8 +142,13 @@ def lines_about(rule, doc, ext):
 
     lines = []
     for rank, line in found:
-        if not any(line in x for _, x in lines):     # the quote of a field is mostly one of the lines too
-            lines.append((rank, line))
+        short = ex.norm(line)       #a quote can have a bar more or less than the row
+        if any(short in ex.norm(x) for _, x in lines):     # the quote of a field is mostly in a line
+            continue
+        # the other way round only the long one stays, else the model joins the short ones to one quote
+        parts = [x for x in lines if ex.norm(x[1]) in short]
+        lines = [x for x in lines if x not in parts]
+        lines.append((min([rank, *(r for r, _ in parts)]), line))
     keep, size = set(), 0
     for i in sorted(range(len(lines)), key=lambda i: lines[i][0]):
         if size + len(lines[i][1]) <= cfg["max_line_chars"]:
@@ -198,6 +203,19 @@ def compared_lines(rule, ext):
     else:
         quotes = [ext["fields"][f]["quote"] for f in rule.doc_fields if ext["fields"].get(f)]
     return "\n".join(dict.fromkeys(quotes))
+
+def wrong_rows(rule, state):
+    """rows of the repayment table with a wrong amount, as they stand in the document. the model likes to
+    quote the usual instalment, which is right"""
+    if "schedule" not in rule.tools or not rule.tolerance or state["facts"] is None:
+        return []
+    bad = [r for r, _ in wrong_instalments(rule, state["ext"]["schedule"], state["facts"])]
+    out = []
+    for line in number_rows(state["doc"]):
+        cells = ex.cells(line)
+        if any(str(r["instalment_no"]) in cells and any(r["amount"] in c for c in cells) for r in bad):
+            out.append(clean_quote(tidy(line)))
+    return out
 
 def problem_with(v, rule, source):
     if v.para_id != rule.source.para_id:
@@ -263,6 +281,9 @@ def check_rule(state):
         #an answer without real evidence is not a finding
         out["error"] = f"answer refused twice, {bad}"
         return {"findings": [out]}
+    if v.decision == "violation" and (rows := wrong_rows(rule, state)) \
+            and ex.norm(rows[0]) in source:
+        v.quote = rows[0]
     out.update(decision=v.decision, quote=v.quote, reason=v.reason)
     return {"findings": [out]}
 

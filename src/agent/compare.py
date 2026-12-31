@@ -202,6 +202,16 @@ def compare_fees(rule, ext, facts):
             "R08": "charges of the loan record that the document does not list"}
     return out + [f"{says[rule.id]}: {bad or 'none'}"]
 
+def wrong_instalments(rule, rows, facts):
+    """[(row of the document, amount in the loan record)] where the two do not fit"""
+    stored = {r["instalment_no"]: r["amount"] for r in facts["schedule"]}
+    out = []
+    for r in rows:
+        s = stored.get(r["instalment_no"])
+        if s is None or abs(number(r["amount"]) - s) > Decimal(str(rule.tolerance.value)):
+            out.append((r, s))
+    return out
+
 def compare_schedule(rule, ext, facts):
     rows = ext["schedule"]
     if not rows:
@@ -220,12 +230,8 @@ def compare_schedule(rule, ext, facts):
     out.append(f"loan term in the loan record: {len(stored)} instalments, {gone}")
     if not rule.tolerance:
         return out
-    wrong = []
-    for r in rows:
-        s = stored.get(r["instalment_no"])
-        if s is None or abs(number(r["amount"]) - s) > Decimal(str(rule.tolerance.value)):
-            wrong.append(f"instalment {r['instalment_no']}: document {r['amount']}, "
-                         f"loan record {s or 'no such row'}")
+    wrong = [f"instalment {r['instalment_no']}: document {r['amount']}, loan record {s or 'no such row'}"
+             for r, s in wrong_instalments(rule, rows, facts)]
     out.append(f"instalments with another amount than in the loan record (more than Rs "
                f"{rule.tolerance.value:g} off): {len(wrong) or 'none'}")
     return out + wrong[:5]

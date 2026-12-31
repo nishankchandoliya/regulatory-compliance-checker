@@ -7,3 +7,6 @@ maxUploadSize = 10
 
 [client]
 toolbarMode = "minimal"
+
+[logger]
+hideWelcomeMessage = true      # also hides an advert box on the page. open http://localhost:8501

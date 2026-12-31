@@ -215,6 +215,28 @@ def test_lines_about():
     assert "the APR is fixed" in got[1] and len(got[1]) < 720
 
 
+def test_short_quote_is_not_shown_next_to_its_row():
+    row = "| 3 | Grievance officer | A. Rao, phone 1800-1, email a@b.in |"
+    doc = {"blocks": [{"kind": "table", "text": "| 1 | Grievance redressal |\n" + row}]}
+    rule = next(r for r in R.load_rules() if r.id == "R13")
+    fields = dict.fromkeys(nodes.ex.FIELDS)
+    fields.update(grievance_phone={"quote": "| phone 1800-1"}, grievance_email={"quote": "email a@b.in"})
+    got = nodes.lines_about(rule, doc, {"fields": fields})
+    assert nodes.tidy(row) in got and not {"| phone 1800-1", "phone 1800-1", "email a@b.in"} & set(got)
+
+def test_wrong_instalment_is_the_quote():
+    table = "| No. | Date | Principal | Interest | Instalment |\n| 1 | 05-01-2026 | 900 | 100 | 1,000 |\n" \
+            "| 2 | 05-02-2026 | 909 | 91 | 1,050 |"
+    doc = {"blocks": [{"kind": "table", "page": 1, "text": table}]}
+    rows = [dict(instalment_no=1, amount="1,000"), dict(instalment_no=2, amount="1,050")]
+    stored = [dict(instalment_no=n, amount=D(1000)) for n in (1, 2)]
+    state = {"doc": doc, "ext": {"schedule": rows}, "facts": {"schedule": stored}}
+    rules = {r.id: r for r in R.load_rules()}
+    assert nodes.wrong_rows(rules["R05"], state) == ["2 | 05-02-2026 | 909 | 91 | 1,050"]
+    assert nodes.wrong_rows(rules["R04"], state) == []
+    assert nodes.wrong_rows(rules["R05"], {**state, "facts": None}) == []
+
+
 def test_schedule_is_shown_with_its_first_row():
     table = ["| Instalment No. | Principal | Interest | Instalment |", "| 1 | 900.10 | 99.90 | 1,000 |",
              "| 2 | 909.10 | 90.90 | 1,000 |"]

@@ -107,6 +107,10 @@ eval-redteam:
 eval-drift:
 	$(PY) -m eval.eval_drift
 
+# the 30 real documents, needs their pdfs and the label sheet (both not in git)
+eval-real:
+	$(PY) -m eval.eval_real
+
 # speed of 50 dev documents through the api (make api and ollama have to run), then only the tables
 latency:
 	$(PY) -m eval.eval_latency --run
@@ -121,4 +125,4 @@ qa-sheet:
 qa:
 	$(PY) -m eval.eval_qa
 
-.PHONY: api ui synth-redteam eval-redteam eval-drift latency ablations qa-sheet qa synth-setup synth extract-synth eval check setup lint test db-up db-down ingest ingest-fixed embed seed-db eval-retrieval eval-sql real-docs extract-real
+.PHONY: eval-real api ui synth-redteam eval-redteam eval-drift latency ablations qa-sheet qa synth-setup synth extract-synth eval check setup lint test db-up db-down ingest ingest-fixed embed seed-db eval-retrieval eval-sql real-docs extract-real

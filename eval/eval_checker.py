@@ -244,6 +244,10 @@ def score(rows):
                 f1_ci=f1_ci(c))
 
 
+def bare_id(x):
+    # "[CF-9-3] (3)" -> "CF-9-3". b2 sometimes copies the brackets of the prompt, the paragraph is right then
+    return re.sub(r"^\[([\w-]+)\].*", r"\1", x.strip())
+
 def measure(rows, rules, paras, kind_of):
     right_para = {r.id: r.source.para_id for r in rules}
     current = {pid for (pid, _), c in paras.items() if c["is_current"]}
@@ -253,7 +257,7 @@ def measure(rows, rules, paras, kind_of):
     out["documents_all_right"] = [len(ids - wrong), len(ids)]
 
     said = [r for r in rows if r["got"] == "violation"]
-    good = [r for r in said if r["para_id"] in current and r["para_id"] == right_para[r["rule_id"]]]
+    good = [r for r in said if (p := bare_id(r["para_id"])) in current and p == right_para[r["rule_id"]]]
     out["citation"] = [len(good), len(said)]
     #only violations that can be seen in the document have a span to compare with
     seen = [r for r in said if r["want"] == "violation" and r["evidence"]]
@@ -354,7 +358,13 @@ def results_text(done, pairs):
             for w, row in m["confusion"].items():
                 lines.append(f"| {w} | " + " | ".join(str(v) for v in row.values()) + " |")
     lines += ["", "The full system and B0 take the cited paragraph from the rule catalog, so it is always "
-                  "the right one. B1 and B2 pick it themselves", END]
+                  "the right one. B1 and B2 pick it themselves"]
+    if ("test", "full") in done:
+        lines += ["", "B1 and B2 ran before two small fixes that came from the mistakes on dev: R10 has one "
+                      "sentence more (no size of the charge means not enough information) and a line of the "
+                      "document is not shown again as a part of a longer line. The full system on test "
+                      "has both"]
+    lines.append(END)
     return "\n".join(lines)
 
 
