@@ -81,6 +81,21 @@ python -m src.agent.rules --report   # rebuild reports/rule_sources.md
 
 APR tolerance: 0.05 percentage points plus a per-loan rounding band. RBI itself rounds instalments to whole rupees, and on small short loans that alone moves the APR by up to 0.22 points (measured on our synthetic loans), so a flat 0.05 would flag correct documents
 
+### Known limits of the rules
+
+Next to the RBI text 8 of the 25 rules are too strict or miss a condition. The scores in this README were measured with the rules as they are now:
+
+- R11: the minimum of 1 day for the cooling-off period is only right since 8 May 2025. The guidelines of 2022 asked for 3 days when the loan runs 7 days or more
+- R07: GST on the lender's own fee counts as a third-party charge here, RBI does not say that
+- R08: a charge that is not in the KFS is allowed when the borrower agreed to it. Fees may also be shown without GST
+- R10: normal interest on an unpaid EMI is allowed and new penal charges on old unpaid ones are not. The rule says neither
+- R14: RBI allows a general email address of the lender, here every other address is a violation
+- R17: RBI asks for an acknowledgement of the borrower but not that it is in the KFS itself
+- R22: the lender can also give the yearly rate in another paper than the sanction letter. How the rate is applied is not checked
+- R03: only charges paid at the start go into the APR, RBI says all charges. The loans here have no others
+
+The labels of the synthetic documents come from the same rules. So the scores show how well the system follows the rules, they can not show that a rule itself is wrong
+
 ## Search over the RBI paragraphs
 
 ```bash
@@ -405,6 +420,22 @@ python -m eval.ablations tools --run      # no calculations for the judge
 python -m eval.ablations small --run      # the local 4B model as judge on 100 test documents
 python -m eval.ablations chunks --run     # search in plain windows of 512 tokens
 ```
+
+Measured on 50 dev documents, one after the other, with Gemma 4 26B as the judge (free API) and the local 4B model for reading:
+
+| | median | p95 | goal |
+|---|---|---|---|
+| parse and extract | 53 s | 68 s | 6 s |
+| rule checks | 70 s | 138 s | 10 s |
+| whole check | 125 s | 192 s | 20 s |
+
+The goal of 20 seconds is clearly missed. Our own code needs about 7 of the 125 seconds, the rest is the local model reading the document, the answers of the judge and the rate limit of the free API. Without the rate limit it would still be about 67 seconds (calculated, not measured). The same document a second time comes back from the saved reports in less than 0.1 seconds. The cost is $0
+
+With the local 4B model as judge F1 on 100 test documents falls from 0.85 to 0.59, because it raises 213 false alarms against 66. So it is only a fallback for private documents
+
+The calculations in our own code matter a lot. When the judge has to compare the loan record and calculate alone, F1 on 30 dev documents falls from 1.00 to 0.82, on the rules that compare from 1.00 to 0.60. The prompts were written on these documents, so the 1.00 itself says little and the difference counts
+
+Search in plain windows of 512 tokens finds the right paragraph for the golden questions as often as one chunk per paragraph (recall@5 0.82 for both). For the 25 rules it finds fewer (0.88 against 1.00, interval of the difference 0.00 to 0.24) and the top 5 hold 2 to 4.5 times as many words for the model to read. All tables are in `reports/results.md`
 
 - The time of a check is split into waiting for the API, the model and our own code. The first round sends `fresh`, then no saved report, answer or text is used
 - The small judge starts only after the full system had its one run on the test set. Two runs with different code or prompts are never compared

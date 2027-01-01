@@ -635,3 +635,72 @@ Model: gemma-4-26b-a4b-it, version f15611f827d8, run on 2026-12-31
 | not_enough_information | 35 | 10 | 29 | 0 | 1 |
 | not_applicable | 1 | 1 | 0 | 0 | 1 |
 <!-- real end -->
+
+<!-- ablations start -->
+## Ablations
+
+### With and without calculations
+
+30 dev documents. Without: the judge gets the loan record as it is and has to compare and calculate alone. Prompts were written on these documents
+
+| Version | documents | items | F1 violation | F1, rules that compare | not enough info | no decision | median s |
+|---|---|---|---|---|---|---|---|
+| with | 30 | 360 | 1.00 (1.00 to 1.00) | 1.00 (1.00 to 1.00) | 7 | 0 | 170 |
+| without | 30 | 360 | 0.82 (0.74 to 0.88) | 0.60 (0.49 to 0.70) | 5 | 0 | 180 |
+
+F1 difference +0.18 (+0.12 to +0.26, whole documents resampled). Right only with the first: 21, only with the second: 0, McNemar p = 9.5e-07. McNemar takes the items as independent, but many stand in one document, so the interval of the difference counts more
+
+### Large and small judge
+
+100 test documents picked by a fixed seed, same prompts and same extracted fields
+
+| Version | documents | items | F1 violation | F1, rules that compare | not enough info | no decision | median s |
+|---|---|---|---|---|---|---|---|
+| gemma-4-26b-a4b-it | 100 | 1355 | 0.85 (0.81 to 0.88) | 0.82 (0.76 to 0.86) | 55 | 9 | 227 |
+| qwen3.5:4b-q4_K_M | 100 | 1355 | 0.59 (0.54 to 0.65) | 0.63 (0.57 to 0.69) | 106 | 4 | 90 |
+
+F1 difference +0.25 (+0.22 to +0.29, whole documents resampled). Right only with the first: 193, only with the second: 23, McNemar p = 1.2e-34. McNemar takes the items as independent, but many stand in one document, so the interval of the difference counts more
+
+### Paragraphs or plain windows
+
+Hybrid search with reranker. A window of 512 tokens counts as a hit for every paragraph it holds a piece of. It brings more text into the prompt, see the last column
+
+| Chunks | questions | recall@1 | recall@5 | recall@10 | mrr | ndcg@10 | words in the top 5 |
+|---|---|---|---|---|---|---|---|
+| one per paragraph | 85 golden questions | 0.62 (0.52 to 0.72) | 0.82 (0.74 to 0.89) | 0.88 (0.82 to 0.94) | 0.76 (0.68 to 0.84) | 0.77 (0.70 to 0.84) | 428 |
+| 512-token windows | 85 golden questions | 0.53 (0.43 to 0.63) | 0.82 (0.74 to 0.89) | 0.94 (0.88 to 0.98) | 0.69 (0.61 to 0.77) | 0.72 (0.65 to 0.78) | 1920 |
+| difference | golden questions |  | -0.00 (-0.11 to +0.10) |  |  |  |  |
+| one per paragraph | 25 rule descriptions | 0.56 (0.36 to 0.76) | 1.00 (1.00 to 1.00) | 1.00 (1.00 to 1.00) | 0.77 (0.66 to 0.87) | 0.83 (0.75 to 0.91) | 900 |
+| 512-token windows | 25 rule descriptions | 0.64 (0.44 to 0.84) | 0.88 (0.76 to 1.00) | 0.88 (0.76 to 1.00) | 0.76 (0.62 to 0.88) | 0.79 (0.66 to 0.91) | 1920 |
+| difference | rule descriptions |  | +0.12 (+0.00 to +0.24) |  |  |  |  |
+<!-- ablations end -->
+
+<!-- latency start -->
+## Time and cost of a check
+
+50 dev documents, one after the other through the API with nothing saved. Judge gemma-4-26b-a4b-it, extraction qwen3.5:4b-q4_K_M. 0 more checks failed or had a rule without a decision, they are not in the table
+
+| Step | median s | p95 s | budget s |
+|---|---|---|---|
+| parse | 6.6 | 12.2 |  |
+| extract | 45.4 | 58.0 | 6 with parse |
+| load loan and pick rules | 0.0 | 0.0 |  |
+| rule checks | 69.5 | 137.7 | 10 |
+| aggregate | 0.0 | 0.1 | 2 |
+| total | 125.5 | 192.1 | 20 |
+
+Budget at p95: parse + extract not met, rule checks not met, aggregate met, total not met
+
+| Where the time goes | median s | p95 s |
+|---|---|---|
+| waiting | 42.0 | 84.7 |
+| model | 65.5 | 101.4 |
+| our code | 7.5 | 13.2 |
+
+- Calculated, not measured: without a rate limit a check takes 66.5 s (median) and 84.1 s (p95). That is our code, reading the document and the slowest rule
+- The same document again (saved report, n = 50): median 0.04 s, p95 0.06 s
+- Mean of a check: 15.2 model calls, 15,259 tokens in, 1,992 tokens out, cost $0 (free models)
+- Calculated, not a bill: the same tokens would cost $0.0378 for a check at $1.5 (in) and $7.5 (out) for 1M tokens (Gemini Hydrogen, standard price on 1 Jan 2027)
+<!-- latency end -->
+
+About these times: 31 documents were measured on battery and 19 on the charger the day after. Both groups are alike, the median is 127 s and 125 s. 8 of the 19 had an older time that is not used. For 7 of them the battery was nearly empty and the local model wrote under 4 tokens a second, normal is 16 to 24. During the other one the computer went to sleep
