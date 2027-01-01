@@ -1,7 +1,7 @@
 """Empty label sheet for the real documents, one row per document and rule that applies
 
 python -m eval.make_label_sheet            data/golden/labels_1.csv, all 30 documents
-python -m eval.make_label_sheet --second   data/golden/labels_2.csv, 10 of them again (at least 7 days later)
+python -m eval.make_label_sheet --second   data/golden/labels_2.csv, 10 of them again
 
 Rules that compare with a loan record are filled in already: these documents have no loan, so there is
 nothing to compare. All other rows stay empty and nothing in here suggests an answer

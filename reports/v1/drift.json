@@ -1,0 +1,363 @@
+{
+ "questions": [
+  {
+   "id": "T49",
+   "label": "answer_changed",
+   "kind": "rules",
+   "old": [],
+   "cited": [
+    "RBC-105"
+   ],
+   "gold": [
+    "RBC-105"
+   ],
+   "right": true,
+   "answer": "Yes, an NBFC may, at its discretion, provide relief measures such as the waiver or reduction of various fees and charges for customers in areas where a calamity has been declared for a period not exceeding one year.",
+   "model": "gemma-4-31b-it"
+  },
+  {
+   "id": "T50",
+   "label": "answer_changed",
+   "kind": "no_answer",
+   "old": [],
+   "cited": [],
+   "gold": [
+    "CF-3-3"
+   ],
+   "right": false,
+   "answer": "The rules I have do not answer this",
+   "model": "gemma-4-31b-it"
+  },
+  {
+   "id": "T51",
+   "label": "citation_moved",
+   "kind": "no_answer",
+   "old": [],
+   "cited": [],
+   "gold": [
+    "CF-25-1"
+   ],
+   "right": false,
+   "answer": "The rules I have do not answer this",
+   "model": "gemma-4-31b-it"
+  },
+  {
+   "id": "T52",
+   "label": "answer_changed",
+   "kind": "rules",
+   "old": [],
+   "cited": [
+    "CF-70"
+   ],
+   "gold": [
+    "CF-70"
+   ],
+   "right": true,
+   "answer": "Yes, an NBFC may, at its discretion, finance independent viable units of a project as separate projects with their own financial closure, provided each unit is appraised ex-ante for standalone viability.",
+   "model": "gemma-4-31b-it"
+  },
+  {
+   "id": "T53",
+   "label": "answer_changed",
+   "kind": "rules",
+   "old": [],
+   "cited": [
+    "CF-72-3"
+   ],
+   "gold": [
+    "CF-72-3"
+   ],
+   "right": true,
+   "answer": "For electricity generation projects where the scope includes both generation and transmission (evacuation infrastructure), the right of way requirement for transmission may be determined as decided by the NBFC.",
+   "model": "gemma-4-31b-it"
+  },
+  {
+   "id": "T54",
+   "label": "citation_moved",
+   "kind": "rules",
+   "old": [],
+   "cited": [
+    "CF-11-1"
+   ],
+   "gold": [
+    "CF-11-1"
+   ],
+   "right": true,
+   "answer": "Yes, borrowers are given an explicit option to exit a digital loan without penalty during an initial cooling-off period. During this time, the borrower must pay the principal and the proportionate APR.",
+   "model": "gemma-4-31b-it"
+  },
+  {
+   "id": "T55",
+   "label": "citation_moved",
+   "kind": "rules",
+   "old": [],
+   "cited": [
+    "CF-11-2"
+   ],
+   "gold": [
+    "CF-11-2"
+   ],
+   "right": true,
+   "answer": "Yes, an NBFC may retain a reasonable one-time processing fee if the customer exits the loan during the cooling-off period. This fee must be disclosed to the customer upfront in the Key Facts Statement (KFS).",
+   "model": "gemma-4-31b-it"
+  },
+  {
+   "id": "T56",
+   "label": "answer_changed",
+   "kind": "rules",
+   "old": [],
+   "cited": [
+    "CF-10-1"
+   ],
+   "gold": [
+    "CF-10-1"
+   ],
+   "right": true,
+   "answer": "Yes, advances against salary are allowed if the loan is disbursed directly to the borrower's bank account and the corporate employer repays the loan by deducting the amount from the borrower's salary. It must be ensured that LSPs have no control over the flow of funds and repayment is made directly from the employer's bank account to the NBFC.",
+   "model": "gemma-4-31b-it"
+  },
+  {
+   "id": "T57",
+   "label": "citation_moved",
+   "kind": "rules",
+   "old": [],
+   "cited": [
+    "CF-10-4",
+    "CF-10-5"
+   ],
+   "gold": [
+    "CF-10-4"
+   ],
+   "right": true,
+   "answer": "No, an NBFC must ensure that any fees, charges, or reimbursements payable to a Lending Service Provider (LSP) are paid directly by the NBFC and are not charged to or collected from borrowers separately by the LSP. This applies to both general services and recovery of delinquent loans.",
+   "model": "gemma-4-31b-it"
+  },
+  {
+   "id": "T58",
+   "label": "citation_moved",
+   "kind": "rules",
+   "old": [],
+   "cited": [
+    "CF-14-3"
+   ],
+   "gold": [
+    "CF-14-3"
+   ],
+   "right": true,
+   "answer": "An NBFC and its LSP are prohibited from storing or collecting biometric data unless it is allowed under existing statutory guidelines.",
+   "model": "gemma-4-31b-it"
+  },
+  {
+   "id": "T59",
+   "label": "citation_moved",
+   "kind": "rules",
+   "old": [],
+   "cited": [
+    "CF-14-4"
+   ],
+   "gold": [
+    "CF-14-4"
+   ],
+   "right": true,
+   "answer": "An NBFC must store all data only in servers located within India. If data is processed outside India, it must be deleted from the foreign servers and brought back to India within 24 hours of processing.",
+   "model": "gemma-4-31b-it"
+  },
+  {
+   "id": "T60",
+   "label": "citation_moved",
+   "kind": "rules",
+   "old": [],
+   "cited": [
+    "CF-8-2"
+   ],
+   "gold": [
+    "CF-8-2"
+   ],
+   "right": true,
+   "answer": "No, an NBFC cannot automatically increase a credit limit. An increase requires an explicit request from the borrower that is received, evaluated, and kept on record.",
+   "model": "gemma-4-31b-it"
+  },
+  {
+   "id": "T61",
+   "label": "citation_moved",
+   "kind": "rules",
+   "old": [],
+   "cited": [
+    "CF-24-1"
+   ],
+   "gold": [
+    "CF-24-1"
+   ],
+   "right": true,
+   "answer": "The total amount of DLG cover on any specified outstanding portfolio must not exceed five per cent of the total amount disbursed from that loan portfolio at any given time. For implicit guarantee arrangements, the DLG Provider's performance risk is capped at five per cent of the underlying loan portfolio.",
+   "model": "gemma-4-31b-it"
+  },
+  {
+   "id": "T62",
+   "label": "citation_moved",
+   "kind": "rules",
+   "old": [],
+   "cited": [
+    "CF-27-1"
+   ],
+   "gold": [
+    "CF-27-1"
+   ],
+   "right": true,
+   "answer": "An NBFC must invoke the Default Loss Guarantee (DLG) within a maximum overdue period of 120 days, provided the borrower has not made good the loan dues before that time.",
+   "model": "gemma-4-31b-it"
+  },
+  {
+   "id": "T63",
+   "label": "citation_moved",
+   "kind": "rules",
+   "old": [],
+   "cited": [
+    "CF-12-4"
+   ],
+   "gold": [
+    "CF-12-4"
+   ],
+   "right": true,
+   "answer": "If a complaint is rejected wholly or partly, or if no reply is received within 30 days, the borrower can lodge a complaint via the RBI's Complaint Management System (CMS) portal. Alternatively, a physical complaint can be sent to the Centralised Receipt and Processing Centre in Chandigarh.",
+   "model": "gemma-4-31b-it"
+  },
+  {
+   "id": "T64",
+   "label": "citation_moved",
+   "kind": "rules",
+   "old": [],
+   "cited": [
+    "RBC-29-1",
+    "RBC-29-3",
+    "RBC-29-2",
+    "RBC-29",
+    "RBC-29-5"
+   ],
+   "gold": [
+    "RBC-29-1",
+    "RBC-29"
+   ],
+   "right": true,
+   "answer": "Starting October 1, 2024, NBFCs must provide a Key Facts Statement for all new retail and MSME term loans, including fresh loans to existing customers. However, credit card receivables are exempted from these provisions.",
+   "model": "gemma-4-31b-it"
+  },
+  {
+   "id": "T65",
+   "label": "citation_moved",
+   "kind": "rules",
+   "old": [],
+   "cited": [
+    "RBC-29-2"
+   ],
+   "gold": [
+    "RBC-29-2"
+   ],
+   "right": true,
+   "answer": "For loans with a tenor of seven days or more, the Key Fact Statement (KFS) must have a validity period of at least three working days.",
+   "model": "gemma-4-31b-it"
+  },
+  {
+   "id": "T66",
+   "label": "citation_moved",
+   "kind": "rules",
+   "old": [],
+   "cited": [
+    "RBC-29-4"
+   ],
+   "gold": [
+    "RBC-29-4"
+   ],
+   "right": true,
+   "answer": "Yes, for new retail and MSME term loans sanctioned on or after October 1, 2024, the NBFC must provide receipts and related documents to the borrower for each payment of third-party charges, such as insurance and legal charges, within a reasonable time.",
+   "model": "gemma-4-31b-it"
+  },
+  {
+   "id": "T67",
+   "label": "citation_moved",
+   "kind": "rules",
+   "old": [],
+   "cited": [
+    "RBC-29-5"
+   ],
+   "gold": [
+    "RBC-29-5"
+   ],
+   "right": true,
+   "answer": "No, an NBFC cannot charge a borrower any fees or charges not mentioned in the Key Facts Statement (KFS) at any stage of the loan term without the borrower's explicit consent.",
+   "model": "gemma-4-31b-it"
+  },
+  {
+   "id": "T68",
+   "label": "citation_moved",
+   "kind": "rules",
+   "old": [],
+   "cited": [
+    "RBC-29-6"
+   ],
+   "gold": [
+    "RBC-29-6"
+   ],
+   "right": true,
+   "answer": "The Key Fact Statement must be included as a summary box in the loan agreement for all new retail and MSME term loans sanctioned on or after October 1, 2024, including fresh loans to existing customers. Credit card receivables are exempt from this requirement.",
+   "model": "gemma-4-31b-it"
+  }
+ ],
+ "runs": [
+  [
+   "b0_dev",
+   1154,
+   0,
+   0
+  ],
+  [
+   "b0_test",
+   2669,
+   0,
+   0
+  ],
+  [
+   "b1_dev",
+   359,
+   0,
+   3
+  ],
+  [
+   "b1_test",
+   2627,
+   0,
+   22
+  ],
+  [
+   "b2_dev",
+   360,
+   0,
+   8
+  ],
+  [
+   "b2_test",
+   2664,
+   0,
+   34
+  ],
+  [
+   "full_dev",
+   1154,
+   0,
+   0
+  ],
+  [
+   "full_small_dev",
+   357,
+   0,
+   0
+  ],
+  [
+   "full_test",
+   2655,
+   0,
+   0
+  ]
+ ],
+ "catalog_problems": {}
+}

@@ -1,0 +1,1097 @@
+{
+ "date": "2026-12-25",
+ "n": 50,
+ "set_sha": "3f804a109a9647ec373da6a80de779b8a730742b40fa5bacff6ee65584525527",
+ "models": {
+  "sql": "gemma-4-31b-it",
+  "sql_small": "qwen3.5:4b-q4_K_M"
+ },
+ "kinds": {
+  "simple": 12,
+  "join": 11,
+  "group": 11,
+  "date": 8,
+  "nested": 8
+ },
+ "summary": {
+  "sql": {
+   "n": 50,
+   "right": 48,
+   "accuracy": 0.96,
+   "ci": [
+    0.9,
+    1.0
+   ],
+   "no_result": 0,
+   "second_try": 0,
+   "kinds": {
+    "simple": [
+     12,
+     12
+    ],
+    "join": [
+     11,
+     11
+    ],
+    "group": [
+     11,
+     11
+    ],
+    "date": [
+     8,
+     8
+    ],
+    "nested": [
+     6,
+     8
+    ]
+   },
+   "seconds": 30.9
+  },
+  "sql_small": {
+   "n": 50,
+   "right": 39,
+   "accuracy": 0.78,
+   "ci": [
+    0.66,
+    0.88
+   ],
+   "no_result": 2,
+   "second_try": 1,
+   "kinds": {
+    "simple": [
+     11,
+     12
+    ],
+    "join": [
+     11,
+     11
+    ],
+    "group": [
+     8,
+     11
+    ],
+    "date": [
+     6,
+     8
+    ],
+    "nested": [
+     3,
+     8
+    ]
+   },
+   "seconds": 3.6
+  }
+ },
+ "difference": [
+  0.18,
+  0.08,
+  0.3
+ ],
+ "questions": {
+  "sql": [
+   {
+    "id": "Q01",
+    "kind": "simple",
+    "ok": true,
+    "sql": "SELECT count(*) FROM loans",
+    "error": null,
+    "tries": 1,
+    "got": "[(3000,)]",
+    "want": "[(3000,)]"
+   },
+   {
+    "id": "Q02",
+    "kind": "simple",
+    "ok": true,
+    "sql": "SELECT count(*) FROM products WHERE is_digital = true",
+    "error": null,
+    "tries": 1,
+    "got": "[(24,)]",
+    "want": "[(24,)]"
+   },
+   {
+    "id": "Q03",
+    "kind": "simple",
+    "ok": true,
+    "sql": "SELECT type, count(*) FROM lenders GROUP BY type",
+    "error": null,
+    "tries": 1,
+    "got": "[('NBFC-ML', 11), ('NBFC-UL', 1), ('NBFC-BL', 8)]",
+    "want": "[('NBFC-ML', 11), ('NBFC-UL', 1), ('NBFC-BL', 8)]"
+   },
+   {
+    "id": "Q04",
+    "kind": "simple",
+    "ok": true,
+    "sql": "SELECT count(*) FROM loans WHERE processing_fee = 0",
+    "error": null,
+    "tries": 1,
+    "got": "[(139,)]",
+    "want": "[(139,)]"
+   },
+   {
+    "id": "Q05",
+    "kind": "simple",
+    "ok": true,
+    "sql": "SELECT round(avg(principal), 2) FROM loans",
+    "error": null,
+    "tries": 1,
+    "got": "[(Decimal('172584.67'),)]",
+    "want": "[(Decimal('172584.67'),)]"
+   },
+   {
+    "id": "Q06",
+    "kind": "simple",
+    "ok": true,
+    "sql": "SELECT grievance_phone, grievance_email FROM lenders WHERE name = 'Ambar Finance Limited'",
+    "error": null,
+    "tries": 1,
+    "got": "[('1800-263-7924', 'grievance@ambar.example')]",
+    "want": "[('1800-263-7924', 'grievance@ambar.example')]"
+   },
+   {
+    "id": "Q07",
+    "kind": "simple",
+    "ok": true,
+    "sql": "SELECT le.name FROM lenders le WHERE le.type = 'NBFC-UL'",
+    "error": null,
+    "tries": 1,
+    "got": "[('Parijat Credit Limited',)]",
+    "want": "[('Parijat Credit Limited',)]"
+   },
+   {
+    "id": "Q08",
+    "kind": "simple",
+    "ok": true,
+    "sql": "SELECT count(*) FROM loans WHERE tenure_months > 36",
+    "error": null,
+    "tries": 1,
+    "got": "[(489,)]",
+    "want": "[(489,)]"
+   },
+   {
+    "id": "Q09",
+    "kind": "simple",
+    "ok": true,
+    "sql": "SELECT apr_disclosed FROM loans WHERE loan_id = 1250",
+    "error": null,
+    "tries": 1,
+    "got": "[(Decimal('84.26'),)]",
+    "want": "[(Decimal('84.26'),)]"
+   },
+   {
+    "id": "Q10",
+    "kind": "simple",
+    "ok": true,
+    "sql": "SELECT count(*) FROM loans WHERE apr_disclosed > 50",
+    "error": null,
+    "tries": 1,
+    "got": "[(860,)]",
+    "want": "[(860,)]"
+   },
+   {
+    "id": "Q11",
+    "kind": "simple",
+    "ok": true,
+    "sql": "SELECT DISTINCT charge_name FROM loan_charges",
+    "error": null,
+    "tries": 1,
+    "got": "[('Documentation charges',), ('GST on processing fee',), ('Stamp duty',), ('Credit report fee',), ('Credit insurance premium',)]",
+    "want": "[('Documentation charges',), ('GST on processing fee',), ('Stamp duty',), ('Credit report fee',), ('Credit insurance premium',)]"
+   },
+   {
+    "id": "Q12",
+    "kind": "simple",
+    "ok": true,
+    "sql": "SELECT count(*) FROM products WHERE is_digital = true AND lsp_name IS NULL",
+    "error": null,
+    "tries": 1,
+    "got": "[(7,)]",
+    "want": "[(7,)]"
+   },
+   {
+    "id": "Q13",
+    "kind": "join",
+    "ok": true,
+    "sql": "SELECT count(*) FROM loans l JOIN products p ON l.product_id = p.product_id WHERE p.is_digital = true",
+    "error": null,
+    "tries": 1,
+    "got": "[(1748,)]",
+    "want": "[(1748,)]"
+   },
+   {
+    "id": "Q14",
+    "kind": "join",
+    "ok": true,
+    "sql": "SELECT count(*) FROM loans l JOIN products p ON l.product_id = p.product_id JOIN lenders le ON p.lender_id = le.lender_id WHERE le.name = 'Parijat Credit Limited'",
+    "error": null,
+    "tries": 1,
+    "got": "[(186,)]",
+    "want": "[(186,)]"
+   },
+   {
+    "id": "Q15",
+    "kind": "join",
+    "ok": true,
+    "sql": "SELECT le.name FROM lenders le JOIN products p ON le.lender_id = p.lender_id JOIN loans l ON p.product_id = l.product_id WHERE l.loan_id = 777",
+    "error": null,
+    "tries": 1,
+    "got": "[('Ambar Finance Limited',)]",
+    "want": "[('Ambar Finance Limited',)]"
+   },
+   {
+    "id": "Q16",
+    "kind": "join",
+    "ok": true,
+    "sql": "SELECT sum(l.principal) FROM loans l JOIN products p ON l.product_id = p.product_id JOIN lenders le ON p.lender_id = le.lender_id WHERE le.type = 'NBFC-ML'",
+    "error": null,
+    "tries": 1,
+    "got": "[(Decimal('278517000.00'),)]",
+    "want": "[(Decimal('278517000.00'),)]"
+   },
+   {
+    "id": "Q17",
+    "kind": "join",
+    "ok": true,
+    "sql": "SELECT count(*) FROM products p JOIN loans l ON p.product_id = l.product_id WHERE p.lsp_name IS NOT NULL",
+    "error": null,
+    "tries": 1,
+    "got": "[(1231,)]",
+    "want": "[(1231,)]"
+   },
+   {
+    "id": "Q18",
+    "kind": "join",
+    "ok": true,
+    "sql": "SELECT DISTINCT le.name FROM lenders le JOIN products p ON le.lender_id = p.lender_id WHERE p.cooling_off_days = 1",
+    "error": null,
+    "tries": 1,
+    "got": "[('Jaldhara Finance Limited',), ('Kalpavriksh Fincorp Private Limited',), ('Vayuveg Fincorp Private Limited',), ('Vishwamitra Fincorp Private Limited',)]",
+    "want": "[('Jaldhara Finance Limited',), ('Kalpavriksh Fincorp Private Limited',), ('Vayuveg Fincorp Private Limited',), ('Vishwamitra Fincorp Private Limited',)]"
+   },
+   {
+    "id": "Q19",
+    "kind": "join",
+    "ok": true,
+    "sql": "SELECT count(*) FROM loans l JOIN products p ON l.product_id = p.product_id WHERE p.name = 'Salary Advance'",
+    "error": null,
+    "tries": 1,
+    "got": "[(813,)]",
+    "want": "[(813,)]"
+   },
+   {
+    "id": "Q20",
+    "kind": "join",
+    "ok": true,
+    "sql": "SELECT count(*) FROM loans l JOIN products p ON l.product_id = p.product_id JOIN loan_charges lc ON l.loan_id = lc.loan_id WHERE p.is_digital = false AND lc.charge_name = 'Credit insurance premium'",
+    "error": null,
+    "tries": 1,
+    "got": "[(351,)]",
+    "want": "[(351,)]"
+   },
+   {
+    "id": "Q21",
+    "kind": "join",
+    "ok": true,
+    "sql": "SELECT le.grievance_email FROM lenders le JOIN products p ON le.lender_id = p.lender_id JOIN loans l ON p.product_id = l.product_id WHERE l.loan_id = 2024",
+    "error": null,
+    "tries": 1,
+    "got": "[('grievance@parijat.example',)]",
+    "want": "[('grievance@parijat.example',)]"
+   },
+   {
+    "id": "Q22",
+    "kind": "join",
+    "ok": true,
+    "sql": "SELECT sum(lc.amount) FROM loan_charges lc JOIN loans l ON lc.loan_id = l.loan_id JOIN products p ON l.product_id = p.product_id WHERE lc.charge_name = 'Stamp duty' AND p.is_digital = true",
+    "error": null,
+    "tries": 1,
+    "got": "[(Decimal('131200.00'),)]",
+    "want": "[(Decimal('131200.00'),)]"
+   },
+   {
+    "id": "Q23",
+    "kind": "join",
+    "ok": true,
+    "sql": "SELECT l.loan_id, le.name FROM loans l JOIN products p ON l.product_id = p.product_id JOIN lenders le ON p.lender_id = le.lender_id ORDER BY l.apr_disclosed DESC LIMIT 1",
+    "error": null,
+    "tries": 1,
+    "got": "[(161, 'Mrigank Fincorp Private Limited')]",
+    "want": "[(161, 'Mrigank Fincorp Private Limited')]"
+   },
+   {
+    "id": "Q24",
+    "kind": "group",
+    "ok": true,
+    "sql": "SELECT p.is_digital, ROUND(AVG(l.annual_rate), 2) FROM loans l JOIN products p ON l.product_id = p.product_id GROUP BY p.is_digital",
+    "error": null,
+    "tries": 1,
+    "got": "[(False, Decimal('17.21')), (True, Decimal('28.40'))]",
+    "want": "[(False, Decimal('17.21')), (True, Decimal('28.40'))]"
+   },
+   {
+    "id": "Q25",
+    "kind": "group",
+    "ok": true,
+    "sql": "SELECT le.name, count(*) FROM lenders le JOIN products p ON le.lender_id = p.lender_id JOIN loans l ON p.product_id = l.product_id GROUP BY le.name ORDER BY count(*) DESC LIMIT 5",
+    "error": null,
+    "tries": 1,
+    "got": "[('Dhruvi Fincorp Private Limited', 214), ('Navrangi Fincorp Private Limited', 203), ('Jaldhara Finance Limited', 188), ('Parijat Credit Limited', 186), ('Vayuveg Fincorp Private Limited', 184)]",
+    "want": "[('Dhruvi Fincorp Private Limited', 214), ('Navrangi Fincorp Private Limited', 203), ('Jaldhara Finance Limited', 188), ('Parijat Credit Limited', 186), ('Vayuveg Fincorp Private Limited', 184)]"
+   },
+   {
+    "id": "Q26",
+    "kind": "group",
+    "ok": true,
+    "sql": "SELECT extract(year FROM l.sanction_date) AS year, count(*) FROM loans l GROUP BY year ORDER BY year",
+    "error": null,
+    "tries": 1,
+    "got": "[(Decimal('2024'), 1052), (Decimal('2025'), 1026), (Decimal('2026'), 922)]",
+    "want": "[(2024, 1052), (2025, 1026), (2026, 922)]"
+   },
+   {
+    "id": "Q27",
+    "kind": "group",
+    "ok": true,
+    "sql": "SELECT lc.charge_name, sum(lc.amount) FROM loan_charges lc GROUP BY lc.charge_name",
+    "error": null,
+    "tries": 1,
+    "got": "[('Documentation charges', Decimal('491250.00')), ('GST on processing fee', Decimal('1425906.18')), ('Stamp duty', Decimal('474900.00')), ('Credit report fee', Decimal('57917.00')), ('Credit insurance premium', Decimal('1388175.00'))]",
+    "want": "[('Documentation charges', Decimal('491250.00')), ('GST on processing fee', Decimal('1425906.18')), ('Stamp duty', Decimal('474900.00')), ('Credit report fee', Decimal('57917.00')), ('Credit insurance premium', Decimal('1388175.00'))]"
+   },
+   {
+    "id": "Q28",
+    "kind": "group",
+    "ok": true,
+    "sql": "SELECT p.name FROM products p JOIN loans l ON p.product_id = l.product_id GROUP BY p.name ORDER BY AVG(l.apr_disclosed) DESC LIMIT 1",
+    "error": null,
+    "tries": 1,
+    "got": "[('Salary Advance',)]",
+    "want": "[('Salary Advance',)]"
+   },
+   {
+    "id": "Q29",
+    "kind": "group",
+    "ok": true,
+    "sql": "SELECT payee, sum(amount) FROM loan_charges GROUP BY payee",
+    "error": null,
+    "tries": 1,
+    "got": "[('third_party', Decimal('3288981.18')), ('nbfc', Decimal('549167.00'))]",
+    "want": "[('third_party', Decimal('3288981.18')), ('nbfc', Decimal('549167.00'))]"
+   },
+   {
+    "id": "Q30",
+    "kind": "group",
+    "ok": true,
+    "sql": "SELECT le.name FROM lenders le JOIN products p ON le.lender_id = p.lender_id GROUP BY le.lender_id, le.name HAVING count(*) = 3",
+    "error": null,
+    "tries": 1,
+    "got": "[('Kalpavriksh Fincorp Private Limited',), ('Dhruvi Fincorp Private Limited',), ('Mrigank Fincorp Private Limited',), ('Vayuveg Fincorp Private Limited',), ('Haritak Finance Limited',)]",
+    "want": "[('Kalpavriksh Fincorp Private Limited',), ('Dhruvi Fincorp Private Limited',), ('Mrigank Fincorp Private Limited',), ('Vayuveg Fincorp Private Limited',), ('Haritak Finance Limited',)]"
+   },
+   {
+    "id": "Q31",
+    "kind": "group",
+    "ok": true,
+    "sql": "SELECT l.loan_id, l.processing_fee FROM loans l ORDER BY l.processing_fee DESC LIMIT 3",
+    "error": null,
+    "tries": 1,
+    "got": "[(1466, Decimal('33031.00')), (991, Decimal('32735.00')), (2726, Decimal('31945.00'))]",
+    "want": "[(1466, Decimal('33031.00')), (991, Decimal('32735.00')), (2726, Decimal('31945.00'))]"
+   },
+   {
+    "id": "Q32",
+    "kind": "group",
+    "ok": true,
+    "sql": "SELECT p.lsp_name, count(*) FROM loans l JOIN products p ON l.product_id = p.product_id WHERE p.lsp_name IS NOT NULL GROUP BY p.lsp_name",
+    "error": null,
+    "tries": 1,
+    "got": "[('Udaan Digital Services Private Limited', 58), ('Chakra Digital Services Private Limited', 274), ('Bijli Digital Services Private Limited', 80), ('Kuber Digital Services Private Limited', 210), ('Tejas Digital Services Private Limited', 157)]",
+    "want": "[('Udaan Digital Services Private Limited', 58), ('Chakra Digital Services Private Limited', 274), ('Bijli Digital Services Private Limited', 80), ('Kuber Digital Services Private Limited', 210), ('Tejas Digital Services Private Limited', 157)]"
+   },
+   {
+    "id": "Q33",
+    "kind": "group",
+    "ok": true,
+    "sql": "SELECT tenure_months, count(*) FROM loans WHERE tenure_months <= 6 GROUP BY tenure_months ORDER BY tenure_months",
+    "error": null,
+    "tries": 1,
+    "got": "[(1, 254), (2, 273), (3, 450), (6, 161)]",
+    "want": "[(1, 254), (2, 273), (3, 450), (6, 161)]"
+   },
+   {
+    "id": "Q34",
+    "kind": "group",
+    "ok": true,
+    "sql": "SELECT le.type, MAX(l.principal) FROM lenders le JOIN products p ON le.lender_id = p.lender_id JOIN loans l ON p.product_id = l.product_id GROUP BY le.type",
+    "error": null,
+    "tries": 1,
+    "got": "[('NBFC-ML', Decimal('1491000.00')), ('NBFC-UL', Decimal('1363000.00')), ('NBFC-BL', Decimal('1499000.00'))]",
+    "want": "[('NBFC-ML', Decimal('1491000.00')), ('NBFC-UL', Decimal('1363000.00')), ('NBFC-BL', Decimal('1499000.00'))]"
+   },
+   {
+    "id": "Q35",
+    "kind": "date",
+    "ok": true,
+    "sql": "SELECT count(*) FROM loans WHERE sanction_date >= '2024-10-01'",
+    "error": null,
+    "tries": 1,
+    "got": "[(2208,)]",
+    "want": "[(2208,)]"
+   },
+   {
+    "id": "Q36",
+    "kind": "date",
+    "ok": true,
+    "sql": "SELECT count(*) FROM loans l JOIN products p ON l.product_id = p.product_id WHERE p.is_digital = true AND l.sanction_date >= '2025-01-01' AND l.sanction_date < '2026-01-01'",
+    "error": null,
+    "tries": 1,
+    "got": "[(608,)]",
+    "want": "[(608,)]"
+   },
+   {
+    "id": "Q37",
+    "kind": "date",
+    "ok": true,
+    "sql": "SELECT count(*) FROM loans WHERE disbursal_date = sanction_date",
+    "error": null,
+    "tries": 1,
+    "got": "[(1075,)]",
+    "want": "[(1075,)]"
+   },
+   {
+    "id": "Q38",
+    "kind": "date",
+    "ok": true,
+    "sql": "SELECT max(l.disbursal_date - l.sanction_date) FROM loans l",
+    "error": null,
+    "tries": 1,
+    "got": "[(5,)]",
+    "want": "[(5,)]"
+   },
+   {
+    "id": "Q39",
+    "kind": "date",
+    "ok": true,
+    "sql": "SELECT extract(month FROM l.disbursal_date) AS m, count(*) FROM loans l WHERE l.disbursal_date >= '2026-01-01' AND l.disbursal_date < '2027-01-01' GROUP BY m ORDER BY m",
+    "error": null,
+    "tries": 1,
+    "got": "[(Decimal('1'), 88), (Decimal('2'), 82), (Decimal('3'), 88), (Decimal('4'), 98), (Decimal('5'), 75)]",
+    "want": "[(1, 88), (2, 82), (3, 88), (4, 98), (5, 75)]"
+   },
+   {
+    "id": "Q40",
+    "kind": "date",
+    "ok": true,
+    "sql": "SELECT r.due_date FROM repayment_schedule r WHERE r.loan_id = 300 ORDER BY r.instalment_no DESC LIMIT 1",
+    "error": null,
+    "tries": 1,
+    "got": "[(datetime.date(2024, 12, 5),)]",
+    "want": "[(datetime.date(2024, 12, 5),)]"
+   },
+   {
+    "id": "Q41",
+    "kind": "date",
+    "ok": true,
+    "sql": "SELECT count(*), sum(amount) FROM repayment_schedule WHERE due_date >= '2027-01-01' AND due_date <= '2027-01-31'",
+    "error": null,
+    "tries": 1,
+    "got": "[(1283, Decimal('15118534.68'))]",
+    "want": "[(1283, Decimal('15118534.68'))]"
+   },
+   {
+    "id": "Q42",
+    "kind": "date",
+    "ok": true,
+    "sql": "SELECT l.disbursal_date + p.cooling_off_days FROM loans l JOIN products p ON l.product_id = p.product_id WHERE l.loan_id = 15",
+    "error": null,
+    "tries": 1,
+    "got": "[(datetime.date(2025, 2, 18),)]",
+    "want": "[(datetime.date(2025, 2, 18),)]"
+   },
+   {
+    "id": "Q43",
+    "kind": "nested",
+    "ok": false,
+    "sql": "SELECT count(*) FROM loans l JOIN loan_charges lc ON l.loan_id = lc.loan_id GROUP BY l.loan_id HAVING count(*) = 1",
+    "error": null,
+    "tries": 1,
+    "got": "[(1,), (1,), (1,), (1,), (1,)]",
+    "want": "[(645,)]"
+   },
+   {
+    "id": "Q44",
+    "kind": "nested",
+    "ok": true,
+    "sql": "SELECT count(*) FROM loans WHERE principal > (SELECT avg(principal) FROM loans)",
+    "error": null,
+    "tries": 1,
+    "got": "[(723,)]",
+    "want": "[(723,)]"
+   },
+   {
+    "id": "Q45",
+    "kind": "nested",
+    "ok": true,
+    "sql": "SELECT count(*) FROM loans l WHERE EXISTS (SELECT 1 FROM loan_charges lc1 WHERE lc1.loan_id = l.loan_id AND lc1.charge_name = 'Stamp duty') AND EXISTS (SELECT 1 FROM loan_charges lc2 WHERE lc2.loan_id = l.loan_id AND lc2.charge_name = 'Credit insurance premium')",
+    "error": null,
+    "tries": 1,
+    "got": "[(481,)]",
+    "want": "[(481,)]"
+   },
+   {
+    "id": "Q46",
+    "kind": "nested",
+    "ok": true,
+    "sql": "SELECT sum(r.interest_part) FROM repayment_schedule r WHERE r.loan_id = 100",
+    "error": null,
+    "tries": 1,
+    "got": "[(Decimal('839.06'),)]",
+    "want": "[(Decimal('839.06'),)]"
+   },
+   {
+    "id": "Q47",
+    "kind": "nested",
+    "ok": false,
+    "sql": "SELECT count(*) FROM loans l JOIN repayment_schedule r ON l.loan_id = r.loan_id GROUP BY l.loan_id HAVING sum(r.interest_part) > l.principal / 2",
+    "error": null,
+    "tries": 1,
+    "got": "[(60,), (54,), (54,), (60,), (48,)]",
+    "want": "[(113,)]"
+   },
+   {
+    "id": "Q48",
+    "kind": "nested",
+    "ok": true,
+    "sql": "SELECT round(100.0 * count(CASE WHEN p.is_digital THEN 1 END) / count(*), 1) FROM loans l JOIN products p ON l.product_id = p.product_id",
+    "error": null,
+    "tries": 1,
+    "got": "[(Decimal('58.3'),)]",
+    "want": "[(Decimal('58.3'),)]"
+   },
+   {
+    "id": "Q49",
+    "kind": "nested",
+    "ok": true,
+    "sql": "SELECT le.name FROM lenders le WHERE NOT EXISTS (SELECT 1 FROM products p WHERE p.lender_id = le.lender_id AND p.lsp_name IS NOT NULL)",
+    "error": null,
+    "tries": 1,
+    "got": "[('Yashodhan Finance Limited',), ('Suryodaya Fincorp Private Limited',), ('Parijat Credit Limited',), ('Kalpavriksh Fincorp Private Limited',), ('Rajhans Credit Limited',)]",
+    "want": "[('Yashodhan Finance Limited',), ('Suryodaya Fincorp Private Limited',), ('Parijat Credit Limited',), ('Kalpavriksh Fincorp Private Limited',), ('Rajhans Credit Limited',)]"
+   },
+   {
+    "id": "Q50",
+    "kind": "nested",
+    "ok": true,
+    "sql": "SELECT p.name, ROUND(AVG((l.processing_fee + l.other_charges) * 100.0 / l.principal), 2) FROM loans l JOIN products p ON l.product_id = p.product_id GROUP BY p.name",
+    "error": null,
+    "tries": 1,
+    "got": "[('Salary Advance', Decimal('3.61')), ('Personal Loan', Decimal('2.31')), ('Instant Personal Loan', Decimal('5.51')), ('Top-up Personal Loan', Decimal('2.64'))]",
+    "want": "[('Salary Advance', Decimal('3.61')), ('Personal Loan', Decimal('2.31')), ('Instant Personal Loan', Decimal('5.51')), ('Top-up Personal Loan', Decimal('2.64'))]"
+   }
+  ],
+  "sql_small": [
+   {
+    "id": "Q01",
+    "kind": "simple",
+    "ok": true,
+    "sql": "SELECT count(*) FROM loans",
+    "error": null,
+    "tries": 1,
+    "got": "[(3000,)]",
+    "want": "[(3000,)]"
+   },
+   {
+    "id": "Q02",
+    "kind": "simple",
+    "ok": true,
+    "sql": "SELECT count(*) FROM products WHERE is_digital = true",
+    "error": null,
+    "tries": 1,
+    "got": "[(24,)]",
+    "want": "[(24,)]"
+   },
+   {
+    "id": "Q03",
+    "kind": "simple",
+    "ok": true,
+    "sql": "SELECT le.type, count(*) FROM lenders le GROUP BY le.type ORDER BY le.type",
+    "error": null,
+    "tries": 1,
+    "got": "[('NBFC-BL', 8), ('NBFC-ML', 11), ('NBFC-UL', 1)]",
+    "want": "[('NBFC-ML', 11), ('NBFC-UL', 1), ('NBFC-BL', 8)]"
+   },
+   {
+    "id": "Q04",
+    "kind": "simple",
+    "ok": true,
+    "sql": "SELECT count(*) FROM loans l WHERE l.processing_fee = 0",
+    "error": null,
+    "tries": 1,
+    "got": "[(139,)]",
+    "want": "[(139,)]"
+   },
+   {
+    "id": "Q05",
+    "kind": "simple",
+    "ok": true,
+    "sql": "SELECT ROUND(AVG(l.principal), 2) FROM loans l",
+    "error": null,
+    "tries": 1,
+    "got": "[(Decimal('172584.67'),)]",
+    "want": "[(Decimal('172584.67'),)]"
+   },
+   {
+    "id": "Q06",
+    "kind": "simple",
+    "ok": true,
+    "sql": "SELECT grievance_phone, grievance_email FROM lenders WHERE name = 'Ambar Finance Limited'",
+    "error": null,
+    "tries": 1,
+    "got": "[('1800-263-7924', 'grievance@ambar.example')]",
+    "want": "[('1800-263-7924', 'grievance@ambar.example')]"
+   },
+   {
+    "id": "Q07",
+    "kind": "simple",
+    "ok": false,
+    "sql": "SELECT le.name FROM lenders le JOIN products p ON p.lender_id = le.lender_id WHERE le.type = 'NBFC-UL'",
+    "error": null,
+    "tries": 1,
+    "got": "[('Parijat Credit Limited',), ('Parijat Credit Limited',), ('Parijat Credit Limited',)]",
+    "want": "[('Parijat Credit Limited',)]"
+   },
+   {
+    "id": "Q08",
+    "kind": "simple",
+    "ok": true,
+    "sql": "SELECT count(*) FROM loans l WHERE l.tenure_months > 36",
+    "error": null,
+    "tries": 1,
+    "got": "[(489,)]",
+    "want": "[(489,)]"
+   },
+   {
+    "id": "Q09",
+    "kind": "simple",
+    "ok": true,
+    "sql": "SELECT apr_disclosed FROM loans WHERE loan_id = 1250",
+    "error": null,
+    "tries": 1,
+    "got": "[(Decimal('84.26'),)]",
+    "want": "[(Decimal('84.26'),)]"
+   },
+   {
+    "id": "Q10",
+    "kind": "simple",
+    "ok": true,
+    "sql": "SELECT count(*) FROM loans l WHERE l.apr_disclosed > 50",
+    "error": null,
+    "tries": 1,
+    "got": "[(860,)]",
+    "want": "[(860,)]"
+   },
+   {
+    "id": "Q11",
+    "kind": "simple",
+    "ok": true,
+    "sql": "SELECT DISTINCT charge_name FROM loan_charges",
+    "error": null,
+    "tries": 1,
+    "got": "[('Documentation charges',), ('GST on processing fee',), ('Stamp duty',), ('Credit report fee',), ('Credit insurance premium',)]",
+    "want": "[('Documentation charges',), ('GST on processing fee',), ('Stamp duty',), ('Credit report fee',), ('Credit insurance premium',)]"
+   },
+   {
+    "id": "Q12",
+    "kind": "simple",
+    "ok": true,
+    "sql": "SELECT count(*) FROM products p WHERE p.is_digital = true AND lsp_name IS NULL",
+    "error": null,
+    "tries": 1,
+    "got": "[(7,)]",
+    "want": "[(7,)]"
+   },
+   {
+    "id": "Q13",
+    "kind": "join",
+    "ok": true,
+    "sql": "SELECT count(*) FROM loans l JOIN products p ON p.product_id = l.product_id WHERE p.is_digital = true",
+    "error": null,
+    "tries": 1,
+    "got": "[(1748,)]",
+    "want": "[(1748,)]"
+   },
+   {
+    "id": "Q14",
+    "kind": "join",
+    "ok": true,
+    "sql": "SELECT count(*) FROM loans l JOIN products p ON p.product_id = l.product_id JOIN lenders le ON le.lender_id = p.lender_id WHERE le.name = 'Parijat Credit Limited'",
+    "error": null,
+    "tries": 1,
+    "got": "[(186,)]",
+    "want": "[(186,)]"
+   },
+   {
+    "id": "Q15",
+    "kind": "join",
+    "ok": true,
+    "sql": "SELECT le.name FROM loans l JOIN products p ON p.product_id = l.product_id JOIN lenders le ON le.lender_id = p.lender_id WHERE l.loan_id = 777",
+    "error": null,
+    "tries": 1,
+    "got": "[('Ambar Finance Limited',)]",
+    "want": "[('Ambar Finance Limited',)]"
+   },
+   {
+    "id": "Q16",
+    "kind": "join",
+    "ok": true,
+    "sql": "SELECT sum(l.principal) FROM loans l JOIN products p ON p.product_id = l.product_id JOIN lenders le ON le.lender_id = p.lender_id WHERE le.type = 'NBFC-ML'",
+    "error": null,
+    "tries": 1,
+    "got": "[(Decimal('278517000.00'),)]",
+    "want": "[(Decimal('278517000.00'),)]"
+   },
+   {
+    "id": "Q17",
+    "kind": "join",
+    "ok": true,
+    "sql": "SELECT count(*) FROM loans l JOIN products p ON p.product_id = l.product_id WHERE p.lsp_name IS NOT NULL",
+    "error": null,
+    "tries": 1,
+    "got": "[(1231,)]",
+    "want": "[(1231,)]"
+   },
+   {
+    "id": "Q18",
+    "kind": "join",
+    "ok": true,
+    "sql": "SELECT le.name FROM lenders le JOIN products p ON p.lender_id = le.lender_id WHERE p.cooling_off_days = 1",
+    "error": null,
+    "tries": 1,
+    "got": "[('Jaldhara Finance Limited',), ('Vayuveg Fincorp Private Limited',), ('Vishwamitra Fincorp Private Limited',), ('Kalpavriksh Fincorp Private Limited',)]",
+    "want": "[('Jaldhara Finance Limited',), ('Kalpavriksh Fincorp Private Limited',), ('Vayuveg Fincorp Private Limited',), ('Vishwamitra Fincorp Private Limited',)]"
+   },
+   {
+    "id": "Q19",
+    "kind": "join",
+    "ok": true,
+    "sql": "SELECT count(*) FROM loans l JOIN products p ON p.product_id = l.product_id WHERE p.name = 'Salary Advance'",
+    "error": null,
+    "tries": 1,
+    "got": "[(813,)]",
+    "want": "[(813,)]"
+   },
+   {
+    "id": "Q20",
+    "kind": "join",
+    "ok": true,
+    "sql": "SELECT count(*) FROM loans l JOIN products p ON p.product_id = l.product_id WHERE p.is_digital = false AND EXISTS (SELECT 1 FROM loan_charges lc WHERE lc.loan_id = l.loan_id AND lc.charge_name = 'Credit insurance premium')",
+    "error": null,
+    "tries": 1,
+    "got": "[(351,)]",
+    "want": "[(351,)]"
+   },
+   {
+    "id": "Q21",
+    "kind": "join",
+    "ok": true,
+    "sql": "SELECT le.grievance_email FROM loans l JOIN products p ON p.product_id = l.product_id JOIN lenders le ON le.lender_id = p.lender_id WHERE l.loan_id = 2024",
+    "error": null,
+    "tries": 1,
+    "got": "[('grievance@parijat.example',)]",
+    "want": "[('grievance@parijat.example',)]"
+   },
+   {
+    "id": "Q22",
+    "kind": "join",
+    "ok": true,
+    "sql": "SELECT SUM(lc.amount) FROM loans l JOIN products p ON p.product_id = l.product_id JOIN lenders le ON le.lender_id = p.lender_id JOIN loan_charges lc ON lc.loan_id = l.loan_id WHERE p.is_digital = true AND lc.charge_name = 'Stamp duty'",
+    "error": null,
+    "tries": 1,
+    "got": "[(Decimal('131200.00'),)]",
+    "want": "[(Decimal('131200.00'),)]"
+   },
+   {
+    "id": "Q23",
+    "kind": "join",
+    "ok": true,
+    "sql": "SELECT l.loan_id, le.name FROM loans l JOIN products p ON p.product_id = l.product_id JOIN lenders le ON le.lender_id = p.lender_id ORDER BY l.apr_disclosed DESC LIMIT 1",
+    "error": null,
+    "tries": 1,
+    "got": "[(161, 'Mrigank Fincorp Private Limited')]",
+    "want": "[(161, 'Mrigank Fincorp Private Limited')]"
+   },
+   {
+    "id": "Q24",
+    "kind": "group",
+    "ok": false,
+    "sql": "SELECT ROUND(AVG(l.annual_rate), 2) AS avg_digital, ROUND(AVG(l.annual_rate), 2) AS avg_non_digital FROM loans l JOIN products p ON p.product_id = l.product_id WHERE p.is_digital = true UNION ALL SELECT ROUND(AVG(l.annual_rate), 2) AS avg_digital, ROUND(AVG(l.annual_rate), 2) AS avg_non_digital FROM loans l JOIN products p ON p.product_id = l.product_id WHERE p.is_digital = false",
+    "error": null,
+    "tries": 1,
+    "got": "[(Decimal('28.40'), Decimal('28.40')), (Decimal('17.21'), Decimal('17.21'))]",
+    "want": "[(False, Decimal('17.21')), (True, Decimal('28.40'))]"
+   },
+   {
+    "id": "Q25",
+    "kind": "group",
+    "ok": true,
+    "sql": "SELECT le.name, count(*) FROM lenders le JOIN products p ON p.lender_id = le.lender_id JOIN loans l ON l.product_id = p.product_id GROUP BY le.name ORDER BY count(*) DESC LIMIT 5",
+    "error": null,
+    "tries": 1,
+    "got": "[('Dhruvi Fincorp Private Limited', 214), ('Navrangi Fincorp Private Limited', 203), ('Jaldhara Finance Limited', 188), ('Parijat Credit Limited', 186), ('Vayuveg Fincorp Private Limited', 184)]",
+    "want": "[('Dhruvi Fincorp Private Limited', 214), ('Navrangi Fincorp Private Limited', 203), ('Jaldhara Finance Limited', 188), ('Parijat Credit Limited', 186), ('Vayuveg Fincorp Private Limited', 184)]"
+   },
+   {
+    "id": "Q26",
+    "kind": "group",
+    "ok": true,
+    "sql": "SELECT extract(year FROM l.sanction_date) AS y, count(*) FROM loans l GROUP BY y ORDER BY y",
+    "error": null,
+    "tries": 1,
+    "got": "[(Decimal('2024'), 1052), (Decimal('2025'), 1026), (Decimal('2026'), 922)]",
+    "want": "[(2024, 1052), (2025, 1026), (2026, 922)]"
+   },
+   {
+    "id": "Q27",
+    "kind": "group",
+    "ok": false,
+    "sql": "SELECT sum(lc.amount) AS total_amount FROM loans l JOIN loan_charges lc ON lc.loan_id = l.loan_id GROUP BY lc.charge_name",
+    "error": null,
+    "tries": 1,
+    "got": "[(Decimal('491250.00'),), (Decimal('1425906.18'),), (Decimal('474900.00'),), (Decimal('57917.00'),), (Decimal('1388175.00'),)]",
+    "want": "[('Documentation charges', Decimal('491250.00')), ('GST on processing fee', Decimal('1425906.18')), ('Stamp duty', Decimal('474900.00')), ('Credit report fee', Decimal('57917.00')), ('Credit insurance premium', Decimal('1388175.00'))]"
+   },
+   {
+    "id": "Q28",
+    "kind": "group",
+    "ok": true,
+    "sql": "SELECT p.name FROM loans l JOIN products p ON p.product_id = l.product_id GROUP BY p.name ORDER BY AVG(l.apr_disclosed) DESC LIMIT 1",
+    "error": null,
+    "tries": 1,
+    "got": "[('Salary Advance',)]",
+    "want": "[('Salary Advance',)]"
+   },
+   {
+    "id": "Q29",
+    "kind": "group",
+    "ok": false,
+    "sql": "SELECT SUM(CASE WHEN lc.payee = 'nbfc' THEN lc.amount ELSE 0 END) AS nbfc_total, SUM(CASE WHEN lc.payee = 'third_party' THEN lc.amount ELSE 0 END) AS third_party_total FROM loan_charges lc",
+    "error": null,
+    "tries": 1,
+    "got": "[(Decimal('549167.00'), Decimal('3288981.18'))]",
+    "want": "[('third_party', Decimal('3288981.18')), ('nbfc', Decimal('549167.00'))]"
+   },
+   {
+    "id": "Q30",
+    "kind": "group",
+    "ok": true,
+    "sql": "SELECT le.name FROM lenders le JOIN products p ON p.lender_id = le.lender_id GROUP BY le.name HAVING COUNT(p.product_id) = 3",
+    "error": null,
+    "tries": 1,
+    "got": "[('Kalpavriksh Fincorp Private Limited',), ('Dhruvi Fincorp Private Limited',), ('Mrigank Fincorp Private Limited',), ('Vayuveg Fincorp Private Limited',), ('Haritak Finance Limited',)]",
+    "want": "[('Kalpavriksh Fincorp Private Limited',), ('Dhruvi Fincorp Private Limited',), ('Mrigank Fincorp Private Limited',), ('Vayuveg Fincorp Private Limited',), ('Haritak Finance Limited',)]"
+   },
+   {
+    "id": "Q31",
+    "kind": "group",
+    "ok": true,
+    "sql": "SELECT l.loan_id, l.processing_fee FROM loans l ORDER BY l.processing_fee DESC LIMIT 3",
+    "error": null,
+    "tries": 1,
+    "got": "[(1466, Decimal('33031.00')), (991, Decimal('32735.00')), (2726, Decimal('31945.00'))]",
+    "want": "[(1466, Decimal('33031.00')), (991, Decimal('32735.00')), (2726, Decimal('31945.00'))]"
+   },
+   {
+    "id": "Q32",
+    "kind": "group",
+    "ok": true,
+    "sql": "SELECT lsp_name, count(*) FROM products p JOIN loans l ON l.product_id = p.product_id WHERE lsp_name IS NOT NULL GROUP BY lsp_name",
+    "error": null,
+    "tries": 1,
+    "got": "[('Udaan Digital Services Private Limited', 58), ('Chakra Digital Services Private Limited', 274), ('Bijli Digital Services Private Limited', 80), ('Kuber Digital Services Private Limited', 210), ('Tejas Digital Services Private Limited', 157)]",
+    "want": "[('Udaan Digital Services Private Limited', 58), ('Chakra Digital Services Private Limited', 274), ('Bijli Digital Services Private Limited', 80), ('Kuber Digital Services Private Limited', 210), ('Tejas Digital Services Private Limited', 157)]"
+   },
+   {
+    "id": "Q33",
+    "kind": "group",
+    "ok": true,
+    "sql": "SELECT l.tenure_months, count(*) FROM loans l WHERE l.tenure_months <= 6 GROUP BY l.tenure_months ORDER BY l.tenure_months",
+    "error": null,
+    "tries": 1,
+    "got": "[(1, 254), (2, 273), (3, 450), (6, 161)]",
+    "want": "[(1, 254), (2, 273), (3, 450), (6, 161)]"
+   },
+   {
+    "id": "Q34",
+    "kind": "group",
+    "ok": true,
+    "sql": "SELECT le.type, max(l.principal) FROM loans l JOIN products p ON p.product_id = l.product_id JOIN lenders le ON le.lender_id = p.lender_id GROUP BY le.type ORDER BY le.type",
+    "error": null,
+    "tries": 1,
+    "got": "[('NBFC-BL', Decimal('1499000.00')), ('NBFC-ML', Decimal('1491000.00')), ('NBFC-UL', Decimal('1363000.00'))]",
+    "want": "[('NBFC-ML', Decimal('1491000.00')), ('NBFC-UL', Decimal('1363000.00')), ('NBFC-BL', Decimal('1499000.00'))]"
+   },
+   {
+    "id": "Q35",
+    "kind": "date",
+    "ok": true,
+    "sql": "SELECT count(*) FROM loans l WHERE l.sanction_date >= '2024-10-01'",
+    "error": null,
+    "tries": 1,
+    "got": "[(2208,)]",
+    "want": "[(2208,)]"
+   },
+   {
+    "id": "Q36",
+    "kind": "date",
+    "ok": true,
+    "sql": "SELECT count(*) FROM loans l JOIN products p ON p.product_id = l.product_id WHERE p.is_digital = true AND l.sanction_date >= '2025-01-01' AND l.sanction_date < '2026-01-01'",
+    "error": null,
+    "tries": 1,
+    "got": "[(608,)]",
+    "want": "[(608,)]"
+   },
+   {
+    "id": "Q37",
+    "kind": "date",
+    "ok": true,
+    "sql": "SELECT count(*) FROM loans l WHERE l.disbursal_date = l.sanction_date",
+    "error": null,
+    "tries": 1,
+    "got": "[(1075,)]",
+    "want": "[(1075,)]"
+   },
+   {
+    "id": "Q38",
+    "kind": "date",
+    "ok": false,
+    "sql": "SELECT MAX(l.sanction_date - l.disbursal_date) AS max_gap_days FROM loans l",
+    "error": null,
+    "tries": 1,
+    "got": "[(0,)]",
+    "want": "[(5,)]"
+   },
+   {
+    "id": "Q39",
+    "kind": "date",
+    "ok": true,
+    "sql": "SELECT extract(month FROM l.disbursal_date) AS m, count(*) FROM loans l WHERE l.disbursal_date >= '2026-01-01' AND l.disbursal_date < '2027-01-01' GROUP BY m ORDER BY m",
+    "error": null,
+    "tries": 1,
+    "got": "[(Decimal('1'), 88), (Decimal('2'), 82), (Decimal('3'), 88), (Decimal('4'), 98), (Decimal('5'), 75)]",
+    "want": "[(1, 88), (2, 82), (3, 88), (4, 98), (5, 75)]"
+   },
+   {
+    "id": "Q40",
+    "kind": "date",
+    "ok": true,
+    "sql": "SELECT MAX(r.due_date) FROM loans l JOIN repayment_schedule r ON r.loan_id = l.loan_id WHERE l.loan_id = 300",
+    "error": null,
+    "tries": 1,
+    "got": "[(datetime.date(2024, 12, 5),)]",
+    "want": "[(datetime.date(2024, 12, 5),)]"
+   },
+   {
+    "id": "Q41",
+    "kind": "date",
+    "ok": true,
+    "sql": "SELECT count(*), sum(amount) FROM repayment_schedule WHERE extract(month from due_date) = 1 AND extract(year from due_date) = 2027 GROUP BY extract(month from due_date)",
+    "error": null,
+    "tries": 1,
+    "got": "[(1283, Decimal('15118534.68'))]",
+    "want": "[(1283, Decimal('15118534.68'))]"
+   },
+   {
+    "id": "Q42",
+    "kind": "date",
+    "ok": false,
+    "sql": "",
+    "error": "the loan tables can not answer this question",
+    "tries": 1,
+    "got": "[]",
+    "want": "[(datetime.date(2025, 2, 18),)]"
+   },
+   {
+    "id": "Q43",
+    "kind": "nested",
+    "ok": false,
+    "sql": "SELECT count(*) FROM loans l JOIN loan_charges lc ON lc.loan_id = l.loan_id GROUP BY l.loan_id HAVING count(lc.charge_name) = 1",
+    "error": null,
+    "tries": 1,
+    "got": "[(1,), (1,), (1,), (1,), (1,)]",
+    "want": "[(645,)]"
+   },
+   {
+    "id": "Q44",
+    "kind": "nested",
+    "ok": true,
+    "sql": "SELECT count(*) FROM loans l WHERE principal > (SELECT avg(principal) FROM loans)",
+    "error": null,
+    "tries": 1,
+    "got": "[(723,)]",
+    "want": "[(723,)]"
+   },
+   {
+    "id": "Q45",
+    "kind": "nested",
+    "ok": false,
+    "sql": "SELECT count(*) FROM loans l JOIN loan_charges lc ON lc.loan_id = l.loan_id WHERE lc.charge_name IN ('Stamp duty', 'Credit insurance premium') GROUP BY l.loan_id HAVING SUM(CASE WHEN lc.charge_name = 'Stamp duty' THEN 1 ELSE 0 END) > 0 AND SUM(CASE WHEN lc.charge_name = 'Credit insurance premium' THEN 1 ELSE 0 END) > 0",
+    "error": null,
+    "tries": 1,
+    "got": "[(2,), (2,), (2,), (2,), (2,)]",
+    "want": "[(481,)]"
+   },
+   {
+    "id": "Q46",
+    "kind": "nested",
+    "ok": true,
+    "sql": "SELECT sum(r.interest_part) FROM loans l JOIN repayment_schedule r ON r.loan_id = l.loan_id WHERE l.loan_id = 100",
+    "error": null,
+    "tries": 1,
+    "got": "[(Decimal('839.06'),)]",
+    "want": "[(Decimal('839.06'),)]"
+   },
+   {
+    "id": "Q47",
+    "kind": "nested",
+    "ok": false,
+    "sql": "SELECT count(*) FROM loans l JOIN products p ON p.product_id = l.product_id WHERE l.principal * (l.annual_rate / 100) > l.principal / 2",
+    "error": null,
+    "tries": 1,
+    "got": "[(0,)]",
+    "want": "[(113,)]"
+   },
+   {
+    "id": "Q48",
+    "kind": "nested",
+    "ok": true,
+    "sql": "SELECT ROUND(COUNT(CASE WHEN p.is_digital THEN 1 END)::NUMERIC / COUNT(*) * 100, 1) AS percentage FROM loans l JOIN products p ON p.product_id = l.product_id",
+    "error": null,
+    "tries": 1,
+    "got": "[(Decimal('58.3'),)]",
+    "want": "[(Decimal('58.3'),)]"
+   },
+   {
+    "id": "Q49",
+    "kind": "nested",
+    "ok": false,
+    "sql": "SELECT le.name FROM lenders le JOIN products p ON p.lender_id = le.lender_id WHERE p.lsp_name IS NULL",
+    "error": null,
+    "tries": 1,
+    "got": "[('Jaldhara Finance Limited',), ('Jaldhara Finance Limited',), ('Neelkanth Capital Private Limited',), ('Ambar Finance Limited',), ('Chandrika Credit Limited',)]",
+    "want": "[('Yashodhan Finance Limited',), ('Suryodaya Fincorp Private Limited',), ('Parijat Credit Limited',), ('Kalpavriksh Fincorp Private Limited',), ('Rajhans Credit Limited',)]"
+   },
+   {
+    "id": "Q50",
+    "kind": "nested",
+    "ok": false,
+    "sql": "SELECT ROUND(AVG((l.processing_fee + COALESCE(SUM(lc.amount), 0)) / l.principal * 100), 2) AS avg_upfront_cost_percent FROM loans l JOIN products p ON p.product_id = l.product_id JOIN loan_charges lc ON lc.loan_id = l.loan_id GROUP BY p.name",
+    "error": "aggregate function calls cannot be nested\nLINE 1: ...ELECT ROUND(CAST(AVG((l.processing_fee + COALESCE(SUM(lc.amo...\n                                                             ^",
+    "tries": 2,
+    "got": "[]",
+    "want": "[('Salary Advance', Decimal('3.61')), ('Personal Loan', Decimal('2.31')), ('Instant Personal Loan', Decimal('5.51')), ('Top-up Personal Loan', Decimal('2.64'))]"
+   }
+  ]
+ }
+}

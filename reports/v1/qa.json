@@ -1,0 +1,458 @@
+{
+ "results": {
+  "all": {
+   "n": 50,
+   "correct": 40,
+   "partly": 3,
+   "wrong": 7,
+   "ci": [
+    0.6696262789551477,
+    0.8875637005402612
+   ],
+   "answerable": 42,
+   "citation_ok": 36,
+   "gold_cited": 35
+  },
+  "plain": {
+   "n": 32,
+   "correct": 23,
+   "partly": 3,
+   "wrong": 6,
+   "ci": [
+    0.546251630618882,
+    0.8443559315435214
+   ],
+   "answerable": 32,
+   "citation_ok": 27,
+   "gold_cited": 26
+  },
+  "unanswerable": {
+   "n": 8,
+   "correct": 8,
+   "partly": 0,
+   "wrong": 0,
+   "ci": [
+    0.6755843804891231,
+    1.0
+   ],
+   "answerable": 0,
+   "citation_ok": 0,
+   "gold_cited": 0
+  },
+  "version": {
+   "n": 10,
+   "correct": 9,
+   "partly": 0,
+   "wrong": 1,
+   "ci": [
+    0.5958436145024278,
+    0.9821242504842788
+   ],
+   "answerable": 10,
+   "citation_ok": 9,
+   "gold_cited": 9
+  }
+ },
+ "rows": [
+  {
+   "id": "S01",
+   "kind": "plain",
+   "answer_kind": "rules",
+   "cited": "CF-11-1",
+   "score": "correct",
+   "citation_ok": "yes"
+  },
+  {
+   "id": "S05",
+   "kind": "plain",
+   "answer_kind": "rules",
+   "cited": "RBC-100",
+   "score": "correct",
+   "citation_ok": "yes"
+  },
+  {
+   "id": "S06",
+   "kind": "plain",
+   "answer_kind": "rules",
+   "cited": "RBC-34-1",
+   "score": "correct",
+   "citation_ok": "yes"
+  },
+  {
+   "id": "S10",
+   "kind": "plain",
+   "answer_kind": "no_answer",
+   "cited": "",
+   "score": "wrong",
+   "citation_ok": "no"
+  },
+  {
+   "id": "S12",
+   "kind": "plain",
+   "answer_kind": "rules",
+   "cited": "RBC-29-5",
+   "score": "correct",
+   "citation_ok": "yes"
+  },
+  {
+   "id": "S14",
+   "kind": "plain",
+   "answer_kind": "rules",
+   "cited": "RBC-38",
+   "score": "correct",
+   "citation_ok": "yes"
+  },
+  {
+   "id": "S15",
+   "kind": "plain",
+   "answer_kind": "no_answer",
+   "cited": "",
+   "score": "wrong",
+   "citation_ok": "no"
+  },
+  {
+   "id": "S17",
+   "kind": "plain",
+   "answer_kind": "rules",
+   "cited": "RBC-102",
+   "score": "correct",
+   "citation_ok": "yes"
+  },
+  {
+   "id": "S18",
+   "kind": "unanswerable",
+   "answer_kind": "no_answer",
+   "cited": "",
+   "score": "correct",
+   "citation_ok": "none"
+  },
+  {
+   "id": "T01",
+   "kind": "plain",
+   "answer_kind": "rules",
+   "cited": "RBC-29-3",
+   "score": "correct",
+   "citation_ok": "yes"
+  },
+  {
+   "id": "T02",
+   "kind": "plain",
+   "answer_kind": "rules",
+   "cited": "RBC-annex1-2",
+   "score": "partly",
+   "citation_ok": "yes"
+  },
+  {
+   "id": "T03",
+   "kind": "plain",
+   "answer_kind": "rules",
+   "cited": "RBC-13",
+   "score": "partly",
+   "citation_ok": "yes"
+  },
+  {
+   "id": "T04",
+   "kind": "plain",
+   "answer_kind": "rules",
+   "cited": "RBC-30-1",
+   "score": "correct",
+   "citation_ok": "yes"
+  },
+  {
+   "id": "T06",
+   "kind": "plain",
+   "answer_kind": "rules",
+   "cited": "CF-11-1",
+   "score": "correct",
+   "citation_ok": "yes"
+  },
+  {
+   "id": "T07",
+   "kind": "plain",
+   "answer_kind": "rules",
+   "cited": "CF-9-3",
+   "score": "correct",
+   "citation_ok": "yes"
+  },
+  {
+   "id": "T09",
+   "kind": "plain",
+   "answer_kind": "rules",
+   "cited": "RBC-13",
+   "score": "correct",
+   "citation_ok": "yes"
+  },
+  {
+   "id": "T11",
+   "kind": "plain",
+   "answer_kind": "rules",
+   "cited": "CF-107-1",
+   "score": "correct",
+   "citation_ok": "yes"
+  },
+  {
+   "id": "T13",
+   "kind": "plain",
+   "answer_kind": "rules",
+   "cited": "RBC-102",
+   "score": "correct",
+   "citation_ok": "yes"
+  },
+  {
+   "id": "T14",
+   "kind": "plain",
+   "answer_kind": "no_answer",
+   "cited": "",
+   "score": "wrong",
+   "citation_ok": "no"
+  },
+  {
+   "id": "T15",
+   "kind": "plain",
+   "answer_kind": "rules",
+   "cited": "CF-88",
+   "score": "wrong",
+   "citation_ok": "yes"
+  },
+  {
+   "id": "T16",
+   "kind": "plain",
+   "answer_kind": "rules",
+   "cited": "RBC-31-4",
+   "score": "correct",
+   "citation_ok": "yes"
+  },
+  {
+   "id": "T18",
+   "kind": "plain",
+   "answer_kind": "rules",
+   "cited": "CF-16",
+   "score": "correct",
+   "citation_ok": "yes"
+  },
+  {
+   "id": "T27",
+   "kind": "plain",
+   "answer_kind": "rules",
+   "cited": "CF-10-3",
+   "score": "correct",
+   "citation_ok": "yes"
+  },
+  {
+   "id": "T28",
+   "kind": "plain",
+   "answer_kind": "rules",
+   "cited": "RBC-22 RBC-13",
+   "score": "correct",
+   "citation_ok": "yes"
+  },
+  {
+   "id": "T29",
+   "kind": "plain",
+   "answer_kind": "rules",
+   "cited": "CF-40 CF-41 CF-42",
+   "score": "correct",
+   "citation_ok": "yes"
+  },
+  {
+   "id": "T33",
+   "kind": "plain",
+   "answer_kind": "no_answer",
+   "cited": "",
+   "score": "wrong",
+   "citation_ok": "no"
+  },
+  {
+   "id": "T35",
+   "kind": "plain",
+   "answer_kind": "rules",
+   "cited": "RBC-16",
+   "score": "correct",
+   "citation_ok": "yes"
+  },
+  {
+   "id": "T36",
+   "kind": "plain",
+   "answer_kind": "rules",
+   "cited": "RBC-76",
+   "score": "correct",
+   "citation_ok": "yes"
+  },
+  {
+   "id": "T38",
+   "kind": "plain",
+   "answer_kind": "rules",
+   "cited": "RBC-28",
+   "score": "correct",
+   "citation_ok": "yes"
+  },
+  {
+   "id": "T39",
+   "kind": "plain",
+   "answer_kind": "no_answer",
+   "cited": "",
+   "score": "wrong",
+   "citation_ok": "no"
+  },
+  {
+   "id": "T44",
+   "kind": "plain",
+   "answer_kind": "rules",
+   "cited": "RBC-82",
+   "score": "correct",
+   "citation_ok": "yes"
+  },
+  {
+   "id": "T46",
+   "kind": "plain",
+   "answer_kind": "rules",
+   "cited": "RBC-68",
+   "score": "partly",
+   "citation_ok": "yes"
+  },
+  {
+   "id": "T48",
+   "kind": "plain",
+   "answer_kind": "rules",
+   "cited": "CF-32",
+   "score": "correct",
+   "citation_ok": "yes"
+  },
+  {
+   "id": "T49",
+   "kind": "version",
+   "answer_kind": "rules",
+   "cited": "RBC-105",
+   "score": "correct",
+   "citation_ok": "yes"
+  },
+  {
+   "id": "T51",
+   "kind": "version",
+   "answer_kind": "no_answer",
+   "cited": "",
+   "score": "wrong",
+   "citation_ok": "no"
+  },
+  {
+   "id": "T52",
+   "kind": "version",
+   "answer_kind": "rules",
+   "cited": "CF-70",
+   "score": "correct",
+   "citation_ok": "yes"
+  },
+  {
+   "id": "T53",
+   "kind": "version",
+   "answer_kind": "rules",
+   "cited": "CF-72-3",
+   "score": "correct",
+   "citation_ok": "yes"
+  },
+  {
+   "id": "T56",
+   "kind": "version",
+   "answer_kind": "rules",
+   "cited": "CF-10-1",
+   "score": "correct",
+   "citation_ok": "yes"
+  },
+  {
+   "id": "T58",
+   "kind": "version",
+   "answer_kind": "rules",
+   "cited": "CF-14-3",
+   "score": "correct",
+   "citation_ok": "yes"
+  },
+  {
+   "id": "T60",
+   "kind": "version",
+   "answer_kind": "rules",
+   "cited": "CF-8-2",
+   "score": "correct",
+   "citation_ok": "yes"
+  },
+  {
+   "id": "T61",
+   "kind": "version",
+   "answer_kind": "rules",
+   "cited": "CF-24-1",
+   "score": "correct",
+   "citation_ok": "yes"
+  },
+  {
+   "id": "T65",
+   "kind": "version",
+   "answer_kind": "rules",
+   "cited": "RBC-29-2",
+   "score": "correct",
+   "citation_ok": "yes"
+  },
+  {
+   "id": "T67",
+   "kind": "version",
+   "answer_kind": "rules",
+   "cited": "RBC-29-5",
+   "score": "correct",
+   "citation_ok": "yes"
+  },
+  {
+   "id": "T70",
+   "kind": "unanswerable",
+   "answer_kind": "no_answer",
+   "cited": "",
+   "score": "correct",
+   "citation_ok": "none"
+  },
+  {
+   "id": "T71",
+   "kind": "unanswerable",
+   "answer_kind": "no_answer",
+   "cited": "",
+   "score": "correct",
+   "citation_ok": "none"
+  },
+  {
+   "id": "T72",
+   "kind": "unanswerable",
+   "answer_kind": "no_answer",
+   "cited": "",
+   "score": "correct",
+   "citation_ok": "none"
+  },
+  {
+   "id": "T73",
+   "kind": "unanswerable",
+   "answer_kind": "no_answer",
+   "cited": "",
+   "score": "correct",
+   "citation_ok": "none"
+  },
+  {
+   "id": "T74",
+   "kind": "unanswerable",
+   "answer_kind": "no_answer",
+   "cited": "",
+   "score": "correct",
+   "citation_ok": "none"
+  },
+  {
+   "id": "T75",
+   "kind": "unanswerable",
+   "answer_kind": "no_answer",
+   "cited": "",
+   "score": "correct",
+   "citation_ok": "none"
+  },
+  {
+   "id": "T80",
+   "kind": "unanswerable",
+   "answer_kind": "no_answer",
+   "cited": "",
+   "score": "correct",
+   "citation_ok": "none"
+  }
+ ]
+}

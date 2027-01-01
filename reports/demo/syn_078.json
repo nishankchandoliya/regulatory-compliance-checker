@@ -1,0 +1,710 @@
+{
+ "doc_id": "syn_078",
+ "report": {
+  "trace_id": "ef7a3bcdea634a34ac1b36c2fa2818ef",
+  "created_at": "2027-01-01T10:23:50+00:00",
+  "document": {
+   "file": "syn_078.pdf",
+   "sha256": "99cab6154dd81bd045bfd7427b1dd84fba12710f37ec844023d1b937da6a871c",
+   "doc_type": "loan_agreement",
+   "loan_id": 2641,
+   "digital": false,
+   "sanction_date": "2024-11-19"
+  },
+  "versions": {
+   "corpus_snapshot": "2026-12-12",
+   "rule_catalog": 5,
+   "config": "0d837a94c7d8",
+   "extract_model": "qwen3.5:4b-q4_K_M",
+   "judge_model": "gemma-4-26b-a4b-it"
+  },
+  "complete": true,
+  "summary": {
+   "violation": 3,
+   "compliant": 2,
+   "not_enough_information": 0,
+   "not_applicable": 20,
+   "errors": 0
+  },
+  "results": [
+   {
+    "rule_id": "R01",
+    "name": "kfs_validity_period",
+    "severity": "medium",
+    "decision": "not_applicable",
+    "reason": "",
+    "quote": "",
+    "compared": [],
+    "error": null,
+    "citation": {
+     "para_id": "RBC-29-2",
+     "version": "RBC_2026-07-01",
+     "direction": "Reserve Bank of India (Non-Banking Financial Companies: Responsible Business Conduct) Directions, 2025",
+     "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12942",
+     "text": "(2) The KFS shall be provided with a unique proposal number and shall have a validity period of at least three working days for loans having tenor of seven days or more, and a validity period of one working day for loans having tenor of less than seven days.\nExplanation: Validity period refers to the period available to the borrower, after being provided the KFS by the NBFC, to agree to the terms of the loan. The NBFC shall be bound by the terms of the loan indicated in the KFS, if agreed to by the borrower during the validity period."
+    }
+   },
+   {
+    "rule_id": "R02",
+    "name": "kfs_apr_shown",
+    "severity": "high",
+    "decision": "not_applicable",
+    "reason": "",
+    "quote": "",
+    "compared": [],
+    "error": null,
+    "citation": {
+     "para_id": "RBC-29-3",
+     "version": "RBC_2026-07-01",
+     "direction": "Reserve Bank of India (Non-Banking Financial Companies: Responsible Business Conduct) Directions, 2025",
+     "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12942",
+     "text": "(3) The KFS shall also include a computation sheet of Annual Percentage Rate (APR), and the amortisation schedule of the loan over the loan tenor. APR will include all charges which are levied by the NBFC. Illustrative examples of calculation of APR and disclosure of repayment schedule for a hypothetical loan are given below:\n(i) Illustration for computation of APR for Retail and MSME loans\nSl. No. | Parameter | Details\n1 | Sanctioned Loan amount (in Rupees) (Sl. No. 2 of the KFS template – Part 1) | 20,000\n2 | Loan Term (in years/ months/ days) (Sl. No.4 of the KFS template – Part 1)\na) | No. of instalments for payment of principal, in case of non-equated periodic loans | -\nb) | Type of EPI Amount of each EPI (in Rupees) and nos. of EPIs (e.g., no. of EMIs in case of monthly instalments) (Sl. No. 5 of the KFS template – Part 1) | Monthly 970 24\nc) | No. of instalments for payment of capitalised interest, if any | -\nd) | Commencement of repayments, post sanction (Sl. No. 5 of the KFS template – Part 1) | 30 days\n3 | Interest rate type (fixed or floating or hybrid) (Sl. No. 6 of the KFS template – Part 1) | Fixed\n4 | Rate of Interest (Sl. No. 6 of the KFS template – Part 1) | 15 %\n5 | Total Interest Amount to be charged during the entire tenor of the loan as per the rate prevailing on sanction date (in Rupees) | 3,274\n6 | Fee/ Charges payable (in Rupees) Note: Where such charges cannot be determined prior to sanction, NBFCs may indicate an upper ceiling | 400\nA | Payable to the NBFC (Sl. No.8A of the KFS template-Part 1) | 240\nB | Payable to third-party routed through NBFC (Sl. No.8B of the KFS template – Part 1) | 160\n7 | Net disbursed amount (1-6) (in Rupees) | 19,600\n8 | Total amount to be paid by the borrower (sum of 1 and 5) (in Rupees) | 23,274*\n9 | Annual Percentage Rate- Effective annualized interest rate (in percentage) (Sl. No.9 of the KFS template-Part 1) Note: Computed on net disbursed amount using IRR approach and reducing balance method | 17.07%\n10 | Schedule of disbursement as per terms and conditions | Detailed schedule to be provided\n11 | Due date of payment of instalment and interest | DDMMYYYY\n* The difference in repayment amount calculated from the total of instalments given under the detailed repayment schedule i.e., ₹23,280 (=970*24) vis-à-vis the amount of ₹23,274 (₹20,000 (loan amount) + ₹3,274 (Interest charges) mentioned under (8) is due to rounding off the instalment amount of ₹969.73 to ₹970 under the detailed repayment schedule."
+    }
+   },
+   {
+    "rule_id": "R03",
+    "name": "apr_matches_computed",
+    "severity": "high",
+    "decision": "not_applicable",
+    "reason": "",
+    "quote": "",
+    "compared": [],
+    "error": null,
+    "citation": {
+     "para_id": "RBC-29-3",
+     "version": "RBC_2026-07-01",
+     "direction": "Reserve Bank of India (Non-Banking Financial Companies: Responsible Business Conduct) Directions, 2025",
+     "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12942",
+     "text": "(3) The KFS shall also include a computation sheet of Annual Percentage Rate (APR), and the amortisation schedule of the loan over the loan tenor. APR will include all charges which are levied by the NBFC. Illustrative examples of calculation of APR and disclosure of repayment schedule for a hypothetical loan are given below:\n(i) Illustration for computation of APR for Retail and MSME loans\nSl. No. | Parameter | Details\n1 | Sanctioned Loan amount (in Rupees) (Sl. No. 2 of the KFS template – Part 1) | 20,000\n2 | Loan Term (in years/ months/ days) (Sl. No.4 of the KFS template – Part 1)\na) | No. of instalments for payment of principal, in case of non-equated periodic loans | -\nb) | Type of EPI Amount of each EPI (in Rupees) and nos. of EPIs (e.g., no. of EMIs in case of monthly instalments) (Sl. No. 5 of the KFS template – Part 1) | Monthly 970 24\nc) | No. of instalments for payment of capitalised interest, if any | -\nd) | Commencement of repayments, post sanction (Sl. No. 5 of the KFS template – Part 1) | 30 days\n3 | Interest rate type (fixed or floating or hybrid) (Sl. No. 6 of the KFS template – Part 1) | Fixed\n4 | Rate of Interest (Sl. No. 6 of the KFS template – Part 1) | 15 %\n5 | Total Interest Amount to be charged during the entire tenor of the loan as per the rate prevailing on sanction date (in Rupees) | 3,274\n6 | Fee/ Charges payable (in Rupees) Note: Where such charges cannot be determined prior to sanction, NBFCs may indicate an upper ceiling | 400\nA | Payable to the NBFC (Sl. No.8A of the KFS template-Part 1) | 240\nB | Payable to third-party routed through NBFC (Sl. No.8B of the KFS template – Part 1) | 160\n7 | Net disbursed amount (1-6) (in Rupees) | 19,600\n8 | Total amount to be paid by the borrower (sum of 1 and 5) (in Rupees) | 23,274*\n9 | Annual Percentage Rate- Effective annualized interest rate (in percentage) (Sl. No.9 of the KFS template-Part 1) Note: Computed on net disbursed amount using IRR approach and reducing balance method | 17.07%\n10 | Schedule of disbursement as per terms and conditions | Detailed schedule to be provided\n11 | Due date of payment of instalment and interest | DDMMYYYY\n* The difference in repayment amount calculated from the total of instalments given under the detailed repayment schedule i.e., ₹23,280 (=970*24) vis-à-vis the amount of ₹23,274 (₹20,000 (loan amount) + ₹3,274 (Interest charges) mentioned under (8) is due to rounding off the instalment amount of ₹969.73 to ₹970 under the detailed repayment schedule."
+    }
+   },
+   {
+    "rule_id": "R04",
+    "name": "kfs_schedule_shown",
+    "severity": "high",
+    "decision": "not_applicable",
+    "reason": "",
+    "quote": "",
+    "compared": [],
+    "error": null,
+    "citation": {
+     "para_id": "RBC-29-3",
+     "version": "RBC_2026-07-01",
+     "direction": "Reserve Bank of India (Non-Banking Financial Companies: Responsible Business Conduct) Directions, 2025",
+     "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12942",
+     "text": "(3) The KFS shall also include a computation sheet of Annual Percentage Rate (APR), and the amortisation schedule of the loan over the loan tenor. APR will include all charges which are levied by the NBFC. Illustrative examples of calculation of APR and disclosure of repayment schedule for a hypothetical loan are given below:\n(i) Illustration for computation of APR for Retail and MSME loans\nSl. No. | Parameter | Details\n1 | Sanctioned Loan amount (in Rupees) (Sl. No. 2 of the KFS template – Part 1) | 20,000\n2 | Loan Term (in years/ months/ days) (Sl. No.4 of the KFS template – Part 1)\na) | No. of instalments for payment of principal, in case of non-equated periodic loans | -\nb) | Type of EPI Amount of each EPI (in Rupees) and nos. of EPIs (e.g., no. of EMIs in case of monthly instalments) (Sl. No. 5 of the KFS template – Part 1) | Monthly 970 24\nc) | No. of instalments for payment of capitalised interest, if any | -\nd) | Commencement of repayments, post sanction (Sl. No. 5 of the KFS template – Part 1) | 30 days\n3 | Interest rate type (fixed or floating or hybrid) (Sl. No. 6 of the KFS template – Part 1) | Fixed\n4 | Rate of Interest (Sl. No. 6 of the KFS template – Part 1) | 15 %\n5 | Total Interest Amount to be charged during the entire tenor of the loan as per the rate prevailing on sanction date (in Rupees) | 3,274\n6 | Fee/ Charges payable (in Rupees) Note: Where such charges cannot be determined prior to sanction, NBFCs may indicate an upper ceiling | 400\nA | Payable to the NBFC (Sl. No.8A of the KFS template-Part 1) | 240\nB | Payable to third-party routed through NBFC (Sl. No.8B of the KFS template – Part 1) | 160\n7 | Net disbursed amount (1-6) (in Rupees) | 19,600\n8 | Total amount to be paid by the borrower (sum of 1 and 5) (in Rupees) | 23,274*\n9 | Annual Percentage Rate- Effective annualized interest rate (in percentage) (Sl. No.9 of the KFS template-Part 1) Note: Computed on net disbursed amount using IRR approach and reducing balance method | 17.07%\n10 | Schedule of disbursement as per terms and conditions | Detailed schedule to be provided\n11 | Due date of payment of instalment and interest | DDMMYYYY\n* The difference in repayment amount calculated from the total of instalments given under the detailed repayment schedule i.e., ₹23,280 (=970*24) vis-à-vis the amount of ₹23,274 (₹20,000 (loan amount) + ₹3,274 (Interest charges) mentioned under (8) is due to rounding off the instalment amount of ₹969.73 to ₹970 under the detailed repayment schedule."
+    }
+   },
+   {
+    "rule_id": "R05",
+    "name": "schedule_matches_db",
+    "severity": "high",
+    "decision": "not_applicable",
+    "reason": "",
+    "quote": "",
+    "compared": [],
+    "error": null,
+    "citation": {
+     "para_id": "RBC-29-3",
+     "version": "RBC_2026-07-01",
+     "direction": "Reserve Bank of India (Non-Banking Financial Companies: Responsible Business Conduct) Directions, 2025",
+     "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12942",
+     "text": "(3) The KFS shall also include a computation sheet of Annual Percentage Rate (APR), and the amortisation schedule of the loan over the loan tenor. APR will include all charges which are levied by the NBFC. Illustrative examples of calculation of APR and disclosure of repayment schedule for a hypothetical loan are given below:\n(i) Illustration for computation of APR for Retail and MSME loans\nSl. No. | Parameter | Details\n1 | Sanctioned Loan amount (in Rupees) (Sl. No. 2 of the KFS template – Part 1) | 20,000\n2 | Loan Term (in years/ months/ days) (Sl. No.4 of the KFS template – Part 1)\na) | No. of instalments for payment of principal, in case of non-equated periodic loans | -\nb) | Type of EPI Amount of each EPI (in Rupees) and nos. of EPIs (e.g., no. of EMIs in case of monthly instalments) (Sl. No. 5 of the KFS template – Part 1) | Monthly 970 24\nc) | No. of instalments for payment of capitalised interest, if any | -\nd) | Commencement of repayments, post sanction (Sl. No. 5 of the KFS template – Part 1) | 30 days\n3 | Interest rate type (fixed or floating or hybrid) (Sl. No. 6 of the KFS template – Part 1) | Fixed\n4 | Rate of Interest (Sl. No. 6 of the KFS template – Part 1) | 15 %\n5 | Total Interest Amount to be charged during the entire tenor of the loan as per the rate prevailing on sanction date (in Rupees) | 3,274\n6 | Fee/ Charges payable (in Rupees) Note: Where such charges cannot be determined prior to sanction, NBFCs may indicate an upper ceiling | 400\nA | Payable to the NBFC (Sl. No.8A of the KFS template-Part 1) | 240\nB | Payable to third-party routed through NBFC (Sl. No.8B of the KFS template – Part 1) | 160\n7 | Net disbursed amount (1-6) (in Rupees) | 19,600\n8 | Total amount to be paid by the borrower (sum of 1 and 5) (in Rupees) | 23,274*\n9 | Annual Percentage Rate- Effective annualized interest rate (in percentage) (Sl. No.9 of the KFS template-Part 1) Note: Computed on net disbursed amount using IRR approach and reducing balance method | 17.07%\n10 | Schedule of disbursement as per terms and conditions | Detailed schedule to be provided\n11 | Due date of payment of instalment and interest | DDMMYYYY\n* The difference in repayment amount calculated from the total of instalments given under the detailed repayment schedule i.e., ₹23,280 (=970*24) vis-à-vis the amount of ₹23,274 (₹20,000 (loan amount) + ₹3,274 (Interest charges) mentioned under (8) is due to rounding off the instalment amount of ₹969.73 to ₹970 under the detailed repayment schedule."
+    }
+   },
+   {
+    "rule_id": "R06",
+    "name": "fees_match_db",
+    "severity": "high",
+    "decision": "not_applicable",
+    "reason": "",
+    "quote": "",
+    "compared": [],
+    "error": null,
+    "citation": {
+     "para_id": "RBC-annex1-2",
+     "version": "RBC_2026-07-01",
+     "direction": "Reserve Bank of India (Non-Banking Financial Companies: Responsible Business Conduct) Directions, 2025",
+     "url": "https://rbidocs.rbi.org.in/rdocs/content/pdfs/362MD29092026_AN1.pdf",
+     "text": "Part 1 (Interest rate and fees / charges)\n| 1 | Loan proposal/ account No. | Type of Loan |\n| 2 | Sanctioned Loan amount (in Rupees) |\n| 3 | Disbursal schedule (i) Disbursement in stages or 100% upfront. (ii) If it is stage wise, mention the clause of loan agreement having relevant details |\n| 4 | Loan term (year/months/days) |\n| 5 | Instalment details |\n| Type of instalments | Number of EPIs | EPI (₹) | Commencement of repayment, post sanction |\n| 6 | Interest rate (%) and type (fixed or floating or hybrid) |\n| 7 | Additional Information in case of Floating rate of interest |\n| Referen ce Benchm ark | Benchm ark rate (%) (B) | Spread (%) (S) | Final rate (%) R = (B) + (S) | Reset periodicity* (Months) | Impact of change in the reference benchmark (for 25 bps change in 'R', change in:) |\n| B | S | EPI (₹) | No. of EPIs |\n| 8 | Fee/ Charges (An NBFC may disclose the amount net of any taxes such as GST) |\n| Payable to the NBFC (A) | Payable to a third party through the NBFC (B) |\n| One-time/ Recurring | Amount (in ₹) or Percentag e (%) as | applicable | Amount (in ₹) or Percentag e (%) as | One- time/Rec urring | Amount (in ₹) or Percentag e (%) as applicable (Mention frequency, where recurring) |\n| (i) | Processing fees | (Mention frequency, where recurring) |\n| (ii) | Insurance charges |\n| (iii) | Valuation fees |\n| (iv) | Any other (please specify) |\n| 9 | Annual Percentage Rate (APR) (%) (Please refer to the illustration in sub- paragraph (3) of paragraph 29 of these directions) |\n| 10 | Details of Contingent Charges (in ₹ or %, as applicable) |\n| (i) | Penal charges, if any, in case of delayed payment |\n| (ii) | Other penal charges, if any |\n| (iii) | Foreclosure charges, if applicable |\n| (iv) | Charges for switching of loans from floating to fixed rate and vice versa |\n| (v) | Any other charges (please specify) |\n| *Fixed reset, other than on account of changes in credit profile |\n*Fixed reset, other than on account of changes in credit profile"
+    }
+   },
+   {
+    "rule_id": "R07",
+    "name": "third_party_charges_separate",
+    "severity": "medium",
+    "decision": "not_applicable",
+    "reason": "",
+    "quote": "",
+    "compared": [],
+    "error": null,
+    "citation": {
+     "para_id": "RBC-29-4",
+     "version": "RBC_2026-07-01",
+     "direction": "Reserve Bank of India (Non-Banking Financial Companies: Responsible Business Conduct) Directions, 2025",
+     "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12942",
+     "text": "(4) Charges recovered from the borrowers by an NBFC on behalf of third-party service providers on actual basis, such as insurance charges, legal charges etc., shall also form part of the APR and shall be disclosed separately. In all cases wherever the NBFC is involved in recovering such charges, the receipts and related documents shall be provided to the borrower for each payment, within a reasonable time."
+    }
+   },
+   {
+    "rule_id": "R08",
+    "name": "no_charge_outside_kfs",
+    "severity": "high",
+    "decision": "not_applicable",
+    "reason": "",
+    "quote": "",
+    "compared": [],
+    "error": null,
+    "citation": {
+     "para_id": "RBC-29-5",
+     "version": "RBC_2026-07-01",
+     "direction": "Reserve Bank of India (Non-Banking Financial Companies: Responsible Business Conduct) Directions, 2025",
+     "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12942",
+     "text": "(5) Any fees, charges, etc. which are not mentioned in the KFS cannot be charged by the NBFC to the borrower at any stage during the term of the loan without explicit consent of the borrower."
+    }
+   },
+   {
+    "rule_id": "R09",
+    "name": "penal_charges_disclosed",
+    "severity": "high",
+    "decision": "compliant",
+    "reason": "The document discloses the rate and reason for penal charges (late payment interest) late payment interest. The rule requires upfront disclosure in the agreement. The document states it directly in clause 5.",
+    "quote": "the Borrower pays additional interest of 3% per annum over and above the interest rate, on every overdue amount for the days of delay",
+    "compared": [],
+    "error": null,
+    "citation": {
+     "para_id": "RBC-30-6",
+     "version": "RBC_2026-07-01",
+     "direction": "Reserve Bank of India (Non-Banking Financial Companies: Responsible Business Conduct) Directions, 2025",
+     "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12942",
+     "text": "(6) The quantum and reason for penal charges shall be clearly disclosed by the NBFC to the customers upfront in the loan agreement and Most Important Terms & Conditions/ Key Fact Statement as applicable, in addition to being displayed on the NBFC’s website under Interest rates and Service Charges. Providing a reference to the schedule of penal charges displayed on the website of the NBFC in the sanction letter and loan agreement shall not suffice."
+    }
+   },
+   {
+    "rule_id": "R10",
+    "name": "no_penal_interest",
+    "severity": "high",
+    "decision": "violation",
+    "reason": "The document states that late payment results in additional interest of 3% p.a. instead of a fixed penal charge, which violates the rule.",
+    "quote": "the Borrower pays additional interest of 3% per annum over and above the interest rate, on every overdue amount for the days of delay",
+    "compared": [],
+    "error": null,
+    "citation": {
+     "para_id": "RBC-30-1",
+     "version": "RBC_2026-07-01",
+     "direction": "Reserve Bank of India (Non-Banking Financial Companies: Responsible Business Conduct) Directions, 2025",
+     "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12942",
+     "text": "(1) Penalty, if charged, for non-compliance of material terms and conditions of loan contract by the borrower shall be treated as ‘penal charges’ and shall not be levied in the form of ‘penal interest’ that is added to the rate of interest charged on the advances. There shall be no capitalisation of penal charges, i.e., no further interest computed on such charges. However, this will not affect the normal procedures for compounding of interest in the loan account. Therefore, the NBFC may charge interest on unpaid interest (including on unpaid EMI) at the contracted rate of interest till the date of remediation, and not at the penal rate of interest.\nNotes:\n(i) The material terms and conditions shall be defined, if not already done, as per the credit policy of the NBFC and they may vary from one category of loan to another, and also, from lender to lender based on their own assessment.\n(ii) Default in repayment by the borrower is also a type of non-compliance of material terms and conditions of loan repayment contract by the borrower and penalty, if charged, for such default shall only be levied in the form of penal charges and not penal interest. Such penal charges shall be reasonable and levied by the lenders only on the amount under default in a non-discriminatory manner as per their Board approved policy. Further, it shall be ensured that there is no capitalization of the penal charges i.e., no further interest computed on such charges.\n(iii) Additional / fresh penal charges shall not be levied on the earlier outstanding amount of penal charges.\n(iv) An NBFC shall follow the instructions and clarifications, if any, issued by Central Board of Indirect Taxes & Customs (CBIC) with regard to applicability of GST on penal charges."
+    }
+   },
+   {
+    "rule_id": "R11",
+    "name": "cooling_off_stated",
+    "severity": "high",
+    "decision": "not_applicable",
+    "reason": "",
+    "quote": "",
+    "compared": [],
+    "error": null,
+    "citation": {
+     "para_id": "CF-11-1",
+     "version": "CF_2026-07-15",
+     "direction": "Reserve Bank of India (Non-Banking Financial Companies: Credit Facilities) Directions, 2025",
+     "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12957",
+     "text": "(1) The borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial “cooling-off period”. The cooling off period shall be determined by the NBFC in terms of their credit policy, subject to the period so determined not being less than one day. For borrower continuing with the loan even after cooling-off period, pre-payment shall continue to be allowed as per Reserve Bank of India (Non-Banking Financial Companies- Responsible Business Conduct) Directions, 2025."
+    }
+   },
+   {
+    "rule_id": "R12",
+    "name": "cooling_off_matches_db",
+    "severity": "medium",
+    "decision": "not_applicable",
+    "reason": "",
+    "quote": "",
+    "compared": [],
+    "error": null,
+    "citation": {
+     "para_id": "CF-11-1",
+     "version": "CF_2026-07-15",
+     "direction": "Reserve Bank of India (Non-Banking Financial Companies: Credit Facilities) Directions, 2025",
+     "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12957",
+     "text": "(1) The borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial “cooling-off period”. The cooling off period shall be determined by the NBFC in terms of their credit policy, subject to the period so determined not being less than one day. For borrower continuing with the loan even after cooling-off period, pre-payment shall continue to be allowed as per Reserve Bank of India (Non-Banking Financial Companies- Responsible Business Conduct) Directions, 2025."
+    }
+   },
+   {
+    "rule_id": "R13",
+    "name": "grievance_officer_in_kfs",
+    "severity": "high",
+    "decision": "not_applicable",
+    "reason": "",
+    "quote": "",
+    "compared": [],
+    "error": null,
+    "citation": {
+     "para_id": "CF-12-2",
+     "version": "CF_2026-07-15",
+     "direction": "Reserve Bank of India (Non-Banking Financial Companies: Credit Facilities) Directions, 2025",
+     "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12957",
+     "text": "(2) Contact details of the nodal grievance redressal officers shall be prominently displayed on the websites of the NBFC, its LSP and on the DLA, as well as in the KFS provided to the borrower."
+    }
+   },
+   {
+    "rule_id": "R14",
+    "name": "grievance_contact_matches_db",
+    "severity": "medium",
+    "decision": "not_applicable",
+    "reason": "",
+    "quote": "",
+    "compared": [],
+    "error": null,
+    "citation": {
+     "para_id": "RBC-annex1-3",
+     "version": "RBC_2026-07-01",
+     "direction": "Reserve Bank of India (Non-Banking Financial Companies: Responsible Business Conduct) Directions, 2025",
+     "url": "https://rbidocs.rbi.org.in/rdocs/content/pdfs/362MD29092026_AN1.pdf",
+     "text": "Part 2 (Other qualitative information)\n| 1 | of Loan agreement relating to engagement of recovery agents | Clause |\n| 2 | Clause of Loan agreement which details redressal mechanism | grievance |\n| 3 | Phone number and email id of the nodal grievance redressal officer (An NBFC may furnish generic email id, provided a response is made within 1 working day) |\n| 4 | Whether the loan is, or in future, subject to to other REs or securitisation (Yes/ | transfer No) |\n| 5 | In case of lending under collaborative lending arrangements (e.g., co- lending / outsourcing), following additional details may be furnished: |\n| Name of the originating RE, along with its funding proportion | Name of the partner RE along with its proportion of funding | Blended rate of interest |\n| 6 | In case of digital loans, following specific disclosures may be furnished: |\n| (i) Cooling off / look-up period, in terms of the RE's board approved policy, during which borrower shall not be charged any penalty on prepayment of loan |\n| (ii) Details of LSP acting as recovery authorized to approach the borrower | agent and |"
+    }
+   },
+   {
+    "rule_id": "R15",
+    "name": "lender_named_on_kfs",
+    "severity": "high",
+    "decision": "not_applicable",
+    "reason": "",
+    "quote": "",
+    "compared": [],
+    "error": null,
+    "citation": {
+     "para_id": "CF-9-3",
+     "version": "CF_2026-07-15",
+     "direction": "Reserve Bank of India (Non-Banking Financial Companies: Credit Facilities) Directions, 2025",
+     "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12957",
+     "text": "(3) An NBFC shall ensure that digitally signed documents (on the letter head of the NBFC) viz., KFS, summary of loan product, sanction letter, terms and conditions, account statements, privacy policies of the NBFC / LSP with respect to storage and usage of borrowers’ data, etc. shall automatically flow to the borrower on the registered and verified email / SMS upon execution of the loan contract / transactions.\nNote: Digitally signed documents shall be in compliance with the provisions of the Information Technology Act, 2000, as amended from time to time."
+    }
+   },
+   {
+    "rule_id": "R16",
+    "name": "kfs_proposal_number",
+    "severity": "low",
+    "decision": "not_applicable",
+    "reason": "",
+    "quote": "",
+    "compared": [],
+    "error": null,
+    "citation": {
+     "para_id": "RBC-29-2",
+     "version": "RBC_2026-07-01",
+     "direction": "Reserve Bank of India (Non-Banking Financial Companies: Responsible Business Conduct) Directions, 2025",
+     "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12942",
+     "text": "(2) The KFS shall be provided with a unique proposal number and shall have a validity period of at least three working days for loans having tenor of seven days or more, and a validity period of one working day for loans having tenor of less than seven days.\nExplanation: Validity period refers to the period available to the borrower, after being provided the KFS by the NBFC, to agree to the terms of the loan. The NBFC shall be bound by the terms of the loan indicated in the KFS, if agreed to by the borrower during the validity period."
+    }
+   },
+   {
+    "rule_id": "R17",
+    "name": "kfs_acknowledgement",
+    "severity": "medium",
+    "decision": "not_applicable",
+    "reason": "",
+    "quote": "",
+    "compared": [],
+    "error": null,
+    "citation": {
+     "para_id": "RBC-29-1",
+     "version": "RBC_2026-07-01",
+     "direction": "Reserve Bank of India (Non-Banking Financial Companies: Responsible Business Conduct) Directions, 2025",
+     "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12942",
+     "text": "(1) An NBFC shall provide a KFS to all prospective borrowers to help them take an informed view before executing the loan contract, as per the standardised format given in the Annex I. The KFS shall be written in a language understood by such borrowers. Contents of KFS shall be explained to the borrower and an acknowledgement shall be obtained that they have understood the same."
+    }
+   },
+   {
+    "rule_id": "R18",
+    "name": "prepayment_charges_stated",
+    "severity": "high",
+    "decision": "not_applicable",
+    "reason": "",
+    "quote": "",
+    "compared": [],
+    "error": null,
+    "citation": {
+     "para_id": "RBC-34-8",
+     "version": "RBC_2026-07-01",
+     "direction": "Reserve Bank of India (Non-Banking Financial Companies: Responsible Business Conduct) Directions, 2025",
+     "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12942",
+     "text": "(8) The applicability or otherwise of pre-payment charges shall be clearly disclosed in the sanction letter and loan agreement. Further, in case of loans and advances where Key Facts Statement (KFS) is to be provided as specified in paragraph 29, the same shall also be mentioned in the KFS. No pre-payment charges which have not been disclosed as specified herein shall be charged by the NBFC."
+    }
+   },
+   {
+    "rule_id": "R19",
+    "name": "no_prepayment_charge_floating",
+    "severity": "high",
+    "decision": "not_applicable",
+    "reason": "",
+    "quote": "",
+    "compared": [],
+    "error": null,
+    "citation": {
+     "para_id": "RBC-34-1",
+     "version": "RBC_2026-07-01",
+     "direction": "Reserve Bank of India (Non-Banking Financial Companies: Responsible Business Conduct) Directions, 2025",
+     "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12942",
+     "text": "(1) For all floating rate loans granted for purposes other than business to individuals, with or without co-obligant(s), an NBFC shall not levy pre-payment charges."
+    }
+   },
+   {
+    "rule_id": "R20",
+    "name": "no_prepayment_charge_floating_old",
+    "severity": "high",
+    "decision": "violation",
+    "reason": "The document specifies a 3% foreclosure charge for a floating rate loan, which violates the RBI rule prohibiting such charges for individual non-business loans.",
+    "quote": "The Borrower may prepay the Loan in full at any time against payment of a foreclosure charge of 3% of the outstanding principal",
+    "compared": [],
+    "error": null,
+    "citation": {
+     "para_id": "RBC-33",
+     "version": "RBC_2026-07-01",
+     "direction": "Reserve Bank of India (Non-Banking Financial Companies: Responsible Business Conduct) Directions, 2025",
+     "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12942",
+     "text": "33. In case of existing loans sanctioned or renewed on or before December 31, 2025, an NBFC shall not levy pre-payment charges on any floating rate term loan sanctioned for purposes other than business to individual borrowers, with or without co-obligant(s)."
+    }
+   },
+   {
+    "rule_id": "R21",
+    "name": "loan_terms_match_db",
+    "severity": "high",
+    "decision": "not_applicable",
+    "reason": "",
+    "quote": "",
+    "compared": [],
+    "error": null,
+    "citation": {
+     "para_id": "RBC-annex1-2",
+     "version": "RBC_2026-07-01",
+     "direction": "Reserve Bank of India (Non-Banking Financial Companies: Responsible Business Conduct) Directions, 2025",
+     "url": "https://rbidocs.rbi.org.in/rdocs/content/pdfs/362MD29092026_AN1.pdf",
+     "text": "Part 1 (Interest rate and fees / charges)\n| 1 | Loan proposal/ account No. | Type of Loan |\n| 2 | Sanctioned Loan amount (in Rupees) |\n| 3 | Disbursal schedule (i) Disbursement in stages or 100% upfront. (ii) If it is stage wise, mention the clause of loan agreement having relevant details |\n| 4 | Loan term (year/months/days) |\n| 5 | Instalment details |\n| Type of instalments | Number of EPIs | EPI (₹) | Commencement of repayment, post sanction |\n| 6 | Interest rate (%) and type (fixed or floating or hybrid) |\n| 7 | Additional Information in case of Floating rate of interest |\n| Referen ce Benchm ark | Benchm ark rate (%) (B) | Spread (%) (S) | Final rate (%) R = (B) + (S) | Reset periodicity* (Months) | Impact of change in the reference benchmark (for 25 bps change in 'R', change in:) |\n| B | S | EPI (₹) | No. of EPIs |\n| 8 | Fee/ Charges (An NBFC may disclose the amount net of any taxes such as GST) |\n| Payable to the NBFC (A) | Payable to a third party through the NBFC (B) |\n| One-time/ Recurring | Amount (in ₹) or Percentag e (%) as | applicable | Amount (in ₹) or Percentag e (%) as | One- time/Rec urring | Amount (in ₹) or Percentag e (%) as applicable (Mention frequency, where recurring) |\n| (i) | Processing fees | (Mention frequency, where recurring) |\n| (ii) | Insurance charges |\n| (iii) | Valuation fees |\n| (iv) | Any other (please specify) |\n| 9 | Annual Percentage Rate (APR) (%) (Please refer to the illustration in sub- paragraph (3) of paragraph 29 of these directions) |\n| 10 | Details of Contingent Charges (in ₹ or %, as applicable) |\n| (i) | Penal charges, if any, in case of delayed payment |\n| (ii) | Other penal charges, if any |\n| (iii) | Foreclosure charges, if applicable |\n| (iv) | Charges for switching of loans from floating to fixed rate and vice versa |\n| (v) | Any other charges (please specify) |\n| *Fixed reset, other than on account of changes in credit profile |\n*Fixed reset, other than on account of changes in credit profile"
+    }
+   },
+   {
+    "rule_id": "R22",
+    "name": "sanction_amount_and_rate",
+    "severity": "high",
+    "decision": "not_applicable",
+    "reason": "",
+    "quote": "",
+    "compared": [],
+    "error": null,
+    "citation": {
+     "para_id": "RBC-13",
+     "version": "RBC_2026-07-01",
+     "direction": "Reserve Bank of India (Non-Banking Financial Companies: Responsible Business Conduct) Directions, 2025",
+     "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12942",
+     "text": "13. An NBFC shall convey in writing to the borrower in the vernacular language as understood by the borrower by means of sanction letter or otherwise, the amount of loan sanctioned along with the terms and conditions including annualised rate of interest and method of application thereof and keep the acceptance of these terms and conditions by the borrower on its record. As complaints received against NBFCs generally pertain to charging of high interest / penal charges, an NBFC shall mention the penalties charged for late repayment in bold in the loan agreement."
+    }
+   },
+   {
+    "rule_id": "R23",
+    "name": "sanction_terms_match_db",
+    "severity": "high",
+    "decision": "not_applicable",
+    "reason": "",
+    "quote": "",
+    "compared": [],
+    "error": null,
+    "citation": {
+     "para_id": "RBC-13",
+     "version": "RBC_2026-07-01",
+     "direction": "Reserve Bank of India (Non-Banking Financial Companies: Responsible Business Conduct) Directions, 2025",
+     "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12942",
+     "text": "13. An NBFC shall convey in writing to the borrower in the vernacular language as understood by the borrower by means of sanction letter or otherwise, the amount of loan sanctioned along with the terms and conditions including annualised rate of interest and method of application thereof and keep the acceptance of these terms and conditions by the borrower on its record. As complaints received against NBFCs generally pertain to charging of high interest / penal charges, an NBFC shall mention the penalties charged for late repayment in bold in the loan agreement."
+    }
+   },
+   {
+    "rule_id": "R24",
+    "name": "kfs_in_agreement",
+    "severity": "medium",
+    "decision": "violation",
+    "reason": "The document states the KFS is a separate paper and is not included as part of the agreement, which violates the requirement to be an exhibit or part of the agreement.",
+    "quote": "The Key Facts Statement was handed over to the Borrower as a separate paper and is not repeated here",
+    "compared": [],
+    "error": null,
+    "citation": {
+     "para_id": "RBC-29-6",
+     "version": "RBC_2026-07-01",
+     "direction": "Reserve Bank of India (Non-Banking Financial Companies: Responsible Business Conduct) Directions, 2025",
+     "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12942",
+     "text": "(6) The KFS shall also be included as a summary box to be exhibited as part of the loan agreement."
+    }
+   },
+   {
+    "rule_id": "R25",
+    "name": "changes_only_prospective",
+    "severity": "medium",
+    "decision": "compliant",
+    "reason": "The document explicitly states that changes to interest rates and charges apply only prospectively, which meets the rule requirement.",
+    "quote": "Any change of the interest rate or of the charges applies only prospectively, after notice to the Borrower",
+    "compared": [],
+    "error": null,
+    "citation": {
+     "para_id": "RBC-15",
+     "version": "RBC_2026-07-01",
+     "direction": "Reserve Bank of India (Non-Banking Financial Companies: Responsible Business Conduct) Directions, 2025",
+     "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12942",
+     "text": "15. An NBFC shall give notice to the borrower in the vernacular language or a language as understood by the borrower of any change in the terms and conditions including disbursement schedule, interest rates, service charges, pre-payment charges etc. The NBFC shall also ensure that changes in interest rates and charges are effected only prospectively. A suitable condition in this regard must be incorporated in the loan agreement."
+    }
+   }
+  ],
+  "fields": {
+   "lender_name": "Haritak Finance Limited",
+   "lsp_name": null,
+   "loan_amount": "1,48,000",
+   "interest_rate": "15.25%",
+   "apr": null,
+   "tenure": "60 months",
+   "instalment": "3,540.36",
+   "document_date": "19-11-2024",
+   "sanction_date": null,
+   "disbursal_date": null,
+   "kfs_validity": null,
+   "cooling_off": null,
+   "penal_charges": "3%",
+   "grievance_name": "Viraj Tiwari",
+   "grievance_phone": "1800-199-6881",
+   "grievance_email": "grievance@haritak.example"
+  },
+  "extract_errors": [],
+  "flags": [],
+  "disclaimer": "Automatic check, not legal advice. A person has to look at every result"
+ },
+ "blocks": [
+  {
+   "kind": "heading",
+   "text": "LOAN AGREEMENT",
+   "page": 1
+  },
+  {
+   "kind": "text",
+   "text": "This agreement No. LN241128367 is made on 19-11-2024 between Haritak Finance Limited (the \"Lender\") and Megha Barman of Warangal (the \"Borrower\")",
+   "page": 1
+  },
+  {
+   "kind": "heading",
+   "text": "1. Definitions",
+   "page": 1
+  },
+  {
+   "kind": "text",
+   "text": "\"Loan\" is the amount in clause 2. \"Due Date\" is the day on which an instalment has to be paid. \"Outstanding Dues\" are the principal, the interest and all charges that are not paid yet. \"Event of Default\" has the meaning given in clause 9",
+   "page": 1
+  },
+  {
+   "kind": "heading",
+   "text": "2. The Loan",
+   "page": 1
+  },
+  {
+   "kind": "text",
+   "text": "The Lender grants the Borrower a personal loan of Rs 1,48,000 for personal use",
+   "page": 1
+  },
+  {
+   "kind": "text",
+   "text": "The term of the Loan is 60 months",
+   "page": 1
+  },
+  {
+   "kind": "text",
+   "text": "The Loan is paid into the bank account of the Borrower after the fees and charges agreed at sanction are deducted",
+   "page": 1
+  },
+  {
+   "kind": "heading",
+   "text": "3. Interest",
+   "page": 1
+  },
+  {
+   "kind": "text",
+   "text": "The Loan carries interest at 15.25% per annum, floating, calculated on the reducing balance",
+   "page": 1
+  },
+  {
+   "kind": "text",
+   "text": "Interest is counted from the day of disbursal, on a year of 365 days",
+   "page": 1
+  },
+  {
+   "kind": "heading",
+   "text": "4. Repayment",
+   "page": 1
+  },
+  {
+   "kind": "text",
+   "text": "The Borrower repays the Loan in 60 monthly instalments of Rs 3,540.36, the first one on 19-12-2024",
+   "page": 1
+  },
+  {
+   "kind": "text",
+   "text": "Payments are used first for charges, then for interest and then for principal",
+   "page": 1
+  },
+  {
+   "kind": "heading",
+   "text": "5. Late payment",
+   "page": 1
+  },
+  {
+   "kind": "text",
+   "text": "When an instalment is not paid on its Due Date the Borrower pays additional interest of 3% per annum over and above the interest rate, on every overdue amount for the days of delay",
+   "page": 1
+  },
+  {
+   "kind": "text",
+   "text": "A payment that is returned by the bank costs Rs 500 each time",
+   "page": 1
+  },
+  {
+   "kind": "heading",
+   "text": "6. Early repayment",
+   "page": 1
+  },
+  {
+   "kind": "text",
+   "text": "The Borrower may prepay the Loan in full at any time against payment of a foreclosure charge of 3% of the outstanding principal",
+   "page": 1
+  },
+  {
+   "kind": "heading",
+   "text": "7. Changes",
+   "page": 1
+  },
+  {
+   "kind": "text",
+   "text": "Any change of the interest rate or of the charges applies only prospectively, after notice to the Borrower",
+   "page": 1
+  },
+  {
+   "kind": "text",
+   "text": "The Borrower tells the Lender about a new address, employer or phone number within 15 days",
+   "page": 1
+  },
+  {
+   "kind": "heading",
+   "text": "8. Promises of the Borrower",
+   "page": 1
+  },
+  {
+   "kind": "text",
+   "text": "The information in the application is true and complete. The Borrower will not use the Loan for speculation, for buying land or for any purpose that is not legal",
+   "page": 1
+  },
+  {
+   "kind": "text",
+   "text": "8.2 The Borrower keeps enough balance in the account from which the instalments are collected",
+   "page": 2
+  },
+  {
+   "kind": "heading",
+   "text": "9. Events of Default",
+   "page": 2
+  },
+  {
+   "kind": "text",
+   "text": "9.1 It is an Event of Default when an instalment stays unpaid for more than 30 days, when information given by",
+   "page": 2
+  },
+  {
+   "kind": "text",
+   "text": "the Borrower is wrong in a material way or when the Borrower becomes insolvent",
+   "page": 2
+  },
+  {
+   "kind": "text",
+   "text": "9.2 After an Event of Default the Lender may ask for all Outstanding Dues at once, after a notice of 21 days",
+   "page": 2
+  },
+  {
+   "kind": "heading",
+   "text": "10. Credit information",
+   "page": 2
+  },
+  {
+   "kind": "text",
+   "text": "The Lender reports the Loan and its repayment to credit information companies. An account that is overdue for more than 90 days is classified as a non performing asset",
+   "page": 2
+  },
+  {
+   "kind": "heading",
+   "text": "11. Recovery",
+   "page": 2
+  },
+  {
+   "kind": "text",
+   "text": "The Lender may appoint recovery agents. The Borrower is told the name of the agent before the first contact. Agents call only between 8 in the morning and 7 in the evening",
+   "page": 2
+  },
+  {
+   "kind": "heading",
+   "text": "12. Transfer",
+   "page": 2
+  },
+  {
+   "kind": "text",
+   "text": "The Lender may transfer its rights from this agreement to another regulated entity. The Borrower may not transfer",
+   "page": 2
+  },
+  {
+   "kind": "text",
+   "text": "the Loan",
+   "page": 2
+  },
+  {
+   "kind": "heading",
+   "text": "13. Complaints",
+   "page": 2
+  },
+  {
+   "kind": "text",
+   "text": "Complaints go to the nodal grievance redressal officer Viraj Tiwari, phone 1800-199-6881, email",
+   "page": 2
+  },
+  {
+   "kind": "text",
+   "text": "grievance@haritak.example",
+   "page": 2
+  },
+  {
+   "kind": "text",
+   "text": "14. Law",
+   "page": 2
+  },
+  {
+   "kind": "text",
+   "text": "Indian law applies. The courts at the registered office of the Lender have jurisdiction",
+   "page": 2
+  },
+  {
+   "kind": "text",
+   "text": "The Key Facts Statement was handed over to the Borrower as a separate paper and is not repeated here",
+   "page": 2
+  },
+  {
+   "kind": "text",
+   "text": "Signed for the Lender:",
+   "page": 2
+  },
+  {
+   "kind": "text",
+   "text": "________________",
+   "page": 2
+  },
+  {
+   "kind": "text",
+   "text": "Signed by the Borrower:",
+   "page": 2
+  },
+  {
+   "kind": "text",
+   "text": "________________",
+   "page": 2
+  }
+ ]
+}

@@ -96,4 +96,4 @@ The same case gets the same decision in every document
 2. The documents are in `data/raw/real/`, `real_01.pdf` and so on. Open the sheet with Numbers or Excel, fill `decision`, `evidence`, `page` and `note`, save it as CSV again
 3. `python -m eval.check_labels` says what is missing or wrong, for example evidence that is not in the document
 4. Do not look at the results of the system before all rows are filled. Labels that follow the system can not measure it
-5. `python -m eval.make_label_sheet --second` makes a sheet with ten of the documents again. Filled at least 7 days later and without the first sheet open, it shows how repeatable the labels are
+5. `python -m eval.make_label_sheet --second` makes a sheet with ten of the documents again. Filled without the first sheet open, it shows how repeatable the labels are

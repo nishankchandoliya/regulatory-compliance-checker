@@ -704,3 +704,31 @@ Budget at p95: parse + extract not met, rule checks not met, aggregate met, tota
 <!-- latency end -->
 
 About these times: 31 documents were measured on battery and 19 on the charger the day after. Both groups are alike, the median is 127 s and 125 s. 8 of the 19 had an older time that is not used. For 7 of them the battery was nearly empty and the local model wrote under 4 tokens a second, normal is 16 to 24. During the other one the computer went to sleep
+
+<!-- qa start -->
+## Questions and answers
+
+50 golden questions answered by /ask (gemma-4-31b-it), scored with `eval/qa_rubric.md`. The last two columns are only about questions the rules answer
+
+| Questions | n | correct | partly | wrong | share correct | citation supports the answer | cites a gold paragraph |
+|---|---|---|---|---|---|---|---|
+| all | 50 | 40 | 3 | 7 | 0.80 (0.67 to 0.89) | 36 of 42 | 35 of 42 |
+| plain | 32 | 23 | 3 | 6 | 0.72 (0.55 to 0.84) | 27 of 32 | 26 of 32 |
+| unanswerable | 8 | 8 | 0 | 0 | 1.00 (0.68 to 1.00) | none | none |
+| version | 10 | 9 | 0 | 1 | 0.90 (0.60 to 0.98) | 9 of 10 | 9 of 10 |
+<!-- qa end -->
+
+<!-- agreement start -->
+## Agreement of the reference labels
+
+Two separate labellings of the same 10 real documents, 6 days apart. The second one started from an empty sheet, without the first labels. Both follow `eval/labelling_guide.md`, so this shows how repeatable the labels are. It does not show how many are right
+
+- Same label: 77 of 80, 0.96 (0.90 to 0.99)
+- Cohen's kappa: 0.94
+
+| Rule | first round | second round | times |
+|---|---|---|---|
+| R10 | compliant | not_enough_information | 1 |
+| R18 | not_enough_information | compliant | 1 |
+| R19 | not_applicable | not_enough_information | 1 |
+<!-- agreement end -->

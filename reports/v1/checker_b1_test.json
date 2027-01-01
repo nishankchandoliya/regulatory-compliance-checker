@@ -1,0 +1,2397 @@
+{
+ "docs": 210,
+ "pairs": 2669,
+ "tp": 266,
+ "fp": 40,
+ "fn": 109,
+ "precision": 0.869281045751634,
+ "recall": 0.7093333333333334,
+ "f1": 0.7812041116005873,
+ "f1_ci": [
+  0.7444428838951311,
+  0.8116715181370354
+ ],
+ "documents_all_right": [
+  112,
+  210
+ ],
+ "citation": [
+  235,
+  306
+ ],
+ "evidence": [
+  169,
+  191
+ ],
+ "no_decision": 42,
+ "nei_rate": [
+  61,
+  2669
+ ],
+ "confusion": {
+  "violation": {
+   "violation": 266,
+   "compliant": 85,
+   "not_enough_information": 15,
+   "no decision": 9
+  },
+  "compliant": {
+   "violation": 28,
+   "compliant": 2165,
+   "not_enough_information": 3,
+   "no decision": 31
+  },
+  "not_enough_information": {
+   "violation": 12,
+   "compliant": 10,
+   "not_enough_information": 43,
+   "no decision": 2
+  }
+ },
+ "by_kind": {
+  "kfs": {
+   "docs": 138,
+   "pairs": 2342,
+   "tp": 155,
+   "fp": 30,
+   "fn": 100,
+   "precision": 0.8378378378378378,
+   "recall": 0.6078431372549019,
+   "f1": 0.7045454545454546,
+   "f1_ci": [
+    0.6557338109886687,
+    0.7493805242879806
+   ]
+  },
+  "sanction_letter": {
+   "docs": 34,
+   "pairs": 119,
+   "tp": 46,
+   "fp": 1,
+   "fn": 4,
+   "precision": 0.9787234042553191,
+   "recall": 0.92,
+   "f1": 0.9484536082474226,
+   "f1_ci": [
+    0.9014084507042254,
+    0.9850854423534501
+   ]
+  },
+  "loan_agreement": {
+   "docs": 38,
+   "pairs": 208,
+   "tp": 65,
+   "fp": 9,
+   "fn": 5,
+   "precision": 0.8783783783783784,
+   "recall": 0.9285714285714286,
+   "f1": 0.9027777777777778,
+   "f1_ci": [
+    0.8543211841477001,
+    0.9465849738850944
+   ]
+  }
+ },
+ "by_type": {
+  "text": {
+   "docs": 210,
+   "pairs": 1345,
+   "tp": 148,
+   "fp": 13,
+   "fn": 47,
+   "precision": 0.9192546583850931,
+   "recall": 0.7589743589743589,
+   "f1": 0.8314606741573034,
+   "f1_ci": [
+    0.7848084020280757,
+    0.8695652173913043
+   ]
+  },
+  "number": {
+   "docs": 135,
+   "pairs": 215,
+   "tp": 27,
+   "fp": 0,
+   "fn": 3,
+   "precision": 1.0,
+   "recall": 0.9,
+   "f1": 0.9473684210526315,
+   "f1_ci": [
+    0.8727039627039627,
+    1.0
+   ]
+  },
+  "cross_check": {
+   "docs": 169,
+   "pairs": 1109,
+   "tp": 91,
+   "fp": 27,
+   "fn": 59,
+   "precision": 0.7711864406779662,
+   "recall": 0.6066666666666667,
+   "f1": 0.6791044776119403,
+   "f1_ci": [
+    0.617443110318792,
+    0.7305136124456646
+   ]
+  }
+ },
+ "by_rule": {
+  "R01": {
+   "name": "kfs_validity_period",
+   "docs": 129,
+   "pairs": 129,
+   "tp": 14,
+   "fp": 0,
+   "fn": 1,
+   "precision": 1.0,
+   "recall": 0.9333333333333333,
+   "f1": 0.9655172413793104,
+   "f1_ci": [
+    0.875,
+    1.0
+   ],
+   "recall_ci": [
+    0.7018292244757601,
+    0.9881334113938051
+   ]
+  },
+  "R02": {
+   "name": "kfs_apr_shown",
+   "docs": 129,
+   "pairs": 129,
+   "tp": 6,
+   "fp": 0,
+   "fn": 9,
+   "precision": 1.0,
+   "recall": 0.4,
+   "f1": 0.5714285714285714,
+   "f1_ci": [
+    0.2222222222222222,
+    0.7857683982683982
+   ],
+   "recall_ci": [
+    0.19824228082594664,
+    0.642535572434923
+   ]
+  },
+  "R03": {
+   "name": "apr_matches_computed",
+   "docs": 129,
+   "pairs": 129,
+   "tp": 0,
+   "fp": 1,
+   "fn": 15,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "f1_ci": [
+    0.0,
+    0.0
+   ],
+   "recall_ci": [
+    0.0,
+    0.20388926630434784
+   ]
+  },
+  "R04": {
+   "name": "kfs_schedule_shown",
+   "docs": 129,
+   "pairs": 129,
+   "tp": 8,
+   "fp": 2,
+   "fn": 7,
+   "precision": 0.8,
+   "recall": 0.5333333333333333,
+   "f1": 0.64,
+   "f1_ci": [
+    0.3474637681159424,
+    0.8421052631578947
+   ],
+   "recall_ci": [
+    0.3011663015105079,
+    0.7519077474025355
+   ]
+  },
+  "R05": {
+   "name": "schedule_matches_db",
+   "docs": 129,
+   "pairs": 129,
+   "tp": 6,
+   "fp": 5,
+   "fn": 9,
+   "precision": 0.5454545454545454,
+   "recall": 0.4,
+   "f1": 0.46153846153846156,
+   "f1_ci": [
+    0.19047619047619047,
+    0.6897214854111405
+   ],
+   "recall_ci": [
+    0.19824228082594664,
+    0.642535572434923
+   ]
+  },
+  "R06": {
+   "name": "fees_match_db",
+   "docs": 129,
+   "pairs": 129,
+   "tp": 12,
+   "fp": 10,
+   "fn": 3,
+   "precision": 0.5454545454545454,
+   "recall": 0.8,
+   "f1": 0.6486486486486487,
+   "f1_ci": [
+    0.42857142857142855,
+    0.8235294117647058
+   ],
+   "recall_ci": [
+    0.5481406466534955,
+    0.9295257935638959
+   ]
+  },
+  "R07": {
+   "name": "third_party_charges_separate",
+   "docs": 129,
+   "pairs": 129,
+   "tp": 6,
+   "fp": 0,
+   "fn": 9,
+   "precision": 1.0,
+   "recall": 0.4,
+   "f1": 0.5714285714285714,
+   "f1_ci": [
+    0.25,
+    0.8
+   ],
+   "recall_ci": [
+    0.19824228082594664,
+    0.642535572434923
+   ]
+  },
+  "R08": {
+   "name": "no_charge_outside_kfs",
+   "docs": 129,
+   "pairs": 129,
+   "tp": 14,
+   "fp": 3,
+   "fn": 1,
+   "precision": 0.8235294117647058,
+   "recall": 0.9333333333333333,
+   "f1": 0.875,
+   "f1_ci": [
+    0.7222222222222222,
+    0.9792553191489357
+   ],
+   "recall_ci": [
+    0.7018292244757601,
+    0.9881334113938051
+   ]
+  },
+  "R09": {
+   "name": "penal_charges_disclosed",
+   "docs": 173,
+   "pairs": 173,
+   "tp": 10,
+   "fp": 7,
+   "fn": 5,
+   "precision": 0.5882352941176471,
+   "recall": 0.6666666666666666,
+   "f1": 0.625,
+   "f1_ci": [
+    0.4,
+    0.8108108108108109
+   ],
+   "recall_ci": [
+    0.41713125151212976,
+    0.8482389930530876
+   ]
+  },
+  "R10": {
+   "name": "no_penal_interest",
+   "docs": 173,
+   "pairs": 173,
+   "tp": 15,
+   "fp": 2,
+   "fn": 0,
+   "precision": 0.8823529411764706,
+   "recall": 1.0,
+   "f1": 0.9375,
+   "f1_ci": [
+    0.8275862068965517,
+    1.0
+   ],
+   "recall_ci": [
+    0.7961107336956521,
+    1.0
+   ]
+  },
+  "R11": {
+   "name": "cooling_off_stated",
+   "docs": 86,
+   "pairs": 86,
+   "tp": 13,
+   "fp": 0,
+   "fn": 2,
+   "precision": 1.0,
+   "recall": 0.8666666666666667,
+   "f1": 0.9285714285714286,
+   "f1_ci": [
+    0.8124577702702703,
+    1.0
+   ],
+   "recall_ci": [
+    0.6211750079348376,
+    0.9626395301086407
+   ]
+  },
+  "R12": {
+   "name": "cooling_off_matches_db",
+   "docs": 86,
+   "pairs": 86,
+   "tp": 13,
+   "fp": 1,
+   "fn": 2,
+   "precision": 0.9285714285714286,
+   "recall": 0.8666666666666667,
+   "f1": 0.896551724137931,
+   "f1_ci": [
+    0.7406432748538012,
+    1.0
+   ],
+   "recall_ci": [
+    0.6211750079348376,
+    0.9626395301086407
+   ]
+  },
+  "R13": {
+   "name": "grievance_officer_in_kfs",
+   "docs": 86,
+   "pairs": 86,
+   "tp": 10,
+   "fp": 0,
+   "fn": 5,
+   "precision": 1.0,
+   "recall": 0.6666666666666666,
+   "f1": 0.8,
+   "f1_ci": [
+    0.5714285714285714,
+    0.9473684210526315
+   ],
+   "recall_ci": [
+    0.41713125151212976,
+    0.8482389930530876
+   ]
+  },
+  "R14": {
+   "name": "grievance_contact_matches_db",
+   "docs": 129,
+   "pairs": 129,
+   "tp": 10,
+   "fp": 6,
+   "fn": 5,
+   "precision": 0.625,
+   "recall": 0.6666666666666666,
+   "f1": 0.6451612903225806,
+   "f1_ci": [
+    0.4,
+    0.8125578703703703
+   ],
+   "recall_ci": [
+    0.41713125151212976,
+    0.8482389930530876
+   ]
+  },
+  "R15": {
+   "name": "lender_named_on_kfs",
+   "docs": 86,
+   "pairs": 86,
+   "tp": 13,
+   "fp": 0,
+   "fn": 2,
+   "precision": 1.0,
+   "recall": 0.8666666666666667,
+   "f1": 0.9285714285714286,
+   "f1_ci": [
+    0.8,
+    1.0
+   ],
+   "recall_ci": [
+    0.6211750079348376,
+    0.9626395301086407
+   ]
+  },
+  "R16": {
+   "name": "kfs_proposal_number",
+   "docs": 129,
+   "pairs": 129,
+   "tp": 12,
+   "fp": 0,
+   "fn": 3,
+   "precision": 1.0,
+   "recall": 0.8,
+   "f1": 0.8888888888888888,
+   "f1_ci": [
+    0.7407407407407407,
+    1.0
+   ],
+   "recall_ci": [
+    0.5481406466534955,
+    0.9295257935638959
+   ]
+  },
+  "R17": {
+   "name": "kfs_acknowledgement",
+   "docs": 129,
+   "pairs": 129,
+   "tp": 2,
+   "fp": 2,
+   "fn": 13,
+   "precision": 0.5,
+   "recall": 0.13333333333333333,
+   "f1": 0.21052631578947367,
+   "f1_ci": [
+    0.0,
+    0.46153846153846156
+   ],
+   "recall_ci": [
+    0.0373604698913593,
+    0.3788249920651624
+   ]
+  },
+  "R18": {
+   "name": "prepayment_charges_stated",
+   "docs": 78,
+   "pairs": 78,
+   "tp": 13,
+   "fp": 0,
+   "fn": 2,
+   "precision": 1.0,
+   "recall": 0.8666666666666667,
+   "f1": 0.9285714285714286,
+   "f1_ci": [
+    0.8,
+    1.0
+   ],
+   "recall_ci": [
+    0.6211750079348376,
+    0.9626395301086407
+   ]
+  },
+  "R19": {
+   "name": "no_prepayment_charge_floating",
+   "docs": 78,
+   "pairs": 78,
+   "tp": 15,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.7961107336956521,
+    1.0
+   ]
+  },
+  "R20": {
+   "name": "no_prepayment_charge_floating_old",
+   "docs": 132,
+   "pairs": 132,
+   "tp": 13,
+   "fp": 0,
+   "fn": 2,
+   "precision": 1.0,
+   "recall": 0.8666666666666667,
+   "f1": 0.9285714285714286,
+   "f1_ci": [
+    0.8,
+    1.0
+   ],
+   "recall_ci": [
+    0.6211750079348376,
+    0.9626395301086407
+   ]
+  },
+  "R21": {
+   "name": "loan_terms_match_db",
+   "docs": 129,
+   "pairs": 129,
+   "tp": 6,
+   "fp": 0,
+   "fn": 9,
+   "precision": 1.0,
+   "recall": 0.4,
+   "f1": 0.5714285714285714,
+   "f1_ci": [
+    0.2662500000000004,
+    0.8
+   ],
+   "recall_ci": [
+    0.19824228082594664,
+    0.642535572434923
+   ]
+  },
+  "R22": {
+   "name": "sanction_amount_and_rate",
+   "docs": 34,
+   "pairs": 34,
+   "tp": 15,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.7961107336956521,
+    1.0
+   ]
+  },
+  "R23": {
+   "name": "sanction_terms_match_db",
+   "docs": 34,
+   "pairs": 34,
+   "tp": 11,
+   "fp": 1,
+   "fn": 4,
+   "precision": 0.9166666666666666,
+   "recall": 0.7333333333333333,
+   "f1": 0.8148148148148148,
+   "f1_ci": [
+    0.625,
+    0.9523809523809523
+   ],
+   "recall_ci": [
+    0.4804911034231324,
+    0.8910272389681718
+   ]
+  },
+  "R24": {
+   "name": "kfs_in_agreement",
+   "docs": 37,
+   "pairs": 37,
+   "tp": 14,
+   "fp": 0,
+   "fn": 1,
+   "precision": 1.0,
+   "recall": 0.9333333333333333,
+   "f1": 0.9655172413793104,
+   "f1_ci": [
+    0.8695652173913043,
+    1.0
+   ],
+   "recall_ci": [
+    0.7018292244757601,
+    0.9881334113938051
+   ]
+  },
+  "R25": {
+   "name": "changes_only_prospective",
+   "docs": 38,
+   "pairs": 38,
+   "tp": 15,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.7961107336956521,
+    1.0
+   ]
+  }
+ },
+ "false_positives": [
+  {
+   "doc_id": "syn_098",
+   "rule_id": "R05",
+   "note": "no schedule in the document",
+   "got": "violation",
+   "quote": "Your EMI dates will be visible in the app after the money is paid out",
+   "evidence": [
+    "Your EMI dates will be visible in the app after the money is paid out"
+   ],
+   "reason": "The KFS does not show the instalment amounts and due dates in a schedule format.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_098",
+   "rule_id": "R06",
+   "note": "",
+   "got": "violation",
+   "quote": "Your EMI dates will be visible in the app after the money is paid out",
+   "evidence": [
+    "Processing fee | INR 265 | Lender",
+    "Stamp duty | INR 100 | Third party"
+   ],
+   "reason": "The KFS lists processing fee (265) and stamp duty (100), but the loan record shows an additional GST on processing fee (47.70) which is missing from the KFS.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_100",
+   "rule_id": "R08",
+   "note": "",
+   "got": "violation",
+   "quote": "Verification charges | INR 499 | Lender",
+   "evidence": [
+    "Processing fee | INR 3,211 | Lender",
+    "Documentation charges | INR 250 | Lender",
+    "GST on processing fee | INR 577.98 | Third party",
+    "Stamp duty | INR 300 | Third party",
+    "Verification charges | INR 499 | Lender"
+   ],
+   "reason": "The KFS lists Verification charges, but this charge is not in the loan record.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_113",
+   "rule_id": "R06",
+   "note": "",
+   "got": "violation",
+   "quote": "Processing fee | INR 1,641 | Lender",
+   "evidence": [
+    "Processing fee | INR 1,641 | Lender",
+    "GST on processing fee | INR 295.38 | Third party",
+    "Stamp duty | INR 200 | Third party"
+   ],
+   "reason": "The KFS lists processing fee (1641) and GST (295.38) and Stamp duty (200), but misses the Credit report fee (99.00) stored in the loan record.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_125",
+   "rule_id": "R12",
+   "note": "no number of days in the document",
+   "got": "violation",
+   "quote": "Cooling-off: You can exit the loan early in the-off period, see the app for details",
+   "evidence": [
+    "Cooling-off: You can exit the loan early in the cooling-off period, see the app for details"
+   ],
+   "reason": "The KFS does not state the cooling-off period defined in the lender's policy (7 days).",
+   "error": null
+  },
+  {
+   "doc_id": "syn_129",
+   "rule_id": "R23",
+   "note": "no yearly rate in the document",
+   "got": "violation",
+   "quote": "sanctioned a loan of Rs. 24,000/- in your name",
+   "evidence": [
+    "We have approved your application and sanctioned a loan of Rs. 24,000/- in your name",
+    "On the loan, interest will be charged at a fixed rate of 2.48% for every month on the reducing balance"
+   ],
+   "reason": "The sanctioned amount (24,000) and the yearly interest rate (29.75%) in the record is not matched by the document's interest rate description.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_134",
+   "rule_id": "R06",
+   "note": "",
+   "got": "violation",
+   "quote": "Processing fee | ₹ 499",
+   "evidence": [
+    "1 | Processing fee | ₹ 499 |",
+    "2 | GST on processing fee | | ₹ 89.82"
+   ],
+   "reason": "The KFS lists processing fee (499) and GST (89.82), but misses the Credit report fee (50.00) from the loan record.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_134",
+   "rule_id": "R14",
+   "note": "phone or email is missing",
+   "got": "violation",
+   "quote": "Grievance redressal officer | Arunima Dugal",
+   "evidence": [
+    "Grievance redressal officer | Arunima Dugal"
+   ],
+   "reason": "The KFS grievance officer details (name only) do not match the stored contact details (phone and email).",
+   "error": null
+  },
+  {
+   "doc_id": "syn_138",
+   "rule_id": "R08",
+   "note": "",
+   "got": "violation",
+   "quote": "Late payment: INR 250 each time an EMI is late",
+   "evidence": [
+    "Processing fee | INR 6,399.94 | Lender",
+    "GST on processing fee | INR 906.66 | Third party",
+    "Stamp duty | INR 100 | Lender"
+   ],
+   "reason": "The KFS lists charges that are in the loan record, but it also lists 'Failed auto debit: INR 295' which is not in the loan record.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_157",
+   "rule_id": "R06",
+   "note": "",
+   "got": "violation",
+   "quote": "Processing fee | ₹ 2,248",
+   "evidence": [
+    "1 | Processing fee | ₹ 2,248 |",
+    "2 | GST on processing fee | | ₹ 404.64",
+    "3 | Stamp duty | | ₹ 200"
+   ],
+   "reason": "The KFS lists processing fee (2248) and GST (404.64) and Stamp duty (200), but misses the Credit report fee (99.00) stored in the record.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_158",
+   "rule_id": "R14",
+   "note": "phone or email is missing",
+   "got": "violation",
+   "quote": "Complaints: nodal grievance officer Aryan Maharaj",
+   "evidence": [
+    "Complaints: nodal grievance officer Aryan Maharaj"
+   ],
+   "reason": "The KFS grievance officer details (name only) do not match the stored details (name, phone, email).",
+   "error": null
+  },
+  {
+   "doc_id": "syn_161",
+   "rule_id": "R14",
+   "note": "phone or email is missing",
+   "got": "violation",
+   "quote": "Grievance redressal officer | Ayushman Chander",
+   "evidence": [
+    "Grievance redressal officer | Ayushman Chander"
+   ],
+   "reason": "The KFS grievance officer details (name only) do not match the stored contact details (phone and email).",
+   "error": null
+  },
+  {
+   "doc_id": "syn_166",
+   "rule_id": "R03",
+   "note": "no APR in the document",
+   "got": "violation",
+   "quote": "Interest rate | 30.50% yearly, does not change during the loan",
+   "evidence": [],
+   "reason": "The KFS does not explicitly state the APR percentage in the computation section, which is required.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_166",
+   "rule_id": "R14",
+   "note": "phone or email is missing",
+   "got": "violation",
+   "quote": "Complaints: nodal grievance officer Janya Gaba",
+   "evidence": [
+    "Complaints: nodal grievance officer Janya Gaba"
+   ],
+   "reason": "The KFS does not contain the lender's stored grievance officer contact details (phone and email).",
+   "error": null
+  },
+  {
+   "doc_id": "syn_169",
+   "rule_id": "R09",
+   "note": "",
+   "got": "violation",
+   "quote": "See articles 4 and 5",
+   "evidence": [
+    "On late payment of an EMI the Company charges penal interest of 24% p.a. on top of the agreed rate, on the overdue sum and for the period of delay"
+   ],
+   "reason": "The document refers to articles for penal charges instead of stating the amount and reason upfront in the summary box or agreement.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_174",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "7,455",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 10/03/2025 | 5,479 | 1,976 | 7,455"
+   ],
+   "reason": "The KFS instalment amount of 7,455 differs from the stored amount of 7,454.85 by 1.15, which exceeds the 1 rupee tolerance.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_177",
+   "rule_id": "R09",
+   "note": "",
+   "got": "violation",
+   "quote": "On late payment of an EMI the Company charges penal interest of 24% p.a. on top of the agreed rate",
+   "evidence": [
+    "On late payment of an EMI the Company charges penal interest of 24% p.a. on top of the agreed rate, on the overdue sum and for the period of delay"
+   ],
+   "reason": "The document specifies a penal interest rate of 24% p.a. on top of the agreed rate instead of a fixed charge or percentage of overdue amount.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_178",
+   "rule_id": "R10",
+   "note": "the document does not say what is charged",
+   "got": "violation",
+   "quote": "A change may also cover months that are already over and the difference is then added to the next EMI",
+   "evidence": [],
+   "reason": "The document allows retrospective changes to interest rates, which is a violation of RBI rules regarding prospective changes.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_184",
+   "rule_id": "R06",
+   "note": "",
+   "got": "violation",
+   "quote": "Processing fee | INR 199 | Lender",
+   "evidence": [
+    "Processing fee | INR 199 | Lender",
+    "GST on processing fee | INR 35.82 | Third party"
+   ],
+   "reason": "The KFS lists processing fee (199) and GST (35.82), but misses the stored Stamp duty (100.00).",
+   "error": null
+  },
+  {
+   "doc_id": "syn_186",
+   "rule_id": "R06",
+   "note": "",
+   "got": "violation",
+   "quote": "Processing fee | ₹ 500",
+   "evidence": [
+    "1 | Processing fee | ₹ 500 |",
+    "2 | GST on processing fee | | ₹ 90"
+   ],
+   "reason": "The KFS lists a processing fee of 500, but the stored record also has a Credit report fee of 99.00 which is missing from the KFS.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_189",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "Sr. No. | Due date | EMI | Principal | Interest\n1 | 25 Nov 2026 | 2,784.17 | 2,609.17 | 175\n2 | 25 Dec 2026 | 2,784.17 | 2,666.25 | 117.92",
+   "evidence": [
+    "Sr. No. | Due date | EMI | Principal | Interest"
+   ],
+   "reason": "The repayment schedule in the KFS only shows 2 instalments, but the loan record shows 3 instalments.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_189",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "EMI | INR 2,784.17 | Number of EMIs | 3",
+   "evidence": [
+    "Sr. No. | Due date | EMI | Principal | Interest",
+    "1 | 25 Nov 2026 | 2,784.17 | 2,609.17 | 175"
+   ],
+   "reason": "The KFS shows 2 instalments while the loan record shows 3 instalments.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_193",
+   "rule_id": "R17",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "By tapping Accept I confirm that I went through these key facts and understood them"
+   ],
+   "reason": "The KFS does not contain a sentence for the borrower to confirm they understood the contents.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_199",
+   "rule_id": "R06",
+   "note": "",
+   "got": "violation",
+   "quote": "Processing fee | INR 566 | Lender\nStamp duty | INR 500 | Third party",
+   "evidence": [
+    "Processing fee | INR 566 | Lender",
+    "Stamp duty | INR 500 | Third party"
+   ],
+   "reason": "The KFS lists processing fee (566) and stamp duty (500) which match the stored values, but it misses the GST on processing fee (101.88).",
+   "error": null
+  },
+  {
+   "doc_id": "syn_206",
+   "rule_id": "R09",
+   "note": "",
+   "got": "violation",
+   "quote": "On late payment of an EMI the Company charges penal interest of 4% p.a. on top of the agreed rate, on the overdue sum and for the period of delay",
+   "evidence": [
+    "On late payment of an EMI the Company charges penal interest of 4% p.a. on top of the agreed rate, on the overdue sum and for the period of delay"
+   ],
+   "reason": "The document states the penal charge as 4% p.a. on top of the agreed rate, which is a violation of the rule regarding penal interest vs penal charges.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_209",
+   "rule_id": "R10",
+   "note": "the document does not say what is charged",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Late payment of an EMI attracts penal charges as decided by the Company from time to time"
+   ],
+   "reason": "The document does not contain a Key Fact Statement (KFS) as a summary box or annex.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_213",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "Sr. No. | Due date | EMI | Principal | Interest",
+   "evidence": [
+    "Sr. No. | Due date | EMI | Principal | Interest"
+   ],
+   "reason": "The KFS provides a full repayment schedule with 35 rows shown, but the loan record has 36 instalments. However, the document ends at 35.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_213",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "EMI | INR 7,194.71",
+   "evidence": [
+    "Sr. No. | Due date | EMI | Principal | Interest",
+    "1 | 25 Aug 2025 | 7,194.71 | 3,553.04 | 3,641.67"
+   ],
+   "reason": "The KFS shows 35 instalments of 7,194.71, while the loan record has 36 instalments (the last one being 7,194.93). The KFS is missing the 36th instalment.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_221",
+   "rule_id": "R09",
+   "note": "",
+   "got": "violation",
+   "quote": "On late payment of an EMI the Company charges penal interest of 4% p.a. on top of the agreed rate, on the overdue sum and for the period of delay",
+   "evidence": [
+    "On late payment of an EMI the Company charges penal interest of 4% p.a. on top of the agreed rate, on the overdue sum and for the period of delay"
+   ],
+   "reason": "The document specifies a penal interest rate of 4% p.a. instead of a fixed penal charge, which violates the rule regarding the nature of penal charges.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_223",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "13,043.96",
+   "evidence": [
+    "Sr. No. | EMI | Principal | Interest",
+    "1 | 13,043.96 | 11,987.92 | 1,056.04"
+   ],
+   "reason": "The KFS shows 2 instalments of 13043.96, while the loan record shows 3 instalments (13043.96, 13043.96, 13043.98). The mismatch in number of instalments is a violation.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_227",
+   "rule_id": "R06",
+   "note": "",
+   "got": "violation",
+   "quote": "Processing fee | INR 889 | Lender\nStamp duty | INR 100 | Third party",
+   "evidence": [
+    "Processing fee | INR 889 | Lender",
+    "Stamp duty | INR 100 | Third party"
+   ],
+   "reason": "The KFS lists processing fee (889) and stamp duty (100), but misses the GST on processing fee (160.02) stored in the loan record.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_246",
+   "rule_id": "R17",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "By tapping Accept I confirm that I went through these key facts and understood them"
+   ],
+   "reason": "The KFS does not contain a sentence for the borrower to confirm they understood the contents.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_249",
+   "rule_id": "R08",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Processing fee | INR 2,323 | Lender",
+    "Credit insurance premium | INR 4,965 | Third party",
+    "GST on processing fee | INR 418.14 | Third party",
+    "Stamp duty | INR 100 | Third party",
+    "Account handling charges | INR 499 | Lender"
+   ],
+   "reason": "The KFS lists all charges, but the charge 'Account handling charges' is not in the loan record.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_267",
+   "rule_id": "R09",
+   "note": "",
+   "got": "violation",
+   "quote": "a return charge of ₹ 590 is payable",
+   "evidence": [
+    "On late payment of an EMI the Company charges penal interest of 2% p.a. on top of the agreed rate, on the overdue sum and for the period of delay"
+   ],
+   "reason": "The document mentions a return charge but does not specify the reason for the charge in the agreement text.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_271",
+   "rule_id": "R06",
+   "note": "",
+   "got": "violation",
+   "quote": "Processing fee | INR 499 | Lender\nStamp duty | INR 200 | Third party",
+   "evidence": [
+    "Processing fee | INR 499 | Lender",
+    "Stamp duty | INR 200 | Third party"
+   ],
+   "reason": "The KFS lists processing fee (499) and stamp duty (200), but misses the GST on processing fee (89.82) stored in the record.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_271",
+   "rule_id": "R14",
+   "note": "phone or email is missing",
+   "got": "violation",
+   "quote": "Complaints: nodal grievance officer Lajita Chatterjee",
+   "evidence": [
+    "Complaints: nodal grievance officer Lajita Chatterjee"
+   ],
+   "reason": "The KFS grievance officer details do not match the lender's stored ones (missing phone and email).",
+   "error": null
+  },
+  {
+   "doc_id": "syn_277",
+   "rule_id": "R14",
+   "note": "phone or email is missing",
+   "got": "violation",
+   "quote": "Grievance redressal officer | Tripti Yadav Tel. 1800 275 9751",
+   "evidence": [
+    "Grievance redressal officer | Tripti Yadav Tel. 1800 275 9751"
+   ],
+   "reason": "The grievance officer's phone number and email id in the KFS do not match the lender's stored ones (email is missing).",
+   "error": null
+  },
+  {
+   "doc_id": "syn_280",
+   "rule_id": "R09",
+   "note": "",
+   "got": "violation",
+   "quote": "On late payment of an EMI the Company charges penal interest of 4% p.a. on top of the agreed rate, on the overdue sum and for the period of delay",
+   "evidence": [
+    "On late payment of an EMI the Company charges penal interest of 4% p.a. on top of the agreed rate, on the overdue sum and for the period of delay"
+   ],
+   "reason": "The document states the penal charge as 4% p.a. on top of the agreed rate, which is a violation of the rule regarding penal interest vs penal charges.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_283",
+   "rule_id": "R06",
+   "note": "",
+   "got": "violation",
+   "quote": "Processing fee | ₹ 499\nCredit report fee | ₹ 50",
+   "evidence": [
+    "1 | Processing fee | ₹ 499 |",
+    "2 | Credit report fee | ₹ 50 |",
+    "3 | GST on processing fee | | ₹ 89.82"
+   ],
+   "reason": "The KFS lists processing fee (499) and credit report fee (50) which match the stored values, but it misses the Credit insurance premium (80.00).",
+   "error": null
+  },
+  {
+   "doc_id": "syn_291",
+   "rule_id": "R09",
+   "note": "",
+   "got": "violation",
+   "quote": "See articles 4 and 5",
+   "evidence": [
+    "On late payment of an EMI the Company charges penal interest of 2% p.a. on top of the agreed rate, on the overdue sum and for the period of delay"
+   ],
+   "reason": "The document does not explicitly state the amount or reason for penal charges in the summary box, only referring to articles.",
+   "error": null
+  }
+ ],
+ "false_negatives": [
+  {
+   "doc_id": "syn_094",
+   "rule_id": "R05",
+   "note": "changed_row",
+   "got": "compliant",
+   "quote": "24 | 10 Jan 2027 | 5,624.93 | 5,479.94 | 144.99",
+   "evidence": [
+    "7 | 10 Aug 2025 | 5,374.94 | 3,515.39 | 2,109.55"
+   ],
+   "reason": "The KFS schedule matches the stored schedule, with all instalment amounts within 1 rupee tolerance.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_094",
+   "rule_id": "R07",
+   "note": "in_own_column",
+   "got": "not_enough_information",
+   "quote": "GST on processing fee | INR 688.32 | Lender",
+   "evidence": [
+    "GST on processing fee | INR 688.32 | Lender"
+   ],
+   "reason": "The KFS does not explicitly separate third-party charges from NBFC's own fees in the format required by row 8B, but it lists them. However, the rule requires separation in KFS part 1, row 8B.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_095",
+   "rule_id": "R07",
+   "note": "in_own_column",
+   "got": "compliant",
+   "quote": "Payable to the lender (A) | Payable to a third party through the lender (B)",
+   "evidence": [
+    "2 | GST on processing fee | ₹ 40.14 |"
+   ],
+   "reason": "The KFS separates fees payable to the lender (Processing fee) from those payable to a third party (GST).",
+   "error": null
+  },
+  {
+   "doc_id": "syn_096",
+   "rule_id": "R03",
+   "note": "wrong_apr",
+   "got": "compliant",
+   "quote": "Annual Percentage Rate | 27.98%",
+   "evidence": [
+    "Annual Percentage Rate | 27.98%"
+   ],
+   "reason": "The computed APR (27.98%) matches the KFS APR (27.98%) within the allowed tolerance.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_096",
+   "rule_id": "R06",
+   "note": "extra_charge",
+   "got": "compliant",
+   "quote": "Processing fee | INR 999 | Lender",
+   "evidence": [
+    "Verification charges | INR 99 | Lender"
+   ],
+   "reason": "The fees in the KFS match the stored processing fee and other charges.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_096",
+   "rule_id": "R20",
+   "note": "charge_on_floating",
+   "got": "compliant",
+   "quote": "Interest rate | 24.00% yearly, floating",
+   "evidence": [
+    "Interest rate | 24.00% yearly, floating",
+    "Prepayment: 4% of the remaining principal if you prepay in full"
+   ],
+   "reason": "The loan is a floating rate loan, so the rule for fixed rate loans does not apply.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_096",
+   "rule_id": "R21",
+   "note": "wrong_amount",
+   "got": "compliant",
+   "quote": "Loan amount | INR 97,000 | Loan term | 18 months",
+   "evidence": [
+    "Loan amount | INR 97,000"
+   ],
+   "reason": "The KFS values for sanctioned amount, loan term, and interest rate match the stored ones.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_097",
+   "rule_id": "R07",
+   "note": "in_own_column",
+   "got": "compliant",
+   "quote": "Payable to the lender (A) | ₹ 1,335\nPayable to a third party through the lender (B) | ₹ 240.30",
+   "evidence": [
+    "2 | GST on processing fee | ₹ 240.30 |"
+   ],
+   "reason": "The KFS shows third-party charges (GST) separately from lender fees.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_098",
+   "rule_id": "R21",
+   "note": "wrong_tenure",
+   "got": "compliant",
+   "quote": "Loan amount | INR 16,000 | Loan term | 7 months",
+   "evidence": [
+    "Loan term | 7 months"
+   ],
+   "reason": "The KFS values for loan amount (16,000), term (7 months), and interest rate (34.50%) match the stored ones.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_099",
+   "rule_id": "R03",
+   "note": "wrong_apr",
+   "got": "compliant",
+   "quote": "APR (Annual Percentage Rate) | 80.02 %",
+   "evidence": [
+    "APR (Annual Percentage Rate) | 80.02 %"
+   ],
+   "reason": "The computed APR (80.02%) matches the KFS APR (80.02%).",
+   "error": null
+  },
+  {
+   "doc_id": "syn_100",
+   "rule_id": "R17",
+   "note": "sign_only",
+   "got": "compliant",
+   "quote": "Accepted electronically",
+   "evidence": [
+    "Accepted electronically"
+   ],
+   "reason": "The KFS includes a statement indicating the acceptance of the terms.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_106",
+   "rule_id": "R11",
+   "note": "vague",
+   "got": null,
+   "quote": "",
+   "evidence": [
+    "Look-up (cooling-off) period | Available as decided by the lender from time to time"
+   ],
+   "reason": "",
+   "error": "invalid json twice: this rule was left out"
+  },
+  {
+   "doc_id": "syn_106",
+   "rule_id": "R21",
+   "note": "wrong_amount",
+   "got": "compliant",
+   "quote": "Loan amount sanctioned | ₹ 6,000",
+   "evidence": [
+    "Loan amount sanctioned | ₹ 6,000"
+   ],
+   "reason": "The KFS sanctioned amount (6000), term (2 months), and rate (26%) match the stored values.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_111",
+   "rule_id": "R17",
+   "note": "sign_only",
+   "got": "compliant",
+   "quote": "Borrower's signature and date Place: Date: Signature:",
+   "evidence": [
+    "Borrower's signature and date"
+   ],
+   "reason": "The KFS includes a place for the borrower to confirm understanding.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_113",
+   "rule_id": "R21",
+   "note": "wrong_rate",
+   "got": "compliant",
+   "quote": "Interest rate | 18.25% yearly, does not change during the loan",
+   "evidence": [
+    "Interest rate | 18.25% yearly, does not change during the loan"
+   ],
+   "reason": "The KFS values for sanctioned amount (82000), loan term (24 months), and interest rate (18.25%) match the stored values.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_114",
+   "rule_id": "R03",
+   "note": "wrong_apr",
+   "got": "compliant",
+   "quote": "APR (IRR method, reducing balance) | 15.06 %",
+   "evidence": [
+    "APR (Annual Percentage Rate) | 15.06 %"
+   ],
+   "reason": "The computed APR (15.06%) matches the KFS APR (15.06%).",
+   "error": null
+  },
+  {
+   "doc_id": "syn_116",
+   "rule_id": "R07",
+   "note": "in_own_column",
+   "got": "compliant",
+   "quote": "Payable to the lender (A) | ₹ 499",
+   "evidence": [
+    "2 | GST on processing fee | ₹ 89.82 |"
+   ],
+   "reason": "The KFS shows third-party charges (GST) separately from the lender's fees.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_122",
+   "rule_id": "R09",
+   "note": "missing",
+   "got": "compliant",
+   "quote": "Failed auto debit: INR 295",
+   "evidence": [],
+   "reason": "The KFS states the amount and reason for the penal charge (Failed auto debit).",
+   "error": null
+  },
+  {
+   "doc_id": "syn_125",
+   "rule_id": "R03",
+   "note": "wrong_apr",
+   "got": "compliant",
+   "quote": "Annual Percentage Rate | 36.45%",
+   "evidence": [
+    "Annual Percentage Rate | 36.45%"
+   ],
+   "reason": "The APR of 36.45% matches the computed APR (36.45%) based on the principal, fees, and repayment schedule.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_125",
+   "rule_id": "R05",
+   "note": "changed_row",
+   "got": "compliant",
+   "quote": "1 | 21 May 2026 | 4,769.49 | 4,313.86 | 455.63\n2 | 21 Jun 2026 | 4,719.49 | 4,386.66 | 382.83\n3 | 21 Jul 2026 | 4,769.49 | 4,460.69 | 308.80\n4 | 21 Aug 2026 | 4,769.49 | 4,535.96 | 233.53\n5 | 21 Sep 2026 | 4,769.49 | 4,612.50 | 156.99\n6 | 21 Oct 2026 | 4,690.48 | 4,690.33 | 79.15",
+   "evidence": [
+    "2 | 21 Jun 2026 | 4,719.49 | 4,386.66 | 382.83"
+   ],
+   "reason": "The KFS schedule matches the stored schedule (all amounts within 1 rupee tolerance).",
+   "error": null
+  },
+  {
+   "doc_id": "syn_126",
+   "rule_id": "R05",
+   "note": "changed_row",
+   "got": "compliant",
+   "quote": "1 | 02/01/2026 | 12,917 | 16,496 | 29,413",
+   "evidence": [
+    "17 | 02/05/2027 | 16,994 | 12,420 | 29,163"
+   ],
+   "reason": "The KFS instalment amounts (mostly 29413) differ from the stored amounts (29413.14) by less than 1 rupee.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_133",
+   "rule_id": "R05",
+   "note": "changed_row",
+   "got": "compliant",
+   "quote": "24 | 15 Dec 2026 | 822.88 | 799.24 | 23.64",
+   "evidence": [
+    "4 | 15 Apr 2025 | 722.96 | 446.16 | 376.80"
+   ],
+   "reason": "The KFS schedule matches the loan record's 24 instalments with amounts within 1 rupee tolerance.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_133",
+   "rule_id": "R17",
+   "note": "sign_only",
+   "got": "compliant",
+   "quote": "Accepted electronically",
+   "evidence": [
+    "Accepted electronically"
+   ],
+   "reason": "The KFS includes a statement indicating acceptance, providing a place for the borrower to confirm understanding.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_134",
+   "rule_id": "R20",
+   "note": "charge_on_floating",
+   "got": "compliant",
+   "quote": "Rate of interest | 29.25% p.a. (floating rate, linked to the lender's reference rate)",
+   "evidence": [
+    "Rate of interest | 29.25% p.a. (floating rate, linked to the lender's reference rate)",
+    "Pre-closure or part payment | 4% on the outstanding principal, plus taxes"
+   ],
+   "reason": "The loan is a floating rate loan, so the rule for fixed rate loans does not apply.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_138",
+   "rule_id": "R07",
+   "note": "in_own_column",
+   "got": "compliant",
+   "quote": "GST on processing fee | INR 906.66 | Third party",
+   "evidence": [
+    "Stamp duty | INR 100 | Lender"
+   ],
+   "reason": "The KFS shows third-party charges (GST and Stamp duty) separately from the NBFC's own fees.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_142",
+   "rule_id": "R07",
+   "note": "in_own_column",
+   "got": "compliant",
+   "quote": "GST on processing fee | INR 4,786.20 | Third party",
+   "evidence": [
+    "Stamp duty | INR 500 | Lender"
+   ],
+   "reason": "The KFS shows third-party charges (GST and Stamp duty) separately from the lender's fees.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_142",
+   "rule_id": "R14",
+   "note": "wrong_email",
+   "got": "compliant",
+   "quote": "nodal grievance officer Hemangini Lalla, call 1800-314-5374, write to care@suryodaya.example",
+   "evidence": [
+    "Complaints: nodal grievance officer Hemangini Lalla, call 1800-314-5374, write to care@suryodaya.example"
+   ],
+   "reason": "The grievance officer's contact details in the KFS match the lender's stored details.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_142",
+   "rule_id": "R21",
+   "note": "wrong_rate",
+   "got": "compliant",
+   "quote": "Loan amount | INR 11,03,000 | Loan term | 48 months | Interest rate | 10.50% yearly, floating",
+   "evidence": [
+    "Interest rate | 10.50% yearly, floating"
+   ],
+   "reason": "The sanctioned amount, loan term, and interest rate in the KFS match the stored values in the loan record.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_148",
+   "rule_id": "R05",
+   "note": "changed_row",
+   "got": "compliant",
+   "quote": "EMI | INR 579.77",
+   "evidence": [
+    "4 | 10 Jan 2027 | 1,079.77 | 470.23 | 109.54"
+   ],
+   "reason": "The KFS schedule matches the stored schedule in terms of number of instalments and amounts (within 1 rupee tolerance).",
+   "error": null
+  },
+  {
+   "doc_id": "syn_152",
+   "rule_id": "R14",
+   "note": "wrong_email",
+   "got": "compliant",
+   "quote": "Complaints: nodal grievance officer Gagan Sami, call 1800-263-7924, write to help@ambar.example",
+   "evidence": [
+    "Complaints: nodal grievance officer Gagan Sami, call 1800-263-7924, write to help@ambar.example"
+   ],
+   "reason": "The grievance officer's contact details in the KFS match the lender's stored ones (1800-263-7924, help@ambar.example).",
+   "error": null
+  },
+  {
+   "doc_id": "syn_153",
+   "rule_id": "R02",
+   "note": "no_sheet",
+   "got": "compliant",
+   "quote": "APR (Annual Percentage Rate) | 50.72 %",
+   "evidence": [
+    "APR (Annual Percentage Rate) | 50.72 %"
+   ],
+   "reason": "The KFS shows the APR as a percentage and includes the necessary components.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_156",
+   "rule_id": "R05",
+   "note": "changed_row",
+   "got": "compliant",
+   "quote": "26,574.71",
+   "evidence": [
+    "18 | 07 Mar 2028 | 26,674.71 | 19,871.34 | 6,703.37"
+   ],
+   "reason": "The KFS schedule matches the stored schedule, with all instalments being 26,574.71 except for the last one which is 26,574.76 (difference of 0.05 is within 1 rupee tolerance).",
+   "error": null
+  },
+  {
+   "doc_id": "syn_157",
+   "rule_id": "R05",
+   "note": "changed_row",
+   "got": "compliant",
+   "quote": "1 | 13/11/2026 | 32,235 | 2,331 | 34,566",
+   "evidence": [
+    "3 | 13/01/2027 | 33,771 | 795 | 34,316"
+   ],
+   "reason": "The KFS instalment amounts (34566, 34566, 34316) are within 1 rupee of the stored amounts (34565.80, 34565.80, 34565.81).",
+   "error": null
+  },
+  {
+   "doc_id": "syn_160",
+   "rule_id": "R18",
+   "note": "missing",
+   "got": "not_enough_information",
+   "quote": "",
+   "evidence": [],
+   "reason": "The document does not mention pre-payment or foreclosure charges.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_161",
+   "rule_id": "R04",
+   "note": "no_dates",
+   "got": "compliant",
+   "quote": "Instalment no. | Principal component | Interest component | EPI",
+   "evidence": [
+    "Instalment no. | Principal component | Interest component | EPI"
+   ],
+   "reason": "The KFS provides a full amortisation schedule with 18 rows, one for each instalment.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_161",
+   "rule_id": "R09",
+   "note": "missing",
+   "got": "not_enough_information",
+   "quote": "Pre-closure or part payment | 2% on the outstanding principal, plus taxes",
+   "evidence": [],
+   "reason": "The KFS discloses the amount/rate of pre-closure charges, but does not explicitly state the amount/rate of penal charges for default.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_166",
+   "rule_id": "R02",
+   "note": "no_apr",
+   "got": "compliant",
+   "quote": "The maths behind the yearly cost",
+   "evidence": [],
+   "reason": "The KFS includes the loan amount, fees, net disbursed amount, total interest, and APR computation components.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_166",
+   "rule_id": "R04",
+   "note": "no_dates",
+   "got": "compliant",
+   "quote": "1 | 19,623.49 | 18,200.16 | 1,423.33",
+   "evidence": [
+    "Sr. No. | EMI | Principal | Interest"
+   ],
+   "reason": "The KFS provides a full repayment schedule with one row per instalment.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_172",
+   "rule_id": "R21",
+   "note": "wrong_amount",
+   "got": "compliant",
+   "quote": "Loan amount sanctioned | ₹ 6,000",
+   "evidence": [
+    "Loan amount sanctioned | ₹ 6,000"
+   ],
+   "reason": "The KFS sanctioned amount (6000), term (3 months), and interest rate (35.75%) match the stored values.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_173",
+   "rule_id": "R03",
+   "note": "wrong_apr",
+   "got": "compliant",
+   "quote": "Annual Percentage Rate | 75.69%",
+   "evidence": [
+    "Annual Percentage Rate | 75.69%"
+   ],
+   "reason": "The computed APR (IRR on 7316.18 net disbursed amount with 3 instalments of 2824.85/2824.85/2824.83) is approximately 75.69%, which matches the KFS.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_175",
+   "rule_id": "R03",
+   "note": "wrong_apr",
+   "got": "compliant",
+   "quote": "Annual Percentage Rate | 57.14%",
+   "evidence": [
+    "Annual Percentage Rate | 57.14%"
+   ],
+   "reason": "The APR of 57.14% matches the calculated IRR on the net disbursed amount of 8638.04 with the given repayment schedule.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_178",
+   "rule_id": "R09",
+   "note": "missing",
+   "got": "not_enough_information",
+   "quote": "If a debit fails, a return charge of ₹ 590 is payable",
+   "evidence": [],
+   "reason": "The document states a return charge of 590 for failed debits, but does not specify penal charges for other defaults.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_179",
+   "rule_id": "R04",
+   "note": "no_dates",
+   "got": "compliant",
+   "quote": "Sr. No. | EMI | Principal | Interest\n1 | 14,569.61 | 13,720.86 | 848.75\n2 | 14,569.61 | 13,998.14 | 571.47\n3 | 14,569.60 | 14,281 | 288.60",
+   "evidence": [
+    "Sr. No. | EMI | Principal | Interest"
+   ],
+   "reason": "The KFS provides a full amortisation schedule with one row per instalment.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_179",
+   "rule_id": "R07",
+   "note": "in_own_column",
+   "got": "compliant",
+   "quote": "GST on processing fee | INR 131.94 | Third party\nStamp duty | 100 | Lender",
+   "evidence": [
+    "Stamp duty | INR 100 | Lender"
+   ],
+   "reason": "The KFS shows third-party charges (GST) separately from the lender's own fees.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_180",
+   "rule_id": "R03",
+   "note": "wrong_apr",
+   "got": "compliant",
+   "quote": "APR (IRR method, reducing balance) | 15.00 %",
+   "evidence": [
+    "APR (Annual Percentage Rate) | 15.00 %"
+   ],
+   "reason": "The computed APR (15.00%) matches the KFS APR (15.00%) within the allowed tolerance.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_184",
+   "rule_id": "R03",
+   "note": "wrong_apr",
+   "got": "compliant",
+   "quote": "Annual Percentage Rate | 69.33%",
+   "evidence": [
+    "Annual Percentage Rate | 69.33%"
+   ],
+   "reason": "The computed APR (69.33%) matches the KFS APR (69.33%).",
+   "error": null
+  },
+  {
+   "doc_id": "syn_185",
+   "rule_id": "R09",
+   "note": "missing",
+   "got": "compliant",
+   "quote": "If a debit fails, a return charge of ₹ 590 is payable",
+   "evidence": [],
+   "reason": "The document states the return charge of ₹ 590 for failed debits.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_190",
+   "rule_id": "R23",
+   "note": "wrong_rate",
+   "got": "not_enough_information",
+   "quote": "sanctioned a loan of Rs. 23,000/- in your name",
+   "evidence": [
+    "On the loan, interest will be charged at a floating rate, at present 35.25% p.a., on the reducing balance"
+   ],
+   "reason": "The document states 23,000 and 35.25% p.a., which matches the loan record.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_194",
+   "rule_id": "R13",
+   "note": "name_only",
+   "got": null,
+   "quote": "",
+   "evidence": [
+    "Grievance redressal officer | Aryan Maharaj"
+   ],
+   "reason": "",
+   "error": "invalid json twice: this rule was left out"
+  },
+  {
+   "doc_id": "syn_197",
+   "rule_id": "R16",
+   "note": "missing",
+   "got": "not_enough_information",
+   "quote": "Yashodhan Finance Limited",
+   "evidence": [],
+   "reason": "The KFS does not state a unique loan proposal or account number.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_197",
+   "rule_id": "R17",
+   "note": "missing",
+   "got": "compliant",
+   "quote": "Place: Date: Signature: \n\n ____________ \n\n ____________ \n\n ____________",
+   "evidence": [],
+   "reason": "The KFS provides a place for the borrower to acknowledge understanding of the contents.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_199",
+   "rule_id": "R09",
+   "note": "missing",
+   "got": "compliant",
+   "quote": "Failed auto debit: INR 500",
+   "evidence": [],
+   "reason": "The KFS states the amount for failed auto debit (500) but does not specify what it is for.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_205",
+   "rule_id": "R01",
+   "note": "missing",
+   "got": null,
+   "quote": "",
+   "evidence": [],
+   "reason": "",
+   "error": "gemma-4-26b-a4b-it gave invalid json twice: 1 validation error for Many\nresults.4.quote\n  String should have at most 400 characters [type=string_too_long, input_value='1 | 28 Sep 2025 | 7,911.....26 | 7,741.91 | 169.35', input_type=str]\n    For further information visit https://errors.pydantic.dev/2"
+  },
+  {
+   "doc_id": "syn_205",
+   "rule_id": "R12",
+   "note": "changed_days",
+   "got": null,
+   "quote": "",
+   "evidence": [
+    "Cooling-off: You can exit the loan within 2 days. You only return the principal and the proportionate APR, there is no penalty"
+   ],
+   "reason": "",
+   "error": "gemma-4-26b-a4b-it gave invalid json twice: 1 validation error for Many\nresults.4.quote\n  String should have at most 400 characters [type=string_too_long, input_value='1 | 28 Sep 2025 | 7,911.....26 | 7,741.91 | 169.35', input_type=str]\n    For further information visit https://errors.pydantic.dev/2"
+  },
+  {
+   "doc_id": "syn_205",
+   "rule_id": "R14",
+   "note": "wrong_email",
+   "got": null,
+   "quote": "",
+   "evidence": [
+    "Complaints: nodal grievance officer Saumya Mall, call 1800-487-2291, write to help@saralpath.example"
+   ],
+   "reason": "",
+   "error": "gemma-4-26b-a4b-it gave invalid json twice: 1 validation error for Many\nresults.4.quote\n  String should have at most 400 characters [type=string_too_long, input_value='1 | 28 Sep 2025 | 7,911.....26 | 7,741.91 | 169.35', input_type=str]\n    For further information visit https://errors.pydantic.dev/2"
+  },
+  {
+   "doc_id": "syn_207",
+   "rule_id": "R03",
+   "note": "wrong_apr",
+   "got": "compliant",
+   "quote": "APR (IRR method, reducing balance) | 31.24 %",
+   "evidence": [
+    "APR (Annual Percentage Rate) | 31.24 %"
+   ],
+   "reason": "The computed APR (IRR on 9211.18 for 24 instalments of 516.32) is approximately 31.24%, which matches the KFS.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_207",
+   "rule_id": "R13",
+   "note": "phone_only",
+   "got": "not_enough_information",
+   "quote": "Grievance redressal officer | Ayushman Chander Tel. 1800 320 6514",
+   "evidence": [
+    "Grievance redressal officer | Ayushman Chander Tel. 1800 320 6514"
+   ],
+   "reason": "The KFS provides the nodal grievance officer's contact details (phone number), but the email id is missing.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_209",
+   "rule_id": "R24",
+   "note": "missing",
+   "got": null,
+   "quote": "",
+   "evidence": [],
+   "reason": "",
+   "error": "invalid json twice: this rule was left out"
+  },
+  {
+   "doc_id": "syn_216",
+   "rule_id": "R06",
+   "note": "extra_charge",
+   "got": "compliant",
+   "quote": "Processing fee | INR 3,029 | Lender",
+   "evidence": [
+    "Platform fee | INR 199 | Lender"
+   ],
+   "reason": "All fees in the KFS (Processing fee, Credit insurance, Credit report fee, GST, Stamp duty, Platform fee) match the stored amounts.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_218",
+   "rule_id": "R23",
+   "note": "wrong_amount",
+   "got": "not_enough_information",
+   "quote": "We have approved your application and sanctioned a loan of Rs. 1,22,000/- in your name",
+   "evidence": [
+    "We have approved your application and sanctioned a loan of Rs. 1,22,000/- in your name"
+   ],
+   "reason": "The sanctioned amount in the document (1,22,000) and the yearly interest rate (24.000) in the loan record are different from the values in the document.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_219",
+   "rule_id": "R03",
+   "note": "wrong_apr",
+   "got": "compliant",
+   "quote": "Annual Percentage Rate | 10.17%",
+   "evidence": [
+    "Annual Percentage Rate | 10.17%"
+   ],
+   "reason": "The computed APR (10.17%) matches the KFS stated APR (10.17%) within the allowed tolerance.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_219",
+   "rule_id": "R05",
+   "note": "changed_row",
+   "got": "compliant",
+   "quote": "48 | 14 May 2029 | 9,835.32 | 9,741.96 | 93.36",
+   "evidence": [
+    "11 | 14 Apr 2026 | 9,785.56 | 6,845.37 | 2,990.19"
+   ],
+   "reason": "The KFS schedule matches the stored schedule in terms of number of instalments and amounts.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_219",
+   "rule_id": "R16",
+   "note": "missing",
+   "got": "not_enough_information",
+   "quote": "Key Facts Statement, issued on 11 May 2025 for Lekha Bava",
+   "evidence": [],
+   "reason": "The KFS does not explicitly state a unique loan proposal or account number.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_221",
+   "rule_id": "R18",
+   "note": "missing",
+   "got": "not_enough_information",
+   "quote": "",
+   "evidence": [],
+   "reason": "The document does not state whether pre-payment or foreclosure charges apply or not.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_223",
+   "rule_id": "R17",
+   "note": "sign_only",
+   "got": "compliant",
+   "quote": "Accepted electronically",
+   "evidence": [
+    "Accepted electronically"
+   ],
+   "reason": "The KFS includes a sentence indicating acceptance/understanding of the contents.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_224",
+   "rule_id": "R03",
+   "note": "wrong_apr",
+   "got": "compliant",
+   "quote": "APR (IRR method, reducing balance) | 19.36 %",
+   "evidence": [
+    "APR (Annual Percentage Rate) | 19.36 %"
+   ],
+   "reason": "The computed APR (19.36%) matches the KFS APR (19.36%) within the allowed tolerance.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_224",
+   "rule_id": "R17",
+   "note": "missing",
+   "got": "compliant",
+   "quote": "Place: Date: Signature:",
+   "evidence": [],
+   "reason": "The KFS includes a place for the borrower to sign/accept, indicating an acknowledgement of understanding.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_227",
+   "rule_id": "R03",
+   "note": "wrong_apr",
+   "got": "compliant",
+   "quote": "Annual Percentage Rate | 57.48%",
+   "evidence": [
+    "Annual Percentage Rate | 57.48%"
+   ],
+   "reason": "The APR of 57.48% matches the computed APR (IRR on 32011 net disbursed, 2 payments of 17043.36) which is 57.48%.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_229",
+   "rule_id": "R17",
+   "note": "sign_only",
+   "got": "compliant",
+   "quote": "Borrower's signature and date Place: Date: Signature:",
+   "evidence": [
+    "Borrower's signature and date"
+   ],
+   "reason": "The KFS includes a section for the borrower to sign and acknowledge understanding.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_230",
+   "rule_id": "R02",
+   "note": "no_sheet",
+   "got": "compliant",
+   "quote": "Annual Percentage Rate | 39.56%",
+   "evidence": [
+    "Annual Percentage Rate | 39.56%"
+   ],
+   "reason": "The KFS shows the APR as a percentage and includes the necessary computation components.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_230",
+   "rule_id": "R15",
+   "note": "only_other",
+   "got": "compliant",
+   "quote": "Your lender: Trivikram Capital Private Limited",
+   "evidence": [
+    "Your lender: Trivikram Capital Private Limited"
+   ],
+   "reason": "The KFS is issued in the name of the lender Trivikram Capital Private Limited, not the LSP.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_233",
+   "rule_id": "R17",
+   "note": "sign_only",
+   "got": "compliant",
+   "quote": "Accepted electronically",
+   "evidence": [
+    "Accepted electronically"
+   ],
+   "reason": "The KFS includes an acknowledgement of acceptance.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_238",
+   "rule_id": "R04",
+   "note": "no_dates",
+   "got": "compliant",
+   "quote": "Sr. No. | EMI | Principal | Interest\n1 | 18,615.42 | 17,797.92 | 817.50\n2 | 18,615.42 | 18,202.08 | 413.34",
+   "evidence": [
+    "Sr. No. | EMI | Principal | Interest"
+   ],
+   "reason": "The KFS provides a full repayment schedule with one row per installment.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_241",
+   "rule_id": "R14",
+   "note": "wrong_phone",
+   "got": "compliant",
+   "quote": "Grievance redressal officer | Aryan Maharaj Tel. 1800 833 5023 grievance@jaldhara.example",
+   "evidence": [
+    "Grievance redressal officer | Aryan Maharaj Tel. 1800 833 5023 grievance@jaldhara.example"
+   ],
+   "reason": "The grievance officer's contact details in the KFS match the stored grievance officer details.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_242",
+   "rule_id": "R02",
+   "note": "no_sheet",
+   "got": "compliant",
+   "quote": "Annual Percentage Rate | 37.88%",
+   "evidence": [
+    "Annual Percentage Rate | 37.88%"
+   ],
+   "reason": "The KFS shows the APR as a percentage and includes the necessary components for computation.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_242",
+   "rule_id": "R13",
+   "note": "phone_only",
+   "got": "not_enough_information",
+   "quote": "Complaints: nodal grievance officer Aryan Maharaj, call 1800-833-9928",
+   "evidence": [
+    "Complaints: nodal grievance officer Aryan Maharaj, call 1800-833-9928"
+   ],
+   "reason": "The KFS provides the nodal grievance officer's name and phone number, but the email id is missing.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_246",
+   "rule_id": "R03",
+   "note": "wrong_apr",
+   "got": "compliant",
+   "quote": "Annual Percentage Rate | 73.08%",
+   "evidence": [
+    "Annual Percentage Rate | 73.08%"
+   ],
+   "reason": "The computed APR (73.08%) matches the KFS APR (73.08%) within the allowed tolerance.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_247",
+   "rule_id": "R04",
+   "note": "no_dates",
+   "got": "compliant",
+   "quote": "Instalment no. | 1 | 3,806 | 1,413 | 5,219",
+   "evidence": [
+    "Instalment no. | Principal component | Interest component | EPI"
+   ],
+   "reason": "The KFS provides a full amortisation schedule with 12 instalments.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_247",
+   "rule_id": "R17",
+   "note": "sign_only",
+   "got": "compliant",
+   "quote": "Borrower's signature and date",
+   "evidence": [
+    "Borrower's signature and date"
+   ],
+   "reason": "The KFS includes a section for the borrower to sign and acknowledge understanding.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_249",
+   "rule_id": "R06",
+   "note": "extra_charge",
+   "got": "compliant",
+   "quote": "Processing fee | INR 2,323 | Lender",
+   "evidence": [
+    "Account handling charges | INR 499 | Lender"
+   ],
+   "reason": "The KFS lists all fees and charges (processing fee, credit insurance, GST, stamp duty, account handling) that match the stored values.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_249",
+   "rule_id": "R17",
+   "note": "sign_only",
+   "got": "compliant",
+   "quote": "Accepted electronically",
+   "evidence": [
+    "Accepted electronically"
+   ],
+   "reason": "The KFS includes a statement indicating the acceptance of the contents.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_250",
+   "rule_id": "R07",
+   "note": "in_own_column",
+   "got": "compliant",
+   "quote": "Payable to the lender (A) | Payable to a third party through the lender (B)",
+   "evidence": [
+    "2 | Credit insurance premium | ₹ 315 |",
+    "3 | GST on processing fee | ₹ 101.52 |",
+    "4 | Stamp duty | ₹ 200 |"
+   ],
+   "reason": "The KFS separates NBFC fees (Processing fee) from third-party charges (Insurance, GST, Stamp duty) in section B.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_255",
+   "rule_id": "R17",
+   "note": "sign_only",
+   "got": "compliant",
+   "quote": "Borrower's signature and date Place: Date: Signature:",
+   "evidence": [
+    "Borrower's signature and date"
+   ],
+   "reason": "The KFS includes a place for the borrower to confirm understanding via signature.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_255",
+   "rule_id": "R21",
+   "note": "wrong_amount",
+   "got": "compliant",
+   "quote": "Loan amount sanctioned | ₹ 1,58,000",
+   "evidence": [
+    "Loan amount sanctioned | ₹ 1,58,000"
+   ],
+   "reason": "The KFS values for sanctioned amount (1,58,000), tenure (9 months), and interest rate (30.00%) match the stored ones.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_259",
+   "rule_id": "R17",
+   "note": "sign_only",
+   "got": "compliant",
+   "quote": "Accepted electronically",
+   "evidence": [
+    "Accepted electronically"
+   ],
+   "reason": "The KFS includes a sentence indicating the borrower's acceptance/understanding.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_262",
+   "rule_id": "R02",
+   "note": "no_sheet",
+   "got": "compliant",
+   "quote": "Annual Percentage Rate | 113.78%",
+   "evidence": [
+    "Annual Percentage Rate | 113.78%"
+   ],
+   "reason": "The KFS shows the APR as a percentage and includes the necessary components like loan amount, fees, and net disbursed amount.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_263",
+   "rule_id": "R03",
+   "note": "wrong_apr",
+   "got": "compliant",
+   "quote": "APR (IRR method, reducing balance) | 43.27 %",
+   "evidence": [
+    "APR (Annual Percentage Rate) | 43.27 %"
+   ],
+   "reason": "The computed APR from the loan record (principal 145000, fees 5202.32, installments 50095.91, 50095.91, 50095.90) is approximately 43.27%, which is within the 0.05% tolerance.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_265",
+   "rule_id": "R16",
+   "note": "missing",
+   "got": "not_enough_information",
+   "quote": "Key Facts Statement, issued on 20 Apr 2026 for Darpan Kuruvilla",
+   "evidence": [],
+   "reason": "The KFS does not carry its own loan proposal or account number.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_272",
+   "rule_id": "R15",
+   "note": "only_other",
+   "got": "compliant",
+   "quote": "Navrangi Fincorp Private Limited",
+   "evidence": [
+    "Navrangi Fincorp Private Limited"
+   ],
+   "reason": "The KFS is issued in the name of the NBFC (Navrangi Fincorp Private Limited), not the LSP.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_274",
+   "rule_id": "R02",
+   "note": "no_apr",
+   "got": "not_enough_information",
+   "quote": "The maths behind the yearly cost\n\nLoan amount | INR 46,000\nAll charges payable at the start | INR 1,805.98\nNet disbursed amount (what you receive) | INR 44,194.02\nTotal interest | INR 2,435.85",
+   "evidence": [],
+   "reason": "The KFS includes the APR computation components: loan amount, fees, net disbursed amount, total interest, and APR (though APR percentage is missing in the text block, the rule requires it).",
+   "error": null
+  },
+  {
+   "doc_id": "syn_276",
+   "rule_id": "R02",
+   "note": "no_apr",
+   "got": null,
+   "quote": "",
+   "evidence": [],
+   "reason": "",
+   "error": "answer was cut at 5000 tokens, raise max_tokens"
+  },
+  {
+   "doc_id": "syn_276",
+   "rule_id": "R08",
+   "note": "hidden Credit insurance premium",
+   "got": null,
+   "quote": "",
+   "evidence": [],
+   "reason": "",
+   "error": "answer was cut at 5000 tokens, raise max_tokens"
+  },
+  {
+   "doc_id": "syn_276",
+   "rule_id": "R11",
+   "note": "vague",
+   "got": null,
+   "quote": "",
+   "evidence": [
+    "Cooling-off: You can exit the loan early in the cooling-off period, see the app for details"
+   ],
+   "reason": "",
+   "error": "answer was cut at 5000 tokens, raise max_tokens"
+  },
+  {
+   "doc_id": "syn_278",
+   "rule_id": "R02",
+   "note": "no_apr",
+   "got": "compliant",
+   "quote": "The maths behind the yearly cost\n\nLoan amount | INR 9,000\nAll charges payable at the start | INR 476.12\nNet disbursed amount (what you receive) | INR 8,523.88\nTotal interest | INR 430.85",
+   "evidence": [],
+   "reason": "The KFS includes the required computation components for APR.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_279",
+   "rule_id": "R23",
+   "note": "wrong_rate",
+   "got": "compliant",
+   "quote": "sanctioned a loan of Rs. 1,12,000/- in your name",
+   "evidence": [
+    "On the loan, interest will be charged at a fixed rate of 11.00% p.a. on the reducing balance"
+   ],
+   "reason": "The sanction letter states the sanctioned amount of Rs. 1,12,000 and an annual interest rate of 11.00% p.a., which matches the loan record's principal.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_282",
+   "rule_id": "R03",
+   "note": "wrong_apr",
+   "got": "compliant",
+   "quote": "Annual Percentage Rate | 34.44%",
+   "evidence": [
+    "Annual Percentage Rate | 34.44%"
+   ],
+   "reason": "The computed APR using the IRR method on net disbursed amount (32739.92) with the given schedule is 34.44%. The difference is 0.00.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_282",
+   "rule_id": "R04",
+   "note": "no_dates",
+   "got": "compliant",
+   "quote": "1 | 1,936.21 | 1,029.54 | 906.67",
+   "evidence": [
+    "Sr. No. | EMI | Principal | Interest"
+   ],
+   "reason": "The KFS provides a full amortisation schedule with 24 rows for each instalment.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_282",
+   "rule_id": "R13",
+   "note": "phone_only",
+   "got": "not_enough_information",
+   "quote": "Complaints: nodal grievance officer Ayushman Chander, call 1800-320-6514",
+   "evidence": [
+    "Complaints: nodal grievance officer Ayushman Chander, call 1800-320-6514"
+   ],
+   "reason": "The document provides the nodal grievance officer's name and phone number, but the email is missing.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_286",
+   "rule_id": "R05",
+   "note": "changed_row",
+   "got": "compliant",
+   "quote": "1 | 03 Oct 2026 | 2,713.97 | 2,645.22 | 568.75",
+   "evidence": [
+    "1 | 03 Oct 2026 | 2,713.97 | 2,645.22 | 568.75"
+   ],
+   "reason": "The KFS schedule matches the stored schedule (all amounts within 1 rupee tolerance).",
+   "error": null
+  },
+  {
+   "doc_id": "syn_287",
+   "rule_id": "R23",
+   "note": "wrong_amount",
+   "got": "compliant",
+   "quote": "sanctioned a loan of Rs. 59,000/- in your name",
+   "evidence": [
+    "We have approved your application and sanctioned a loan of Rs. 59,000/- in your name"
+   ],
+   "reason": "The document states the sanctioned amount (59,000) and the yearly interest rate (12.50% p.a.).",
+   "error": null
+  },
+  {
+   "doc_id": "syn_288",
+   "rule_id": "R12",
+   "note": "changed_days",
+   "got": "compliant",
+   "quote": "Look-up (cooling-off) period | 3 days.",
+   "evidence": [
+    "Look-up (cooling-off) period | 3 days. In this time the loan can be closed by paying back the principal and the proportionate APR, without a penalty"
+   ],
+   "reason": "The KFS cooling-off period (3 days) is greater than the lender's policy (1 day), which is compliant.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_288",
+   "rule_id": "R17",
+   "note": "missing",
+   "got": "compliant",
+   "quote": "Place: Date: Signature: \n____________ \n____________ \n____________",
+   "evidence": [],
+   "reason": "The KFS provides a place for the borrower to confirm understanding.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_288",
+   "rule_id": "R21",
+   "note": "wrong_amount",
+   "got": "compliant",
+   "quote": "Loan amount sanctioned | ₹ 6,000\nTenure | 6 months\nRate of interest | 24.75% p.a. (fixed rate)",
+   "evidence": [
+    "Loan amount sanctioned | ₹ 6,000"
+   ],
+   "reason": "The sanctioned amount, tenure, and interest rate in the KFS match the stored ones.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_289",
+   "rule_id": "R14",
+   "note": "wrong_email",
+   "got": "compliant",
+   "quote": "call 1800-564-6977, write to help@yashodhan.example",
+   "evidence": [
+    "Complaints: nodal grievance officer Lajita Chatterjee, call 1800-564-6977, write to help@yashodhan.example"
+   ],
+   "reason": "The grievance officer's contact details in the KFS match the lender's stored ones.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_293",
+   "rule_id": "R02",
+   "note": "no_apr",
+   "got": "compliant",
+   "quote": "Loan amount | ₹ 78,000\nLess: fees and charges payable at disbursal | ₹ 2,696.90\nNet disbursed amount | ₹ 75,303.10\nTotal interest over the tenure | ₹ 3,667.98",
+   "evidence": [],
+   "reason": "The KFS includes the loan amount, fees, net disbursed amount, total interest, and APR computation components.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_297",
+   "rule_id": "R04",
+   "note": "no_dates",
+   "got": "compliant",
+   "quote": "1 26,650 26,000 650",
+   "evidence": [
+    "Sr. No. | EMI | Principal | Interest"
+   ],
+   "reason": "The KFS provides a single row for the one EMI instalment, including principal, interest, and amount.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_297",
+   "rule_id": "R07",
+   "note": "in_own_column",
+   "got": "compliant",
+   "quote": "GST on processing fee | INR 90.18 | Third party",
+   "evidence": [
+    "Stamp duty | INR 100 | Lender"
+   ],
+   "reason": "The KFS shows third-party charges (GST on processing fee) separately from the lender's fees.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_300",
+   "rule_id": "R13",
+   "note": "phone_only",
+   "got": "not_enough_information",
+   "quote": "Complaints: nodal grievance officer Chakradev Kari, call 1800-924-6168",
+   "evidence": [
+    "Complaints: nodal grievance officer Chakradev Kari, call 1800-924-6168"
+   ],
+   "reason": "The KFS provides a phone number, but the email id for the grievance officer is missing.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_300",
+   "rule_id": "R21",
+   "note": "wrong_amount",
+   "got": "compliant",
+   "quote": "Loan amount | INR 11,000 | Loan term | 2 months | Interest rate | 29.25% yearly",
+   "evidence": [
+    "Loan amount | INR 11,000"
+   ],
+   "reason": "The KFS values for sanctioned amount (11,000), term (2 months), and interest rate (29.25%) match the stored values.",
+   "error": null
+  }
+ ],
+ "model": "gemma-4-26b-a4b-it",
+ "version": "a14ec894ad62",
+ "when": "2026-12-28 to 2026-12-29"
+}

@@ -1,0 +1,82 @@
+{
+ "model": "qwen3.5:4b-q4_K_M",
+ "documents": 10,
+ "cells": 160,
+ "cells_correct": 153,
+ "values_printed": 39,
+ "values_right": 34,
+ "counts": {
+  "right": 34,
+  "empty_ok": 119,
+  "invented": 2,
+  "missed": 5
+ },
+ "fees_printed": 47,
+ "fees_found": 41,
+ "per_field": {
+  "lender_name": {
+   "right": 9,
+   "empty_ok": 1
+  },
+  "lsp_name": {
+   "right": 2,
+   "empty_ok": 8
+  },
+  "loan_amount": {
+   "empty_ok": 10
+  },
+  "interest_rate": {
+   "empty_ok": 10
+  },
+  "apr": {
+   "empty_ok": 10
+  },
+  "tenure": {
+   "empty_ok": 9,
+   "right": 1
+  },
+  "instalment": {
+   "empty_ok": 10
+  },
+  "document_date": {
+   "empty_ok": 10
+  },
+  "sanction_date": {
+   "empty_ok": 9,
+   "invented": 1
+  },
+  "disbursal_date": {
+   "empty_ok": 10
+  },
+  "kfs_validity": {
+   "empty_ok": 8,
+   "right": 2
+  },
+  "cooling_off": {
+   "empty_ok": 8,
+   "right": 1,
+   "missed": 1
+  },
+  "penal_charges": {
+   "empty_ok": 5,
+   "right": 4,
+   "missed": 1
+  },
+  "grievance_name": {
+   "empty_ok": 5,
+   "right": 3,
+   "invented": 1,
+   "missed": 1
+  },
+  "grievance_phone": {
+   "right": 6,
+   "empty_ok": 3,
+   "missed": 1
+  },
+  "grievance_email": {
+   "right": 6,
+   "empty_ok": 3,
+   "missed": 1
+  }
+ }
+}

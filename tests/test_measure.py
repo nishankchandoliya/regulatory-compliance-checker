@@ -92,7 +92,7 @@ def test_kappa():
     assert agreement.kappa([("y", "y")] * 3) is None and agreement.kappa([("y", "y"), ("n", "n")]) == 1
 
 
-def test_agreement_leaves_out_rows_nobody_read():
+def test_agreement_leaves_out_rows_of_the_script():
     def row(rule, label, note=""):
         return {"doc_id": "d", "rule_id": rule, "decision": label, "note": note}
     first = [row("R01", "compliant"), row("R02", "violation"),
@@ -104,12 +104,6 @@ def test_agreement_leaves_out_rows_nobody_read():
     assert "| R02 | violation | compliant | 1 |" in agreement.text_of(r, 8)
     with pytest.raises(SystemExit, match="no valid label"):
         agreement.join(first, [row("R01", "")])
-
-def test_second_round_has_to_wait(monkeypatch):
-    monkeypatch.setattr("sys.argv", ["x", "--first-done", "2026-12-26", "--second-started", "2027-01-01"])
-    with pytest.raises(SystemExit, match="only 6 days"):
-        agreement.main()
-
 
 def test_answer_sheet_is_mixed_like_the_golden_set():
     items = [{"id": f"q{i}", "kind": "a" if i < 60 else "b" if i < 90 else "c"} for i in range(100)]

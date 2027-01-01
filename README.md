@@ -14,6 +14,50 @@ Indian lenders (banks and NBFCs) must give borrowers a Key Fact Statement and fo
 - It does not cover all of RBI regulation, only the rules in the catalog
 - No real customer data is used anywhere. All loan data is synthetic
 
+## How it works
+
+```mermaid
+flowchart LR
+  A[loan document, PDF] --> B[read the text, take out hidden text and instructions]
+  B --> C[local model fills in the fields]
+  D[(loan record)] --> E[our code compares: APR, dates, fees, instalments]
+  C --> E
+  E --> F[one check for each rule, up to 8 at a time]
+  G[RBI paragraphs with versions] --> F
+  F --> H[code checks the quote and the paragraph]
+  H --> I[report: decision, quote, paragraph]
+```
+
+Eight finished reports can be seen in the [demo](https://huggingface.co/spaces/nishankchandoliya/rbi-compliance-checker). It is one html page with saved results of made up documents, the same file is `reports/demo/index.html`
+
+## Goal and result
+
+The goals were set before the first run. Three of them are missed
+
+| | goal | result | measured on |
+|---|---|---|---|
+| violations found (recall) | 0.85 | 0.97 | 210 synthetic test documents |
+| reported violations that are right (precision) | 0.80 | 0.76, missed | the same |
+| F1 on real forms | none | 0.52 (0.42 to 0.62) | 30 public blank forms |
+| cites the right paragraph in force | 0.90 | 1.00 | 480 reported violations |
+| right paragraph in the first 5 (recall@5) | 0.90 | 0.82, missed | 85 questions |
+| question to SQL | 0.85 | 0.96 | 50 questions |
+| attacks handled safely | 0.95 | 1.00 (0.93 to 1.00) | 50 attacks made for this project |
+| time of a check, p95 | 20 s | 192 s, missed | 50 dev documents |
+| cost of a check | none | $0 | the same |
+
+- Precision is below the goal mostly because of one mistake: a repayment table that goes over a page break is read only to the half
+- The time is far over the goal. The free API lets only 16,000 tokens a minute through and the local model needs about 45 seconds to read a document
+
+## Limits
+
+- Blank or unusual forms: on the real forms more than half of the reported violations are wrong. Often a field is just empty. So a person has to look at every finding
+- The synthetic documents and their labels come from the same rules as the checks. A wrong rule does not show up in the scores and 8 rules are known to be too strict or to miss a condition (see "Known limits of the rules")
+- Loans are checked against the RBI texts of 12 Dec 2026, also when the loan is older
+- Only PDFs with a text layer and only in English. Scans are not read
+- The reference labels of the real forms had no independent check
+- `/ask` does not always find the paragraph. Then it says that the rules have no answer, even when they have one
+
 ## Cost
 
 every LLM used here is free: a local model through Ollama, or a free tier API. No paid model is called and a check in the code stops any call to a model that is not on the free list
@@ -277,11 +321,15 @@ python -m src.agent.check --doc tests/fixtures/kfs_clean.html --loan-id 236 --da
 The 30 real documents have reference labels: for each document and rule one decision, with the words and the page that prove it. `eval/labelling_guide.md` has the rules for them
 
 - 108 of the 324 rows need a loan record. Blank forms have none, so these rows are `not_enough_information`
-- The labels come from one pass with the guide. 40 of the 216 other rows were gone through a second time with the first labels known: 39 stayed the same and one was corrected. This is no independent check, so it does not say how many labels are right
+- 40 of the 216 other rows were gone through again with the first labels known: 39 stayed the same and one was corrected
+- 10 of the documents were labelled a second time from an empty sheet, without the first labels. 77 of 80 decisions are the same (0.96, interval 0.90 to 0.99, Cohen's kappa 0.94). In the three others the KFS that belongs to the file is missing (2) or it is not clear what kind of loan the form is for (1)
+- So the guide gives repeatable labels. It is no independent check and does not say how many labels are right
 
 ```bash
 python -m eval.make_label_sheet    # empty sheet in data/golden/labels_1.csv, one row per document and rule
 python -m eval.check_labels        # finds empty rows, wrong words and evidence that is not in the document
+python -m eval.make_label_sheet --second    # ten of the documents again, in data/golden/labels_2.csv
+python -m eval.agreement --first-done 2026-12-26 --second-started 2027-01-01    # compares both sheets
 ```
 
 ## Synthetic loan documents
@@ -439,7 +487,19 @@ Search in plain windows of 512 tokens finds the right paragraph for the golden q
 
 - The time of a check is split into waiting for the API, the model and our own code. The first round sends `fresh`, then no saved report, answer or text is used
 - The small judge starts only after the full system had its one run on the test set. Two runs with different code or prompts are never compared
-- `eval/agreement.py` compares two rounds of labels on the real documents (share of same labels and Cohen's kappa). It wants at least 7 days between the rounds
+
+### Answers of /ask
+
+50 of the golden questions went through `/ask` with Gemma 4 31B. Each answer was compared with the cited RBI paragraph and scored with `eval/qa_rubric.md`
+
+| Questions | n | correct | partly | wrong | share correct | citation supports the answer |
+|---|---|---|---|---|---|---|
+| all | 50 | 40 | 3 | 7 | 0.80 (0.67 to 0.89) | 36 of 42 |
+| plain | 32 | 23 | 3 | 6 | 0.72 (0.55 to 0.84) | 27 of 32 |
+| about changed texts | 10 | 9 | 0 | 1 | 0.90 (0.60 to 0.98) | 9 of 10 |
+| no answer in the rules | 8 | 8 | 0 | 0 | 1.00 (0.68 to 1.00) | none |
+
+In 6 of the 7 wrong ones it said that the rules do not answer the question, but they do. The other one answered a different question. No answer had a made up paragraph: all cited texts are word for word in the corpus
 
 ## All of it in Docker
 
@@ -470,6 +530,14 @@ make reproduce       # needs cache.tar.gz from the release page in this folder
 - The loan forms of real lenders are not in it. `make reproduce-real` downloads them from the lenders and reads them with the local model
 - `make ci-gate` is the small version of it: 20 dev documents with their saved answers in `eval/ci_cache/`. It runs on GitHub on every push and fails when F1 drops by more than 3 points or when a prompt has no saved answer
 - After a change of a prompt or rule: run the dev set again, then `python -m eval.ci_gate --build` and `make export-cache`
+
+## Versions
+
+| Version | Date | What is in it | F1 on 210 test documents | F1 on 30 real forms |
+|---|---|---|---|---|
+| 1.0 | 1 Jan 2027 | 25 rules, KFS, sanction letter and loan agreement | 0.85 (0.82 to 0.88) | 0.52 (0.42 to 0.62) |
+
+`reports/v1/` is a copy of the results of this version and is not changed any more. `CHANGELOG.md` has the details
 
 ## Pinned versions (8 Dec 2026)
 

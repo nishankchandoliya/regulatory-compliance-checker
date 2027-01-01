@@ -125,7 +125,7 @@ latency:
 ablations:
 	$(PY) -m eval.ablations
 
-# sheet with 50 answers to score by hand. make qa counts the scores when it is filled in
+# sheet with 50 answers, to be scored with eval/qa_rubric.md. make qa counts the scores
 qa-sheet:
 	$(PY) -m eval.eval_qa --make
 

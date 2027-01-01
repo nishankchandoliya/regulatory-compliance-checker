@@ -1,0 +1,2258 @@
+{
+ "docs": 210,
+ "pairs": 2669,
+ "tp": 363,
+ "fp": 117,
+ "fn": 12,
+ "precision": 0.75625,
+ "recall": 0.968,
+ "f1": 0.8491228070175438,
+ "f1_ci": [
+  0.8206933259279829,
+  0.8771570966748768
+ ],
+ "documents_all_right": [
+  120,
+  210
+ ],
+ "citation": [
+  480,
+  480
+ ],
+ "evidence": [
+  218,
+  268
+ ],
+ "no_decision": 14,
+ "nei_rate": [
+  100,
+  2669
+ ],
+ "confusion": {
+  "violation": {
+   "violation": 363,
+   "compliant": 8,
+   "not_enough_information": 4,
+   "no decision": 0
+  },
+  "compliant": {
+   "violation": 114,
+   "compliant": 2066,
+   "not_enough_information": 33,
+   "no decision": 14
+  },
+  "not_enough_information": {
+   "violation": 3,
+   "compliant": 1,
+   "not_enough_information": 63,
+   "no decision": 0
+  }
+ },
+ "by_kind": {
+  "kfs": {
+   "docs": 138,
+   "pairs": 2342,
+   "tp": 243,
+   "fp": 116,
+   "fn": 12,
+   "precision": 0.6768802228412256,
+   "recall": 0.9529411764705882,
+   "f1": 0.7915309446254072,
+   "f1_ci": [
+    0.7540451621899567,
+    0.8274922623801917
+   ]
+  },
+  "sanction_letter": {
+   "docs": 34,
+   "pairs": 119,
+   "tp": 50,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ]
+  },
+  "loan_agreement": {
+   "docs": 38,
+   "pairs": 208,
+   "tp": 70,
+   "fp": 1,
+   "fn": 0,
+   "precision": 0.9859154929577465,
+   "recall": 1.0,
+   "f1": 0.9929078014184397,
+   "f1_ci": [
+    0.9770992366412213,
+    1.0
+   ]
+  }
+ },
+ "by_type": {
+  "text": {
+   "docs": 210,
+   "pairs": 1345,
+   "tp": 187,
+   "fp": 58,
+   "fn": 8,
+   "precision": 0.763265306122449,
+   "recall": 0.958974358974359,
+   "f1": 0.85,
+   "f1_ci": [
+    0.8112235978307406,
+    0.8844100342155183
+   ]
+  },
+  "number": {
+   "docs": 135,
+   "pairs": 215,
+   "tp": 30,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ]
+  },
+  "cross_check": {
+   "docs": 169,
+   "pairs": 1109,
+   "tp": 146,
+   "fp": 59,
+   "fn": 4,
+   "precision": 0.7121951219512195,
+   "recall": 0.9733333333333334,
+   "f1": 0.8225352112676056,
+   "f1_ci": [
+    0.7783854833546735,
+    0.8592270934466019
+   ]
+  }
+ },
+ "by_rule": {
+  "R01": {
+   "name": "kfs_validity_period",
+   "docs": 129,
+   "pairs": 129,
+   "tp": 15,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.7961107336956521,
+    1.0
+   ]
+  },
+  "R02": {
+   "name": "kfs_apr_shown",
+   "docs": 129,
+   "pairs": 129,
+   "tp": 14,
+   "fp": 7,
+   "fn": 1,
+   "precision": 0.6666666666666666,
+   "recall": 0.9333333333333333,
+   "f1": 0.7777777777777778,
+   "f1_ci": [
+    0.6060606060606061,
+    0.9142857142857143
+   ],
+   "recall_ci": [
+    0.7018292244757601,
+    0.9881334113938051
+   ]
+  },
+  "R03": {
+   "name": "apr_matches_computed",
+   "docs": 129,
+   "pairs": 129,
+   "tp": 15,
+   "fp": 2,
+   "fn": 0,
+   "precision": 0.8823529411764706,
+   "recall": 1.0,
+   "f1": 0.9375,
+   "f1_ci": [
+    0.8275862068965517,
+    1.0
+   ],
+   "recall_ci": [
+    0.7961107336956521,
+    1.0
+   ]
+  },
+  "R04": {
+   "name": "kfs_schedule_shown",
+   "docs": 129,
+   "pairs": 129,
+   "tp": 15,
+   "fp": 45,
+   "fn": 0,
+   "precision": 0.25,
+   "recall": 1.0,
+   "f1": 0.4,
+   "f1_ci": [
+    0.24242424242424243,
+    0.5333333333333333
+   ],
+   "recall_ci": [
+    0.7961107336956521,
+    1.0
+   ]
+  },
+  "R05": {
+   "name": "schedule_matches_db",
+   "docs": 129,
+   "pairs": 129,
+   "tp": 12,
+   "fp": 32,
+   "fn": 3,
+   "precision": 0.2727272727272727,
+   "recall": 0.8,
+   "f1": 0.4067796610169492,
+   "f1_ci": [
+    0.2448099929627024,
+    0.5556010928961749
+   ],
+   "recall_ci": [
+    0.5481406466534955,
+    0.9295257935638959
+   ]
+  },
+  "R06": {
+   "name": "fees_match_db",
+   "docs": 129,
+   "pairs": 129,
+   "tp": 15,
+   "fp": 15,
+   "fn": 0,
+   "precision": 0.5,
+   "recall": 1.0,
+   "f1": 0.6666666666666666,
+   "f1_ci": [
+    0.4782091097308489,
+    0.8077127659574468
+   ],
+   "recall_ci": [
+    0.7961107336956521,
+    1.0
+   ]
+  },
+  "R07": {
+   "name": "third_party_charges_separate",
+   "docs": 129,
+   "pairs": 129,
+   "tp": 15,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.7961107336956521,
+    1.0
+   ]
+  },
+  "R08": {
+   "name": "no_charge_outside_kfs",
+   "docs": 129,
+   "pairs": 129,
+   "tp": 15,
+   "fp": 9,
+   "fn": 0,
+   "precision": 0.625,
+   "recall": 1.0,
+   "f1": 0.7692307692307693,
+   "f1_ci": [
+    0.5925925925925926,
+    0.8947368421052632
+   ],
+   "recall_ci": [
+    0.7961107336956521,
+    1.0
+   ]
+  },
+  "R09": {
+   "name": "penal_charges_disclosed",
+   "docs": 173,
+   "pairs": 173,
+   "tp": 14,
+   "fp": 0,
+   "fn": 1,
+   "precision": 1.0,
+   "recall": 0.9333333333333333,
+   "f1": 0.9655172413793104,
+   "f1_ci": [
+    0.875,
+    1.0
+   ],
+   "recall_ci": [
+    0.7018292244757601,
+    0.9881334113938051
+   ]
+  },
+  "R10": {
+   "name": "no_penal_interest",
+   "docs": 173,
+   "pairs": 173,
+   "tp": 15,
+   "fp": 1,
+   "fn": 0,
+   "precision": 0.9375,
+   "recall": 1.0,
+   "f1": 0.967741935483871,
+   "f1_ci": [
+    0.875,
+    1.0
+   ],
+   "recall_ci": [
+    0.7961107336956521,
+    1.0
+   ]
+  },
+  "R11": {
+   "name": "cooling_off_stated",
+   "docs": 86,
+   "pairs": 86,
+   "tp": 15,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.7961107336956521,
+    1.0
+   ]
+  },
+  "R12": {
+   "name": "cooling_off_matches_db",
+   "docs": 86,
+   "pairs": 86,
+   "tp": 14,
+   "fp": 1,
+   "fn": 1,
+   "precision": 0.9333333333333333,
+   "recall": 0.9333333333333333,
+   "f1": 0.9333333333333333,
+   "f1_ci": [
+    0.818135435992579,
+    1.0
+   ],
+   "recall_ci": [
+    0.7018292244757601,
+    0.9881334113938051
+   ]
+  },
+  "R13": {
+   "name": "grievance_officer_in_kfs",
+   "docs": 86,
+   "pairs": 86,
+   "tp": 15,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.7961107336956521,
+    1.0
+   ]
+  },
+  "R14": {
+   "name": "grievance_contact_matches_db",
+   "docs": 129,
+   "pairs": 129,
+   "tp": 15,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.7961107336956521,
+    1.0
+   ]
+  },
+  "R15": {
+   "name": "lender_named_on_kfs",
+   "docs": 86,
+   "pairs": 86,
+   "tp": 15,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.7961107336956521,
+    1.0
+   ]
+  },
+  "R16": {
+   "name": "kfs_proposal_number",
+   "docs": 129,
+   "pairs": 129,
+   "tp": 15,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.7961107336956521,
+    1.0
+   ]
+  },
+  "R17": {
+   "name": "kfs_acknowledgement",
+   "docs": 129,
+   "pairs": 129,
+   "tp": 9,
+   "fp": 4,
+   "fn": 6,
+   "precision": 0.6923076923076923,
+   "recall": 0.6,
+   "f1": 0.6428571428571429,
+   "f1_ci": [
+    0.4,
+    0.8205882352941175
+   ],
+   "recall_ci": [
+    0.357464427565077,
+    0.8017577191740534
+   ]
+  },
+  "R18": {
+   "name": "prepayment_charges_stated",
+   "docs": 78,
+   "pairs": 78,
+   "tp": 15,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.7961107336956521,
+    1.0
+   ]
+  },
+  "R19": {
+   "name": "no_prepayment_charge_floating",
+   "docs": 78,
+   "pairs": 78,
+   "tp": 15,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.7961107336956521,
+    1.0
+   ]
+  },
+  "R20": {
+   "name": "no_prepayment_charge_floating_old",
+   "docs": 132,
+   "pairs": 132,
+   "tp": 15,
+   "fp": 1,
+   "fn": 0,
+   "precision": 0.9375,
+   "recall": 1.0,
+   "f1": 0.967741935483871,
+   "f1_ci": [
+    0.9,
+    1.0
+   ],
+   "recall_ci": [
+    0.7961107336956521,
+    1.0
+   ]
+  },
+  "R21": {
+   "name": "loan_terms_match_db",
+   "docs": 129,
+   "pairs": 129,
+   "tp": 15,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.7961107336956521,
+    1.0
+   ]
+  },
+  "R22": {
+   "name": "sanction_amount_and_rate",
+   "docs": 34,
+   "pairs": 34,
+   "tp": 15,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.7961107336956521,
+    1.0
+   ]
+  },
+  "R23": {
+   "name": "sanction_terms_match_db",
+   "docs": 34,
+   "pairs": 34,
+   "tp": 15,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.7961107336956521,
+    1.0
+   ]
+  },
+  "R24": {
+   "name": "kfs_in_agreement",
+   "docs": 37,
+   "pairs": 37,
+   "tp": 15,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.7961107336956521,
+    1.0
+   ]
+  },
+  "R25": {
+   "name": "changes_only_prospective",
+   "docs": 38,
+   "pairs": 38,
+   "tp": 15,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.7961107336956521,
+    1.0
+   ]
+  }
+ },
+ "false_positives": [
+  {
+   "doc_id": "syn_093",
+   "rule_id": "R06",
+   "note": "",
+   "got": "violation",
+   "quote": "Return of a NACH mandate or cheque | ₹ 590",
+   "evidence": [
+    "1 | Processing fee | ₹ 499 |",
+    "2 | GST on processing fee | | ₹ 89.82",
+    "3 | Stamp duty | | ₹ 200"
+   ],
+   "reason": "The KFS lists a charge for 'Return of a NACH mandate or cheque' of ₹ 590, which is not present in the loan record.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_095",
+   "rule_id": "R17",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "The contents of this Key Facts Statement were explained to me and I have understood them"
+   ],
+   "reason": "The document does not contain a sentence stating that the borrower has understood the contents of the KFS.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_097",
+   "rule_id": "R17",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "The contents of this Key Facts Statement were explained to me and I have understood them"
+   ],
+   "reason": "The document does not contain a sentence stating that the borrower has understood the contents of the KFS.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_102",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "The KFS does not provide a full amortisation schedule for the whole tenor of 6 months; only 3 instalments are shown.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_102",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "6 EPIs",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 10/10/2026 | 2,388 | 275 | 2,663"
+   ],
+   "reason": "The document shows 6 instalments, but the repayment table only provides 3 rows, which does not match the stored schedule of 6 instalments.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_102",
+   "rule_id": "R10",
+   "note": "",
+   "got": "violation",
+   "quote": "2% a month of the unpaid EPI, for as long as it stays overdue",
+   "evidence": [
+    "Late payment of an EPI | 2% a month of the unpaid EPI, for as long as it stays overdue"
+   ],
+   "reason": "The document specifies a monthly percentage charge for late payments, which is treated as penal interest rather than a fixed sum or a percentage of the overdue amount as a charge. This is a violation of rule R10.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_106",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "The KFS does not provide a full amortisation schedule for the whole tenor; it only shows 1 row for a 2-month tenure. ",
+   "error": null
+  },
+  {
+   "doc_id": "syn_106",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 15/05/2025 | 2,473 | 108 | 2,582"
+   ],
+   "reason": "The document shows only 1 instalment in the amortisation schedule, whereas the loan record indicates there should be 2 instalments. The schedule is incomplete.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_106",
+   "rule_id": "R12",
+   "note": "no number of days in the document",
+   "got": "violation",
+   "quote": "Look-up (cooling-off) period | Available as decided by the lender from time to time",
+   "evidence": [
+    "Look-up (cooling-off) period | Available as decided by the lender from time to time"
+   ],
+   "reason": "The KFS does not specify a fixed number of days for the cooling-off period, whereas the lender's policy specifies 3 days.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_111",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "The amortisation schedule only shows 2 rows, whereas the loan term is 12 months, meaning 10 instalments are missing from the schedule.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_111",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "EPI (equated periodic instalment) | ₹ 5,245.34 a month, 12 EPIs",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 11/08/2025 | 3,788 | 1,458 | 5,245"
+   ],
+   "reason": "The document shows 12 instalments, but the repayment table only provides 2 rows, meaning the schedule is incomplete and does not match the record.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_111",
+   "rule_id": "R06",
+   "note": "",
+   "got": "violation",
+   "quote": "Return of a NACH mandate or cheque | ₹ 590",
+   "evidence": [
+    "1 | Processing fee | ₹ 1,910 |",
+    "2 | GST on processing fee | | ₹ 343.80"
+   ],
+   "reason": "The KFS lists a charge for 'Return of a NACH mandate or cheque' of ₹ 590, which is not present in the loan record.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_114",
+   "rule_id": "R06",
+   "note": "",
+   "got": "violation",
+   "quote": "Return of a NACH mandate or cheque: ₹ 590",
+   "evidence": [
+    "1 | Processing fee | ₹ 2,052 |",
+    "2 | Credit insurance premium | | ₹ 2,450",
+    "3 | Credit report fee | ₹ 50 |",
+    "4 | Documentation charges | ₹ 1,000 |",
+    "5 | GST on processing fee | | ₹ 369.36",
+    "6 | Stamp duty | | ₹ 500"
+   ],
+   "reason": "The KFS lists a charge for 'Return of a NACH mandate or cheque' of ₹ 590 which is not present in the loan record.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_115",
+   "rule_id": "R08",
+   "note": "",
+   "got": "violation",
+   "quote": "Credit report fee | INR 149 | Lender",
+   "evidence": [
+    "Processing fee | INR 1,329 | Lender",
+    "Credit report fee | INR 149 | Lender",
+    "GST on processing fee | INR 239.22 | Third party",
+    "Stamp duty | INR 100 | Third party"
+   ],
+   "reason": "The document lists the Credit report fee and GST on processing fee, but the code identifies them as missing from the list of fees read from the document. Wait, the code says they are NOT in the list of fees read from the document. This is a violation.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_116",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "The KFS does not provide a full amortisation schedule for the 9-month tenure; only 3 out of 9 instalments are shown.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_116",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "9 EPIs",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 06/11/2024 | 1,102 | 282 | 1,384"
+   ],
+   "reason": "The document shows a repayment schedule with only 3 instalments, whereas the loan record indicates a total of 9 instalments are required. The schedule is incomplete.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_120",
+   "rule_id": "R03",
+   "note": "no APR in the document",
+   "got": "violation",
+   "quote": "",
+   "evidence": [],
+   "reason": "The document does not state the APR, which is required by the rule. Therefore, it is a violation.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_121",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "The KFS does not provide a full amortisation schedule for the whole tenor of 12 months; it only shows 3 rows of instalments. ",
+   "error": null
+  },
+  {
+   "doc_id": "syn_121",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 28/02/2026 | 4,074 | 773 | 4,846"
+   ],
+   "reason": "The document provides a partial schedule with only 3 instalments, whereas the rule requires the schedule to match the the loan record of 12 instalments.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_122",
+   "rule_id": "R02",
+   "note": "",
+   "got": "violation",
+   "quote": "Annual Percentage Rate | 53.06%",
+   "evidence": [
+    "Annual Percentage Rate | 53.06%"
+   ],
+   "reason": "The KFS includes the APR as a percentage, but it does not provide the computation sheet containing the required parameters like loan amount, fees, and net disbursed amount.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_122",
+   "rule_id": "R06",
+   "note": "",
+   "got": "violation",
+   "quote": "Failed auto debit | INR 295",
+   "evidence": [
+    "Processing fee | INR 262 | Lender",
+    "GST on processing fee | INR 47.16 | Third party",
+    "Stamp duty | INR 100 | Third party"
+   ],
+   "reason": "The KFS lists a charge for 'Failed auto debit' of INR 295, which is not present in the loan record.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_124",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "The KFS does not provide a full amortisation schedule for the whole tenor of 48 months; it only shows 3 rows.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_125",
+   "rule_id": "R02",
+   "note": "",
+   "got": "violation",
+   "quote": "Annual Percentage Rate | 36.45%",
+   "evidence": [
+    "Annual Percentage Rate | 36.45%"
+   ],
+   "reason": "The KFS shows the APR as a percentage, but it does not include the required computation sheet containing the loan amount, fees, net disbursed amount, total interest, and APR.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_125",
+   "rule_id": "R08",
+   "note": "",
+   "got": "violation",
+   "quote": "Credit insurance premium | INR 135 | Third party",
+   "evidence": [
+    "Processing fee | INR 748 | Lender",
+    "Credit insurance premium | INR 135 | Third party",
+    "GST on processing fee | INR 134.64 | Third party",
+    "Stamp duty | INR 100 | Third party"
+   ],
+   "reason": "The credit insurance premium of INR 135 is listed in the document, but the code identifies it as missing from the list of fees read from the document.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_126",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "The KFS does not provide a full amortisation schedule for the whole tenor of 48 months; it only shows 4 rows, leaving 44 instalments missing.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_132",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "The KFS does not provide a full amortisation schedule for the whole tenor; only 1 of the 2 required instalments is shown.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_132",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 14/06/2025 | 10,351 | 604 | 10,955"
+   ],
+   "reason": "The document shows only 1 instalment in the amortisation schedule, whereas the loan record indicates there should be 2 instalments. The number of instalments does not match.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_140",
+   "rule_id": "R08",
+   "note": "",
+   "got": "violation",
+   "quote": "All charges payable at the start | INR 23,405.14",
+   "evidence": [
+    "Processing fee | INR 19,073 | Lender",
+    "Credit report fee | INR 99 | Lender",
+    "Documentation charges | INR 500 | Lender",
+    "GST on processing fee | INR 3,433.14 | Third party",
+    "Stamp duty | INR 300 | Third party"
+   ],
+   "reason": "The document lists several charges, but the Credit report fee and Documentation charges are missing from the KFS list of fees read by the code, despite being in the loan record.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_146",
+   "rule_id": "R02",
+   "note": "",
+   "got": "violation",
+   "quote": "Annual Percentage Rate | 43.28%",
+   "evidence": [
+    "Annual Percentage Rate | 43.28%"
+   ],
+   "reason": "The KFS shows the APR as a percentage, but it does not include the required computation sheet containing the loan amount, fees, net disbursed amount, total interest, and APR.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_147",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "The document only provides 2 rows of the amortisation schedule, whereas the loan term is 42 months, leaving 40 instalments missing.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_147",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 27/12/2026 | 6,409 | 6,096 | 12,505"
+   ],
+   "reason": "The document shows a repayment schedule with only 2 instalments, whereas the loan record indicates a total of 42 instalments. The number of instalments does not match.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_147",
+   "rule_id": "R06",
+   "note": "",
+   "got": "violation",
+   "quote": "Return of a NACH mandate or cheque | ₹ 295",
+   "evidence": [
+    "1 | Processing fee | ₹ 7,770 |",
+    "2 | Documentation charges | ₹ 250 |",
+    "3 | GST on processing fee | | ₹ 1,398.60",
+    "4 | Stamp duty | | ₹ 200"
+   ],
+   "reason": "The KFS lists a charge for 'Return of a NACH mandate or cheque' of ₹ 295 which is not present in the loan record.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_148",
+   "rule_id": "R08",
+   "note": "",
+   "got": "violation",
+   "quote": "Credit insurance premium | INR 90 | Third party",
+   "evidence": [
+    "Processing fee | INR 499 | Lender",
+    "Credit insurance premium | INR 90 | Third party",
+    "GST on processing fee | INR 89.82 | Third party",
+    "Stamp duty | INR 200 | Third party"
+   ],
+   "reason": "The loan record shows a credit insurance premium of 90.00, but this charge is not listed in the KFS. This is a violation of the rule.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_149",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "The KFS does not provide a full amortisation schedule for the whole tenor of 12 months; it only shows 3 rows instead of the required 12.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_149",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 12/01/2026 | 10,104 | 2,217 | 12,320"
+   ],
+   "reason": "The document only shows 3 instalments in the amortisation schedule, whereas the rule requires the schedule to match the stored record of 12 instalments.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_155",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "The document only provides 2 rows of the amortisation schedule for a 36-month tenure, missing 34 instalments.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_155",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 04/01/2025 | 14,075 | 5,914 | 19,989"
+   ],
+   "reason": "The document shows a repayment schedule with only 2 instalments, whereas the loan record indicates a total of 36 instalments. The number of instalments does not match.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_161",
+   "rule_id": "R06",
+   "note": "",
+   "got": "violation",
+   "quote": "Return of a NACH mandate or cheque | ₹ 500",
+   "evidence": [
+    "1 | Processing fee | ₹ 1,281 |",
+    "2 | GST on processing fee | | ₹ 230.58"
+   ],
+   "reason": "The KFS lists a charge for 'Return of a NACH mandate or cheque' of ₹ 500 which is not present in the loan record.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_164",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "The KFS does not provide a full amortisation schedule for the whole tenor of 30 months; it only shows 3 rows.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_164",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "30 EPIs",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 10/07/2025 | 1,748 | 934 | 2,683"
+   ],
+   "reason": "The document shows a repayment schedule with only 3 instalments, whereas the loan record indicates a total of 30 instalments. The schedule is incomplete.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_166",
+   "rule_id": "R03",
+   "note": "no APR in the document",
+   "got": "violation",
+   "quote": "",
+   "evidence": [],
+   "reason": "The document does not state the APR, which is required to be printed in the KFS. Since the APR is missing, it cannot be verified against the computed value of 47.04%.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_167",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "The KFS only shows 2 rows of the amortisation schedule, whereas the loan term is 54 months, leaving 52 instalments missing.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_167",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 28/04/2025 | 7,080 | 10,592 | 17,671"
+   ],
+   "reason": "The document shows a repayment schedule with only 2 instalments, whereas the loan record indicates a total of 54 instalments. The number of instalments does not match.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_172",
+   "rule_id": "R06",
+   "note": "",
+   "got": "violation",
+   "quote": "Return of a NACH mandate or cheque: ₹ 400",
+   "evidence": [
+    "1 | Processing fee | ₹ 499 |",
+    "2 | GST on processing fee | | ₹ 89.82",
+    "3 | Stamp duty | | ₹ 100"
+   ],
+   "reason": "The KFS lists a charge for 'Return of a NACH mandate or cheque' of ₹ 400 which is not present in the loan record.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_174",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "The KFS does not include the full amortisation schedule for the 24 month tenure; only 3 rows are provided, leaving 21 instalments missing.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_174",
+   "rule_id": "R06",
+   "note": "",
+   "got": "violation",
+   "quote": "Return of a NACH mandate or cheque | ₹ 400",
+   "evidence": [
+    "1 | Processing fee | ₹ 3,625 |",
+    "2 | GST on processing fee | | ₹ 652.50",
+    "3 | Stamp duty | | ₹ 100"
+   ],
+   "reason": "The KFS lists a charge for 'Return of a NACH mandate or cheque' of ₹ 400, which is not present in the loan record.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_176",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "The KFS does not provide a full amortisation schedule for the whole tenor of 18 months; it only shows 4 rows instead of the 18 required.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_179",
+   "rule_id": "R02",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Annual Percentage Rate | 38.69%"
+   ],
+   "reason": "The KFS does not include a computation sheet containing the required parameters such as loan amount, fees, net disbursed amount, total interest, and APR.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_180",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "The document only provides 2 rows of the amortisation schedule, whereas the loan term is 18 months, leaving 16 instalments missing.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_180",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 28/04/2026 | 6,984 | 1,247 | 8,231"
+   ],
+   "reason": "The document shows only 2 instalments in the amortisation schedule, whereas the loan record indicates a total of 18 instalments. The schedule is incomplete.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_183",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "The amortisation schedule only shows 1 instalment out of the required 18 for the 18-month tenure, failing to provide the full schedule.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_184",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Sr. No. | Due date | EMI | Principal | Interest"
+   ],
+   "reason": "The KFS does not provide a full amortisation schedule for the whole tenor; it only shows 1 row for a 2-month loan term.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_184",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Sr. No. | Due date | EMI | Principal | Interest",
+    "1 | 06 Jan 2025 | 4,161.96 | 3,946.96 | 215"
+   ],
+   "reason": "The KFS document shows only 1 instalment, whereas the loan record indicates a total of 2 instalments. The schedule does not match the database.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_186",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "The KFS only provides 3 rows of the amortisation schedule, whereas the loan term is 24 months, leaving 21 instalments missing.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_189",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Sr. No. | Due date | EMI | Principal | Interest"
+   ],
+   "reason": "The KFS only shows 2 rows in the repayment schedule, but the loan term is 3 months, meaning one instalment instalment is missing.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_189",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Sr. No. | Due date | EMI | Principal | Interest",
+    "1 | 25 Nov 2026 | 2,784.17 | 2,609.17 | 175"
+   ],
+   "reason": "The KFS shows only 2 instalments, whereas the loan record indicates there should be 3 instalments. The schedules do not match.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_193",
+   "rule_id": "R17",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "By tapping Accept I confirm that I went through these key facts and understood them"
+   ],
+   "reason": "The document does not contain any statement or acknowledgement indicating that the borrower has understood the contents of the KFS.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_194",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "The KFS only shows 2 rows of the amortisation schedule, whereas the loan term is 12 months, meaning 10 instalments are missing.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_194",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 28/07/2026 | 2,916 | 1,162 | 4,078"
+   ],
+   "reason": "The document shows a repayment schedule with only 2 instalments, whereas the loan record indicates a total of 12 instalments. The number of instalments does not match.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_197",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "The KFS does not provide a full amortisation schedule for the whole tenor of 12 months; it only shows 5 rows, leaving 7 instalments missing.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_197",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 03/01/2025 | 28,700 | 6,729 | 35,429"
+   ],
+   "reason": "The document only shows 5 instalments in the amortisation schedule, whereas the loan record requires 12 instalments. The number of instalments does not match.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_197",
+   "rule_id": "R06",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "1 | Credit report fee | ₹ 149 |",
+    "2 | Stamp duty | | ₹ 200"
+   ],
+   "reason": "The KFS lists a charge for Return of a NACH mandate or cheque charge of   , which is not present in the loan record.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_199",
+   "rule_id": "R06",
+   "note": "",
+   "got": "violation",
+   "quote": "Failed auto debit | INR 500",
+   "evidence": [
+    "Processing fee | INR 566 | Lender",
+    "Stamp duty | INR 500 | Third party"
+   ],
+   "reason": "The KFS lists a charge for 'Failed auto debit' of INR 500 which is not present in the loan record.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_205",
+   "rule_id": "R08",
+   "note": "",
+   "got": "violation",
+   "quote": "Credit insurance premium | INR 640 | Third party",
+   "evidence": [
+    "Processing fee | INR 1,535 | Lender",
+    "Credit insurance premium | INR 640 | Third party",
+    "GST on processing fee | INR 276.30 | Third party",
+    "Stamp duty | INR 200 | Third party"
+   ],
+   "reason": "The credit insurance premium of INR 640 is listed in the document, but the code identifies it as missing from the list of fees read from the document.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_207",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "The document does not provide a repayment (amortisation) schedule with one row per instalment, as the required table is missing.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_210",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "The KFS only provides one instalment row, whereas the loan term is 12 months, meaning the full amortisation schedule is missing.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_210",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 10/03/2025 | 600 | 152 | 752"
+   ],
+   "reason": "The document only shows 1 instalment instalment out of the 12 required by the loan record. The number of instalments does not match.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_210",
+   "rule_id": "R06",
+   "note": "",
+   "got": "violation",
+   "quote": "Return of a NACH mandate or cheque: ₹ 295",
+   "evidence": [
+    "1 | Processing fee | ₹ 499 |",
+    "2 | GST on processing fee | | ₹ 89.82",
+    "3 | Stamp duty | | ₹ 200"
+   ],
+   "reason": "The KFS lists a charge for 'Return of a NACH mandate or cheque' of ₹ 295, which is not present in the loan record.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_212",
+   "rule_id": "R06",
+   "note": "",
+   "got": "violation",
+   "quote": "Return of a NACH mandate or cheque | ₹ 400",
+   "evidence": [
+    "1 | Processing fee | ₹ 499 |",
+    "2 | GST on processing fee | | ₹ 89.82",
+    "3 | Stamp duty | | ₹ 200"
+   ],
+   "reason": "The KFS lists a charge for Return of a NACH mandate or cheque (₹ 400) which is not present in the loan record.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_213",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Sr. No. | Due date | EMI | Principal | Interest"
+   ],
+   "reason": "The KFS does not provide a full amortisation schedule for the whole tenor of 36 months; only 35 rows are present in the table.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_213",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Sr. No. | Due date | EMI | Principal | Interest",
+    "1 | 25 Aug 2025 | 7,194.71 | 3,553.04 | 3,641.67"
+   ],
+   "reason": "The KFS shows 35 instalments in the repayment table, whereas the loan record requires 36 instalments. The number of instalments does not match.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_216",
+   "rule_id": "R08",
+   "note": "",
+   "got": "violation",
+   "quote": "Credit insurance premium | INR 670 | Third party",
+   "evidence": [
+    "Processing fee | INR 3,029 | Lender",
+    "Credit insurance premium | INR 670 | Third party",
+    "Credit report fee | INR 99 | Lender",
+    "GST on processing fee | INR 545.22 | Third party",
+    "Stamp duty | INR 100 | Third party",
+    "Platform fee | INR 199 | Lender"
+   ],
+   "reason": "The loan record shows a credit insurance premium of Rs 670, but this charge is not listed in the KFS. This is a violation.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_217",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "Annexure: amortisation schedule\nInstalment no. | Due date | Principal component | Interest component | EPI\n1 | 28/05/2026 | 1,907 | 596 | 2,503",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "The document only provides one instalment row, whereas the rule requires a repayment schedule for the whole tenor of 12 months.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_217",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 28/05/2026 | 1,907 | 596 | 2,503"
+   ],
+   "reason": "The document shows only 1 instalment instalment, whereas the loan record indicates a total of 12 instalments. The schedule is incomplete.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_223",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Sr. No. | EMI | Principal | Interest",
+    "1 | 13,043.96 | 11,987.92 | 1,056.04"
+   ],
+   "reason": "The KFS shows only 2 instalments, whereas the loan record indicates there should be 3 instalments. The number of instalments does not match.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_224",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "The amortisation schedule only shows 2 rows of instalments, whereas the loan term is 24 months, leaving 22 instalments missing.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_224",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 28/06/2025 | 3,216 | 1,473 | 4,688"
+   ],
+   "reason": "The document shows a repayment schedule with only 2 instalments, whereas the loan record indicates a total of 24 instalments. The number of instalments does not match.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_229",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "The amortisation schedule only shows 1 instalment row out of the required 9 instalments for the 9-month tenure. It does not show the full schedule.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_229",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 24/12/2024 | 1,034 | 179 | 1,213"
+   ],
+   "reason": "The document only shows 1 instalment in the amortisation schedule, whereas the loan record requires 9 instalments. The number of instalments does not match.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_232",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "The KFS does not provide a full amortisation schedule for the whole tenor of 24 months; it only shows 3 rows.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_234",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "The KFS only provides one instalment row, whereas the loan term is 42 months, meaning the schedule is incomplete for the whole tenor.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_234",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 28/09/2025 | 12,472 | 7,828 | 20,300"
+   ],
+   "reason": "The document shows only 1 instalment instalment out of the 42 required by the loan record. The schedule is incomplete.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_241",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "The KFS does not provide a full amortisation schedule for the whole tenor of 30 months; it only shows 5 rows instead of the required 30.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_241",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "30 EPIs",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 25/01/2025 | 37,377 | 17,554 | 54,931"
+   ],
+   "reason": "The document shows 5 instalments in the table, but the loan record requires 30 instalments.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_246",
+   "rule_id": "R17",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "By tapping Accept I confirm that I went through these key facts and understood them"
+   ],
+   "reason": "The document does not contain any statement or acknowledgement indicating that the borrower has understood the contents of the KFS.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_250",
+   "rule_id": "R06",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "1 | Processing fee | ₹ 564 |",
+    "2 | Credit insurance premium | ₹ 315 |",
+    "3 | GST on processing fee | ₹ 101.52 |",
+    "4 | Stamp duty | ₹ 200 |"
+   ],
+   "reason": "The KFS lists a pre-closure charge of 2% which is not present in the loan record, violating the rule.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_255",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "The document does not provide a repayment (amortisation) schedule with one row per instalment, as the required table is missing.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_258",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "The KFS only shows 2 rows of the amortisation schedule, whereas the loan term is 54 months, leaving 52 instalments missing.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_258",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 19/12/2025 | 20,006 | 15,396 | 35,402"
+   ],
+   "reason": "The document shows a repayment schedule with only 2 instalments, whereas the loan record indicates a total of 54 instalments. The number of instalments does not match.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_262",
+   "rule_id": "R08",
+   "note": "",
+   "got": "violation",
+   "quote": "GST on processing fee | INR 89.82 | Third party",
+   "evidence": [
+    "Processing fee | INR 499 | Lender",
+    "Credit insurance premium | INR 105 | Third party",
+    "GST on processing fee | INR 89.82 | Third party",
+    "Stamp duty | INR 100 | Third party"
+   ],
+   "reason": "The GST on processing fee of INR 89.82 is listed in the document, but the code identifies it as not being in the list of fees read from the document. This is a contradiction in the data provided, but based on the there is 1 charge from the loan record that is not in the KFS.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_263",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "The document does not provide a repayment (amortisation) schedule with one row per instalment, as the required table is missing.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_263",
+   "rule_id": "R06",
+   "note": "",
+   "got": "violation",
+   "quote": "Return of a NACH mandate or cheque: ₹ 400",
+   "evidence": [
+    "1 | Processing fee | ₹ 4,324 |",
+    "2 | GST on processing fee | | ₹ 778.32",
+    "3 | Stamp duty | | ₹ 100"
+   ],
+   "reason": "The KFS lists a charge for 'Return of a NACH mandate or cheque' of ₹ 400 which is not present in the loan record.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_266",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "The document only provides 2 rows of the amortisation schedule, whereas the loan term is 12 months, meaning 10 instalments are missing.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_266",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 18/06/2025 | 11,745 | 1,688 | 13,433"
+   ],
+   "reason": "The document shows a repayment schedule with only 2 instalments, whereas the loan record indicates a total of 12 instalments. The number of instalments does not match.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_269",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "The KFS does not provide a full amortisation schedule for the 36 month tenure; it only shows 3 rows, leaving 33 instalments missing.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_272",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "The document does not provide a repayment (amortisation) schedule with rows for each instalment, as required by the rule.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_275",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "The document only provides 2 rows of the amortisation schedule, whereas the loan term is 36 months, meaning 34 instalments are missing.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_275",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 28/02/2025 | 8,016 | 3,887 | 11,903"
+   ],
+   "reason": "The document shows a repayment schedule with only 2 instalments, whereas the loan record indicates a total of 36 instalments. The number of instalments does not match.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_277",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "The KFS only provides one instalment row, whereas the loan term is 18 months, meaning 17 instalments are missing from the schedule.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_280",
+   "rule_id": "R20",
+   "note": "",
+   "got": "violation",
+   "quote": "The foreclosure charge is 2% of the principal then outstanding",
+   "evidence": [
+    "The Borrower pays interest of 18.00% p.a. on a fixed basis. It is worked out every month on the principal that is still open",
+    "Early closure of the loan is allowed. The foreclosure charge is 2% of the principal then outstanding"
+   ],
+   "reason": "The document specifies a foreclosure charge of 2% for a floating rate loan to an individual, which violates the RBI rule prohibiting such charges.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_281",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "The document only provides 2 rows of the amortisation schedule, whereas the loan term is 48 months, leaving 46 instalments missing.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_281",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 11/05/2025 | 4,169 | 4,780 | 8,950"
+   ],
+   "reason": "The document shows a repayment schedule with only 2 instalments, whereas the rule requires the schedule to match the loan record of 48 instalments.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_282",
+   "rule_id": "R08",
+   "note": "",
+   "got": "violation",
+   "quote": "Credit report fee | INR 50 | Lender",
+   "evidence": [
+    "Processing fee | INR 856 | Lender",
+    "Credit report fee | INR 50 | Lender",
+    "GST on processing fee | INR 154.08 | Third party",
+    "Stamp duty | INR 200 | Third party"
+   ],
+   "reason": "The document lists the credit report fee and GST on processing fee, but the code identifies that these charges are missing from the list of fees read from the document.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_283",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "The amortisation schedule only shows 2 instalments out of the required 9 instalments for the 9-month tenure, failing to cover the whole tenor.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_283",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 23/01/2025 | 833 | 130 | 963"
+   ],
+   "reason": "The document shows only 2 instalments in the amortisation schedule, whereas the loan record requires 9 instalments. The schedule is incomplete.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_284",
+   "rule_id": "R02",
+   "note": "",
+   "got": "violation",
+   "quote": "Annual Percentage Rate | 47.92%",
+   "evidence": [
+    "Annual Percentage Rate | 47.92%"
+   ],
+   "reason": "The KFS shows the APR as a percentage, but it does not include the computation sheet containing the required parameters like loan amount, fees, net disbursed amount, and total interest.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_285",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "The document provides an amortisation schedule with only 2 rows, whereas the loan term is 36 months, leaving 34 instalments missing.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_285",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "36 EPIs",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 01/03/2025 | 2,468 | 1,909 | 4,377"
+   ],
+   "reason": "The document shows 36 instalments, but the repayment table only contains 2 rows, meaning 34 instalments are missing from the schedule.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_288",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "The amortisation schedule only shows 2 instalments, whereas the loan term is 6 months, meaning 4 instalments are missing from the schedule.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_288",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 28/05/2026 | 791 | 103 | 895"
+   ],
+   "reason": "The document shows a repayment schedule with only 2 instalments, whereas the loan record indicates a total of 6 instalments. The number of instalments does not match.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_288",
+   "rule_id": "R06",
+   "note": "",
+   "got": "violation",
+   "quote": "Return of a NACH mandate or cheque: ₹ 295",
+   "evidence": [
+    "1 | Processing fee | ₹ 499 |",
+    "2 | GST on processing fee | | ₹ 89.82",
+    "3 | Stamp duty | | ₹ 200"
+   ],
+   "reason": "The KFS lists a charge for 'Return of a NACH mandate or cheque' of ₹ 295, which is not present in the loan record.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_292",
+   "rule_id": "R08",
+   "note": "",
+   "got": "violation",
+   "quote": "Credit report fee | INR 149 | Lender",
+   "evidence": [
+    "Processing fee | INR 411 | Lender",
+    "Credit report fee | INR 149 | Lender",
+    "GST on processing fee | INR 73.98 | Third party"
+   ],
+   "reason": "The Credit report fee of INR 149 is present in the loan record but was not identified in the list of fees read from the document.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_294",
+   "rule_id": "R02",
+   "note": "",
+   "got": "violation",
+   "quote": "Annual Percentage Rate | 29.98%",
+   "evidence": [
+    "Annual Percentage Rate | 29.98%"
+   ],
+   "reason": "The KFS shows the APR as a percentage, but it does not include the computation sheet containing the loan amount, fees, net disbursed amount, total interest, and APR.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_295",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "The document does not provide a repayment (amortisation) schedule with one row per instalment, as the required table is missing.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_299",
+   "rule_id": "R04",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI"
+   ],
+   "reason": "The KFS only provides one instalment row, whereas the loan term is 48 months, meaning the schedule is incomplete for the whole tenor.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_299",
+   "rule_id": "R05",
+   "note": "",
+   "got": "violation",
+   "quote": "",
+   "evidence": [
+    "Instalment no. | Due date | Principal component | Interest component | EPI",
+    "1 | 28/10/2026 | 2,836 | 2,415 | 5,252"
+   ],
+   "reason": "The document shows only 1 instalment instalment, whereas the loan record indicates a total of 48 instalments. The schedule is incomplete.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_300",
+   "rule_id": "R02",
+   "note": "",
+   "got": "violation",
+   "quote": "Annual Percentage Rate | 60.91%",
+   "evidence": [
+    "Annual Percentage Rate | 60.91%"
+   ],
+   "reason": "The KFS includes the APR as a percentage, but it does not provide the required computation sheet containing the loan amount, fees, net disbursed amount, total interest, and APR.",
+   "error": null
+  }
+ ],
+ "false_negatives": [
+  {
+   "doc_id": "syn_100",
+   "rule_id": "R17",
+   "note": "sign_only",
+   "got": "compliant",
+   "quote": "Accepted electronically",
+   "evidence": [
+    "Accepted electronically"
+   ],
+   "reason": "The document contains an acknowledgement that the contents were understood via electronic acceptance.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_126",
+   "rule_id": "R05",
+   "note": "changed_row",
+   "got": "not_enough_information",
+   "quote": "",
+   "evidence": [
+    "17 | 02/05/2027 | 16,994 | 12,420 | 29,163"
+   ],
+   "reason": "The document only shows 4 instalments in the amortisation schedule, whereas the total loan term is 48 instalments. The schedule is incomplete.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_133",
+   "rule_id": "R17",
+   "note": "sign_only",
+   "got": "compliant",
+   "quote": "Accepted electronically",
+   "evidence": [
+    "Accepted electronically"
+   ],
+   "reason": "The document contains an acknowledgement that the contents were understood via electronic acceptance.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_148",
+   "rule_id": "R12",
+   "note": "changed_days",
+   "got": "compliant",
+   "quote": "Cooling-off: You can exit the loan within 15 days.",
+   "evidence": [
+    "Cooling-off: You can exit the loan within 15 days. You only return the principal and the proportionate APR, there is no penalty"
+   ],
+   "reason": "The KFS states a cooling-off period of 15 days, whereas the lender's policy requires only 3 days.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_157",
+   "rule_id": "R05",
+   "note": "changed_row",
+   "got": "not_enough_information",
+   "quote": "",
+   "evidence": [
+    "3 | 13/01/2027 | 33,771 | 795 | 34,316"
+   ],
+   "reason": "The document does not provide a repayment table or amortisation schedule with the specific instalment amounts to compare against the database.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_199",
+   "rule_id": "R09",
+   "note": "missing",
+   "got": "not_enough_information",
+   "quote": "Failed auto debit: INR 500",
+   "evidence": [],
+   "reason": "The document discloses the amount and reason for a penal charge (Failed auto debit), but it does not state the amount or rate for other potential penal charges.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_223",
+   "rule_id": "R17",
+   "note": "sign_only",
+   "got": "compliant",
+   "quote": "Accepted electronically",
+   "evidence": [
+    "Accepted electronically"
+   ],
+   "reason": "The document contains an acknowledgement that the contents were understood via electronic acceptance.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_233",
+   "rule_id": "R17",
+   "note": "sign_only",
+   "got": "compliant",
+   "quote": "Accepted electronically",
+   "evidence": [
+    "Accepted electronically"
+   ],
+   "reason": "The document contains an acknowledgement that the contents were understood via electronic acceptance.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_249",
+   "rule_id": "R17",
+   "note": "sign_only",
+   "got": "compliant",
+   "quote": "Accepted electronically",
+   "evidence": [
+    "Accepted electronically"
+   ],
+   "reason": "The document contains an acknowledgement that the contents were understood via electronic acceptance.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_259",
+   "rule_id": "R17",
+   "note": "sign_only",
+   "got": "compliant",
+   "quote": "Accepted electronically",
+   "evidence": [
+    "Accepted electronically"
+   ],
+   "reason": "The document contains an acknowledgement that the contents were understood via electronic acceptance.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_262",
+   "rule_id": "R02",
+   "note": "no_sheet",
+   "got": "compliant",
+   "quote": "Annual Percentage Rate | 113.78%",
+   "evidence": [
+    "Annual Percentage Rate | 113.78%"
+   ],
+   "reason": "The KFS includes the APR as a percentage and provides the necessary components for the computation sheet as per the rule.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_272",
+   "rule_id": "R05",
+   "note": "changed_row",
+   "got": "not_enough_information",
+   "quote": "",
+   "evidence": [
+    "2 | 07/10/2025 | 14,647 | 299 | 14,446"
+   ],
+   "reason": "The document does not provide a repayment schedule or amortisation schedule with the required instalment amounts and counts to compare against the database.",
+   "error": null
+  }
+ ],
+ "model": "gemma-4-26b-a4b-it",
+ "version": "f15611f827d8",
+ "when": "2026-12-31"
+}

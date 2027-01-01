@@ -1,0 +1,32 @@
+{
+ "days_between": 6,
+ "documents": 10,
+ "items": 80,
+ "same": 77,
+ "share": 0.9625,
+ "ci": [
+  0.8954510802560568,
+  0.9871656636992113
+ ],
+ "kappa": 0.9398797595190381,
+ "different": [
+  {
+   "doc_id": "real_05",
+   "rule_id": "R10",
+   "first": "compliant",
+   "second": "not_enough_information"
+  },
+  {
+   "doc_id": "real_05",
+   "rule_id": "R18",
+   "first": "not_enough_information",
+   "second": "compliant"
+  },
+  {
+   "doc_id": "real_08",
+   "rule_id": "R19",
+   "first": "not_applicable",
+   "second": "not_enough_information"
+  }
+ ]
+}

@@ -1,0 +1,862 @@
+{
+ "docs": 30,
+ "pairs": 360,
+ "tp": 45,
+ "fp": 13,
+ "fn": 5,
+ "precision": 0.7758620689655172,
+ "recall": 0.9,
+ "f1": 0.8333333333333334,
+ "f1_ci": [
+  0.7433180869046436,
+  0.8960137931034483
+ ],
+ "documents_all_right": [
+  17,
+  30
+ ],
+ "citation": [
+  41,
+  58
+ ],
+ "evidence": [
+  26,
+  32
+ ],
+ "no_decision": 0,
+ "nei_rate": [
+  2,
+  360
+ ],
+ "confusion": {
+  "violation": {
+   "violation": 45,
+   "compliant": 5,
+   "not_enough_information": 0,
+   "no decision": 0
+  },
+  "compliant": {
+   "violation": 9,
+   "compliant": 294,
+   "not_enough_information": 0,
+   "no decision": 0
+  },
+  "not_enough_information": {
+   "violation": 4,
+   "compliant": 1,
+   "not_enough_information": 2,
+   "no decision": 0
+  }
+ },
+ "by_kind": {
+  "kfs": {
+   "docs": 19,
+   "pairs": 312,
+   "tp": 28,
+   "fp": 9,
+   "fn": 5,
+   "precision": 0.7567567567567568,
+   "recall": 0.8484848484848485,
+   "f1": 0.8,
+   "f1_ci": [
+    0.6808510638297872,
+    0.8861462728551335
+   ]
+  },
+  "sanction_letter": {
+   "docs": 5,
+   "pairs": 17,
+   "tp": 5,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    0.0,
+    1.0
+   ]
+  },
+  "loan_agreement": {
+   "docs": 6,
+   "pairs": 31,
+   "tp": 12,
+   "fp": 4,
+   "fn": 0,
+   "precision": 0.75,
+   "recall": 1.0,
+   "f1": 0.8571428571428571,
+   "f1_ci": [
+    0.8125,
+    0.9230769230769231
+   ]
+  }
+ },
+ "by_type": {
+  "text": {
+   "docs": 30,
+   "pairs": 184,
+   "tp": 29,
+   "fp": 4,
+   "fn": 1,
+   "precision": 0.8787878787878788,
+   "recall": 0.9666666666666667,
+   "f1": 0.9206349206349206,
+   "f1_ci": [
+    0.8709326788218794,
+    0.9706092436974789
+   ]
+  },
+  "number": {
+   "docs": 18,
+   "pairs": 27,
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    0.0,
+    1.0
+   ]
+  },
+  "cross_check": {
+   "docs": 23,
+   "pairs": 149,
+   "tp": 14,
+   "fp": 9,
+   "fn": 4,
+   "precision": 0.6086956521739131,
+   "recall": 0.7777777777777778,
+   "f1": 0.6829268292682927,
+   "f1_ci": [
+    0.5103723404255321,
+    0.8235933503836316
+   ]
+  }
+ },
+ "by_rule": {
+  "R01": {
+   "name": "kfs_validity_period",
+   "docs": 18,
+   "pairs": 18,
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    0.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.20654329147389294,
+    1.0
+   ]
+  },
+  "R02": {
+   "name": "kfs_apr_shown",
+   "docs": 18,
+   "pairs": 18,
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.5100999795960008,
+    1.0
+   ]
+  },
+  "R03": {
+   "name": "apr_matches_computed",
+   "docs": 18,
+   "pairs": 18,
+   "tp": 0,
+   "fp": 2,
+   "fn": 2,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "f1_ci": [
+    0.0,
+    0.0
+   ],
+   "recall_ci": [
+    0.0,
+    0.6576280471103807
+   ]
+  },
+  "R04": {
+   "name": "kfs_schedule_shown",
+   "docs": 18,
+   "pairs": 18,
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    0.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.34237195288961925,
+    1.0
+   ]
+  },
+  "R05": {
+   "name": "schedule_matches_db",
+   "docs": 18,
+   "pairs": 18,
+   "tp": 1,
+   "fp": 0,
+   "fn": 1,
+   "precision": 1.0,
+   "recall": 0.5,
+   "f1": 0.6666666666666666,
+   "f1_ci": [
+    0.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.09452865480086614,
+    0.9054713451991339
+   ]
+  },
+  "R06": {
+   "name": "fees_match_db",
+   "docs": 18,
+   "pairs": 18,
+   "tp": 0,
+   "fp": 2,
+   "fn": 1,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "f1_ci": [
+    0.0,
+    0.0
+   ],
+   "recall_ci": [
+    0.0,
+    0.7934567085261071
+   ]
+  },
+  "R07": {
+   "name": "third_party_charges_separate",
+   "docs": 18,
+   "pairs": 18,
+   "tp": 2,
+   "fp": 3,
+   "fn": 0,
+   "precision": 0.4,
+   "recall": 1.0,
+   "f1": 0.5714285714285714,
+   "f1_ci": [
+    0.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.34237195288961925,
+    1.0
+   ]
+  },
+  "R08": {
+   "name": "no_charge_outside_kfs",
+   "docs": 18,
+   "pairs": 18,
+   "tp": 3,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    0.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.43849391955098227,
+    1.0
+   ]
+  },
+  "R09": {
+   "name": "penal_charges_disclosed",
+   "docs": 24,
+   "pairs": 24,
+   "tp": 2,
+   "fp": 2,
+   "fn": 0,
+   "precision": 0.5,
+   "recall": 1.0,
+   "f1": 0.6666666666666666,
+   "f1_ci": [
+    0.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.34237195288961925,
+    1.0
+   ]
+  },
+  "R10": {
+   "name": "no_penal_interest",
+   "docs": 24,
+   "pairs": 24,
+   "tp": 2,
+   "fp": 2,
+   "fn": 0,
+   "precision": 0.5,
+   "recall": 1.0,
+   "f1": 0.6666666666666666,
+   "f1_ci": [
+    0.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.34237195288961925,
+    1.0
+   ]
+  },
+  "R11": {
+   "name": "cooling_off_stated",
+   "docs": 9,
+   "pairs": 9,
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    0.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.20654329147389294,
+    1.0
+   ]
+  },
+  "R12": {
+   "name": "cooling_off_matches_db",
+   "docs": 9,
+   "pairs": 9,
+   "tp": 1,
+   "fp": 1,
+   "fn": 0,
+   "precision": 0.5,
+   "recall": 1.0,
+   "f1": 0.6666666666666666,
+   "f1_ci": [
+    0.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.20654329147389294,
+    1.0
+   ]
+  },
+  "R13": {
+   "name": "grievance_officer_in_kfs",
+   "docs": 9,
+   "pairs": 9,
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    0.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.34237195288961925,
+    1.0
+   ]
+  },
+  "R14": {
+   "name": "grievance_contact_matches_db",
+   "docs": 18,
+   "pairs": 18,
+   "tp": 2,
+   "fp": 1,
+   "fn": 0,
+   "precision": 0.6666666666666666,
+   "recall": 1.0,
+   "f1": 0.8,
+   "f1_ci": [
+    0.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.34237195288961925,
+    1.0
+   ]
+  },
+  "R15": {
+   "name": "lender_named_on_kfs",
+   "docs": 9,
+   "pairs": 9,
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    0.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.34237195288961925,
+    1.0
+   ]
+  },
+  "R16": {
+   "name": "kfs_proposal_number",
+   "docs": 18,
+   "pairs": 18,
+   "tp": 3,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    0.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.43849391955098227,
+    1.0
+   ]
+  },
+  "R17": {
+   "name": "kfs_acknowledgement",
+   "docs": 18,
+   "pairs": 18,
+   "tp": 2,
+   "fp": 0,
+   "fn": 1,
+   "precision": 1.0,
+   "recall": 0.6666666666666666,
+   "f1": 0.8,
+   "f1_ci": [
+    0.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.2076549551264879,
+    0.9385096847238394
+   ]
+  },
+  "R18": {
+   "name": "prepayment_charges_stated",
+   "docs": 8,
+   "pairs": 8,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "f1_ci": [
+    0.0,
+    0.0
+   ],
+   "recall_ci": [
+    null,
+    null
+   ]
+  },
+  "R19": {
+   "name": "no_prepayment_charge_floating",
+   "docs": 8,
+   "pairs": 8,
+   "tp": 3,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.43849391955098227,
+    1.0
+   ]
+  },
+  "R20": {
+   "name": "no_prepayment_charge_floating_old",
+   "docs": 22,
+   "pairs": 22,
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    0.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.34237195288961925,
+    1.0
+   ]
+  },
+  "R21": {
+   "name": "loan_terms_match_db",
+   "docs": 18,
+   "pairs": 18,
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    0.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.20654329147389294,
+    1.0
+   ]
+  },
+  "R22": {
+   "name": "sanction_amount_and_rate",
+   "docs": 5,
+   "pairs": 5,
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    0.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.20654329147389294,
+    1.0
+   ]
+  },
+  "R23": {
+   "name": "sanction_terms_match_db",
+   "docs": 5,
+   "pairs": 5,
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    0.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.34237195288961925,
+    1.0
+   ]
+  },
+  "R24": {
+   "name": "kfs_in_agreement",
+   "docs": 6,
+   "pairs": 6,
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    0.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.34237195288961925,
+    1.0
+   ]
+  },
+  "R25": {
+   "name": "changes_only_prospective",
+   "docs": 6,
+   "pairs": 6,
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci": [
+    1.0,
+    1.0
+   ],
+   "recall_ci": [
+    0.5100999795960008,
+    1.0
+   ]
+  }
+ },
+ "false_positives": [
+  {
+   "doc_id": "syn_001",
+   "rule_id": "R07",
+   "note": "",
+   "got": "violation",
+   "quote": "GST on processing fee |  | Rs 89.82\nStamp duty |  | Rs 100",
+   "evidence": [
+    "Processing fee | Rs 499 |",
+    "GST on processing fee | | Rs 89.82",
+    "Stamp duty | | Rs 100"
+   ],
+   "reason": "The document shows third-party charges (GST and Stamp duty) are separated from NBFC fees in the KFS structure. However, the NBFC's own processing fee of 499.00 is not listed in the 'Payable to the NBFC (A)' column.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_003",
+   "rule_id": "R03",
+   "note": "",
+   "got": "violation",
+   "quote": "Annual Percentage Rate (APR) | 20.97%",
+   "evidence": [
+    "9 | Annual Percentage Rate (APR) | 20.97%"
+   ],
+   "reason": "The computed APR based on the principal (108,000), total fees (2,175.30), and repayment schedule is 21.34%, which differs from the KFS APR of 20.97% by more than the allowed 0.05 percentage points.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_006",
+   "rule_id": "R12",
+   "note": "no number of days in the document",
+   "got": "violation",
+   "quote": "As per the policy of the company",
+   "evidence": [
+    "6(i) | Cooling off / look-up period, during which the borrower is not charged any penalty on prepayment of the loan | As per the policy of the company"
+   ],
+   "reason": "The KFS states the cooling-off period is 'As per the policy of the company', but the lender's policy (cooling_off_days) is 10 days. The KFS fails to disclose the specific number of days.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_008",
+   "rule_id": "R09",
+   "note": "",
+   "got": "violation",
+   "quote": "When an instalment is not paid on its Due Date the Borrower pays additional interest of 2% per annum over and above the interest rate, on every overdue amount for the days of delay",
+   "evidence": [
+    "5.1 When an instalment is not paid on its Due Date the Borrower pays additional interest of 2% per annum over and above the interest rate, on every overdue amount for the days of delay"
+   ],
+   "reason": "The document describes a charge for late payment as 'additional interest of 2% per annum', which violates the rule that penal charges must not be levied in the form of 'penal interest' added to the rate of interest.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_009",
+   "rule_id": "R09",
+   "note": "",
+   "got": "violation",
+   "quote": "additional interest of 4% per annum over and above the interest rate",
+   "evidence": [
+    "5.1 When an instalment is not paid on its Due Date the Borrower pays additional interest of 4% per annum over and above the interest rate, on every overdue amount for the days of delay"
+   ],
+   "reason": "The document describes the late payment charge as 'additional interest of 4% per annum', which violates the RBI rule that penal charges must not be levied in the form of 'penal interest' added to the rate of interest.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_010",
+   "rule_id": "R06",
+   "note": "",
+   "got": "violation",
+   "quote": "Processing fee | Rs 2,986",
+   "evidence": [
+    "Processing fee | Rs 2,986 |",
+    "GST on processing fee | | Rs 537.48"
+   ],
+   "reason": "The processing fee of 2,986 in the KFS matches the loan record. However, the KFS does not list the Credit insurance premium of 480 mentioned in the loan record.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_010",
+   "rule_id": "R07",
+   "note": "",
+   "got": "violation",
+   "quote": "GST on processing fee |  | Rs 537.48",
+   "evidence": [
+    "Processing fee | Rs 2,986 |",
+    "GST on processing fee | | Rs 537.48"
+   ],
+   "reason": "The document shows GST on processing fee as a third-party charge (B) instead of an NBFC fee (A), which is a violation of the rule requiring separate disclosure of NBFC fees and third-party charges.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_012",
+   "rule_id": "R10",
+   "note": "the document does not say what is charged",
+   "got": "violation",
+   "quote": "the Borrower pays penal charges at the rates that the Lender publishes on its website from time to time",
+   "evidence": [
+    "5.1 When an instalment is not paid on its Due Date the Borrower pays penal charges at the rates that the Lender publishes on its website from time to time"
+   ],
+   "reason": "The document mentions penal charges for late payments but fails to state that no interest shall be charged on such penal charges, which is a requirement under RBI rules.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_015",
+   "rule_id": "R10",
+   "note": "the document does not say what is charged",
+   "got": "violation",
+   "quote": "the Borrower pays penal charges at the rates that the Lender publishes on its website from time to time",
+   "evidence": [
+    "5.1 When an instalment is not paid on its Due Date the Borrower pays penal charges at the rates that the Lender publishes on its website from time to time"
+   ],
+   "reason": "The document specifies penal charges for late payments but does not state the specific rate or method of calculation (fixed sum or percentage). Per R10, if the document does not state the required method, it is a violation.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_016",
+   "rule_id": "R07",
+   "note": "",
+   "got": "violation",
+   "quote": "GST on processing fee |  | Rs 89.82",
+   "evidence": [
+    "Processing fee | Rs 499 |",
+    "GST on processing fee | | Rs 89.82"
+   ],
+   "reason": "The document shows GST on processing fee as a third-party charge (B) instead of a fee payable to the NBFC (A), which is a violation of the rule.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_016",
+   "rule_id": "R14",
+   "note": "phone or email is missing",
+   "got": "violation",
+   "quote": "Nodal grievance redressal officer | Gayathri Chaudry, phone 1800-975-4814",
+   "evidence": [
+    "3 | Nodal grievance redressal officer | Gayathri Chaudry, phone 1800-975-4814"
+   ],
+   "reason": "The KFS provides the grievance officer's name and phone number, which matches the lender's stored record. However, the email id is missing from the KFS.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_018",
+   "rule_id": "R03",
+   "note": "",
+   "got": "violation",
+   "quote": "Annual Percentage Rate (APR) | 95.43%",
+   "evidence": [
+    "9 | Annual Percentage Rate (APR) | 95.43%"
+   ],
+   "reason": "The computed APR based on principal (9000), upfront fees (229 + 41.22 + 200 = 470.22), and repayment (9208.13) for 1 month is 113.11%. The KFS APR of 95.43% differs from the computed APR by 17.68%, which exceeds the 0.05% limit.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_020",
+   "rule_id": "R06",
+   "note": "",
+   "got": "violation",
+   "quote": "Documentation charges | Rs 1,000",
+   "evidence": [
+    "Processing fee | Rs 5,153 |",
+    "Documentation charges | Rs 1,000 |",
+    "GST on processing fee | | Rs 927.54"
+   ],
+   "reason": "The KFS lists documentation charges of Rs 1,000, but the loan record does not include this charge.",
+   "error": null
+  }
+ ],
+ "false_negatives": [
+  {
+   "doc_id": "syn_006",
+   "rule_id": "R06",
+   "note": "extra_charge",
+   "got": "compliant",
+   "quote": "Processing fee | Rs 1,236",
+   "evidence": [
+    "Account handling charges | Rs 99 |"
+   ],
+   "reason": "The processing fee of 1,236 in the KFS matches the processing fee in the loan record.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_016",
+   "rule_id": "R03",
+   "note": "wrong_apr",
+   "got": "compliant",
+   "quote": "Annual Percentage Rate (APR) | 39.60%",
+   "evidence": [
+    "9 | Annual Percentage Rate (APR) | 39.60%"
+   ],
+   "reason": "The computed APR based on the principal (23000), upfront fees (499 + 89.82), and repayment schedule (3 installments of ~7933) is approximately 39.58%. The KFS APR of 39.60% is within the allowed 0.05 percentage point difference.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_016",
+   "rule_id": "R17",
+   "note": "sign_only",
+   "got": "compliant",
+   "quote": "Signature of the borrower",
+   "evidence": [
+    "Signature of the borrower"
+   ],
+   "reason": "The document contains a placeholder for the borrower's signature, which implies an acknowledgement of the contents. This meets the rule requirement for a place to confirm understanding.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_019",
+   "rule_id": "R05",
+   "note": "changed_row",
+   "got": "compliant",
+   "quote": "2 monthly instalments of Rs 17,768.77",
+   "evidence": [
+    "1 | 27-03-2025 | 16,748.77 | 1,020 | 17,518.77"
+   ],
+   "reason": "The KFS shows 2 instalments of 17,768.77, and the loan record shows 2 instalments of 17,768.77. The amounts match exactly.",
+   "error": null
+  },
+  {
+   "doc_id": "syn_026",
+   "rule_id": "R03",
+   "note": "wrong_apr",
+   "got": "compliant",
+   "quote": "Annual Percentage Rate (APR) | 31.14%",
+   "evidence": [
+    "9 | Annual Percentage Rate (APR) | 31.14%"
+   ],
+   "reason": "The computed APR based on the principal (16000), upfront fees (513 + 92.34), and repayment schedule is 31.14%. The KFS APR of 31.14% matches the computed value.",
+   "error": null
+  }
+ ],
+ "model": "gemma-4-26b-a4b-it",
+ "version": "4ae583809306",
+ "when": "2026-12-29",
+ "by_use": {
+  "the 30 used for fixes": {
+   "docs": 30,
+   "pairs": 360,
+   "tp": 45,
+   "fp": 13,
+   "fn": 5,
+   "precision": 0.7758620689655172,
+   "recall": 0.9,
+   "f1": 0.8333333333333334,
+   "f1_ci": [
+    0.7433180869046436,
+    0.8960137931034483
+   ]
+  }
+ }
+}

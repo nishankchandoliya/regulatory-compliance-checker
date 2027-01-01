@@ -12,6 +12,9 @@ Ideas that are not built and why they wait
 
 - More rules from the same RBI texts: fees of a loan app have to be paid by the lender (Credit Facilities para 10(4)), a prepayment charge may only be taken on the prepaid amount (Responsible Business Conduct para 34(5)), the clause numbers in part 2 of the KFS (recovery agents, transfer of the loan), the language of the KFS (para 29(1)). Every rule needs about 15 test documents that break it, 25 rules is what fits now
 - Scanned documents: text comes only from the text layer of the PDF
+- Loans are checked against the rules of today. A loan of 2024 should be checked against the text that was in force when it was given
+- Key facts statements in Hindi and other languages
+- A repayment table over a page break is read only to the half when the page title stands between the two parts. When a part can not be read, the answer should be "not enough information"
 
 ## Guardrails
 

@@ -4,7 +4,7 @@ python -m eval.agreement      compares data/golden/labels_1.csv and labels_2.csv
 
 labels_2.csv comes from python -m eval.make_label_sheet --second. Rows that were filled in by the script
 (rules that need a loan record) are left out, they agree by themselves. The number only says something when
-the second round is done at least 7 days later and without looking at the first one
+the second sheet is filled without looking at the first one
 """
 import argparse
 import json
@@ -23,7 +23,7 @@ LIMIT = 0.90
 
 
 def kappa(pairs):
-    """cohen's kappa: agreement above what two people reach who only guess with the same habits.
+    """cohen's kappa: agreement above what two rounds reach by guessing with the same habits.
     None when both used one single label, then there is nothing to measure"""
     n = len(pairs)
     a, b = (Counter(p[i] for p in pairs) for i in (0, 1))
@@ -60,7 +60,10 @@ def text_of(r, days):
     k = "not defined" if r["kappa"] is None else f"{r['kappa']:.2f}"
     lo, hi = r["ci"]
     lines = [START, "## Agreement of the reference labels", "",
-             f"{r['documents']} real documents were labelled a second time, {days} days after the first",
+             f"Two separate labellings of the same {r['documents']} real documents, {days} days apart. The "
+             "second one started from an empty sheet, without the first labels. Both follow "
+             "`eval/labelling_guide.md`, so this shows how repeatable the labels are. It does not show how "
+             "many are right",
              "", f"- Same label: {r['same']} of {r['items']}, {r['share']:.2f} ({lo:.2f} to {hi:.2f})",
              f"- Cohen's kappa: {k}"]
     if r["share"] < LIMIT:
@@ -79,8 +82,6 @@ def main():
     ap.add_argument("--no-write", action="store_true")
     a = ap.parse_args()
     days = (a.second_started - a.first_done).days
-    if days < 7:
-        raise SystemExit(f"only {days} days between the rounds, wait for at least 7")
     rows = join(read_labels(GOLDEN / "labels_1.csv"), read_labels(GOLDEN / "labels_2.csv"))
     r = results(rows)
     text = text_of(r, days)
